@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="description" content="I build custom AI tools and agents that automate real work: video pipelines, clipping tools, Etsy shop agents and inbox automation.">
 <title>Nick Powell · AI Tools Builder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +23,7 @@
 <link rel="canonical" href="https://nickpowell.dev/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Nick Powell", "jobTitle": "AI Tools & Automation Builder", "url": "https://nickpowell.dev/", "image": "https://nickpowell.dev/images/nick-powell.webp", "email": "mailto:nickapowell@proton.me", "address": {"@type": "PostalAddress", "addressCountry": "GB"}, "knowsAbout": ["AI agents", "Automation", "Prompt engineering", "Etsy", "Video automation", "Python"]}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261130k">
+<link rel="stylesheet" href="styles.css?v=20261130l">
 </head>
 <body>
 
@@ -83,7 +84,7 @@
       <div class="hl-grid">
         <a class="hl" href="demos/inbox-triage.html">
           <img src="images/inbox-triage-shot.webp" alt="The AI Inbox Triage demo: a morning summary and emails labelled urgent, complaint and lead" loading="lazy" width="1280" height="720">
-          <div class="hl-body"><span class="mono">Business automation</span><h3>AI Inbox Triage</h3><p>AI labels every email, flags what's urgent, catches scams and drafts replies for you to approve.</p><p class="hl-result"><b>Result:</b> 12 emails sorted, 3 urgent jobs flagged and a phishing scam caught, in one click.</p><span class="hl-go">Try the live demo ↗</span></div>
+          <div class="hl-body"><span class="mono">Business automation</span><h3>AI Inbox Triage</h3><p>AI labels every email, flags what's urgent, catches scams and drafts replies for you to approve.</p><p class="hl-result"><b>Result:</b> 12 emails sorted, 3 jobs flagged for today and a phishing scam caught, in one click.</p><span class="hl-go">Try the live demo ↗</span></div>
         </a>
         <a class="hl" href="stream-clipper.html">
           <img src="images/stream-clipper-poster.webp" alt="Stream Clipper demo video title card" loading="lazy" width="1280" height="720">
@@ -122,8 +123,14 @@
           <p>A small working version built on your real examples, so you can see it working before you commit to anything bigger. If the pilot works, we build the full version together.</p>
           <span class="offer-note">Priced per project, agreed up front</span>
         </div>
+        <div class="offer">
+          <span class="mono accent">Step 3</span>
+          <h3>Full build &amp; hand over</h3>
+          <p>I build it properly, with approvals and checks built in: AI suggests, you decide. Then you get the tool, simple instructions and support.</p>
+          <span class="offer-note">No calls needed, everything by email</span>
+        </div>
       </div>
-      <h4 class="ideas-label">Examples of what I can build</h4>
+      <h3 class="ideas-label">Examples of what I can build</h3>
       <div class="ideas">
         <div class="idea"><div class="ico">📥</div><h4>Inbox &amp; admin assistant</h4><p>Sorts email, drafts replies and pulls invoice details into a spreadsheet.</p><span class="who">For: small businesses, trades, agencies</span></div>
         <div class="idea"><div class="ico">💬</div><h4>Customer support bot</h4><p>Answers common questions from your own documents and hands tricky ones to a person.</p><span class="who">For: shops, services, SaaS</span></div>
@@ -138,9 +145,9 @@
     <section id="skills">
       <div class="label"><span class="mono">04 — Skills &amp; tools</span></div>
       <div class="skills">
-        <div class="skill-box"><h4>AI &amp; prompting</h4><div class="chips"><span>Prompt engineering</span><span>Multi-agent design</span><span>AI coding agents</span><span>Claude · Codex · Grok</span><span>LLM classification</span><span>Speech-to-text</span><span>Voice cloning</span></div></div>
-        <div class="skill-box"><h4>Business &amp; IT</h4><div class="chips"><span>Etsy, eBay &amp; Amazon</span><span>Pricing &amp; margins</span><span>Order fulfilment</span><span>Customer service</span><span>IT support</span><span>Excel &amp; Access reporting</span><span>3D modelling &amp; printing</span></div></div>
-        <div class="skill-box"><h4>Building</h4><div class="chips"><span>Python</span><span>Node.js</span><span>FFmpeg</span><span>YouTube API</span><span>Web dashboards</span><span>HTML / CSS</span></div></div>
+        <div class="skill-box"><h3>AI &amp; prompting</h3><div class="chips"><span>Prompt engineering</span><span>Multi-agent design</span><span>AI coding agents</span><span>Claude · Codex · Grok</span><span>LLM classification</span><span>Speech-to-text</span><span>Voice cloning</span></div></div>
+        <div class="skill-box"><h3>Business &amp; IT</h3><div class="chips"><span>Etsy, eBay &amp; Amazon</span><span>Pricing &amp; margins</span><span>Order fulfilment</span><span>Customer service</span><span>IT support</span><span>Excel &amp; Access reporting</span><span>3D modelling &amp; printing</span></div></div>
+        <div class="skill-box"><h3>Building</h3><div class="chips"><span>Python</span><span>Node.js</span><span>FFmpeg</span><span>YouTube API</span><span>Web dashboards</span><span>HTML / CSS</span></div></div>
       </div>
     </section>
 
@@ -148,23 +155,12 @@
     <section id="experience">
       <div class="label"><span class="mono">05 — Experience</span></div>
       <ul class="exp">
-        <li class="now"><span class="mono">2026 — Now</span><h4>Independent AI tools builder</h4><p>Designing and building AI agents and automation tools: AI Newsroom, Stream Clipper, the Etsy Research &amp; Design System, Minecraft Video Studio and AI Inbox Triage.</p></li>
-        <li><span class="mono">2014 — Now</span><h4>Owner · Layers In Motion (Etsy shop)</h4><p>Design, 3D model and print home decor and personalised items, and run the listings, customer service, fulfilment and shipping myself.</p></li>
-        <li><span class="mono">2018 — 2024</span><h4>Self-employed · eBay &amp; Amazon stores</h4><p>Ran several online stores: sourced products from China and UK wholesalers, built the shopfronts, set prices from sales trends, kept the books, and used automation and listing tools to protect margins.</p></li>
-        <li><span class="mono">2016</span><h4>Service Desk Analyst · SCC Plc (at MBDA)</h4><p>On-site IT support: hardware and software fixes, Office 365, call logging, escalation to 2nd and 3rd line.</p></li>
-        <li><span class="mono">2014 — 2015</span><h4>Customer Service Technician · Fujitsu Services</h4><p>Remote 1st-line support. Built Excel, Access and PowerPoint report templates and weekly SLA reports for customers.</p></li>
+        <li class="now"><span class="mono">2026 — Now</span><h3>Independent AI tools builder</h3><p>Designing and building AI agents and automation tools: AI Newsroom, Stream Clipper, the Etsy Research &amp; Design System, Minecraft Video Studio and AI Inbox Triage.</p></li>
+        <li><span class="mono">2014 — Now</span><h3>Owner · Layers In Motion (Etsy shop)</h3><p>Design, 3D model and print home decor and personalised items, and run the listings, customer service, fulfilment and shipping myself.</p></li>
+        <li><span class="mono">2018 — 2024</span><h3>Self-employed · eBay &amp; Amazon stores</h3><p>Ran several online stores: sourced products from China and UK wholesalers, built the shopfronts, set prices from sales trends, kept the books, and used automation and listing tools to protect margins.</p></li>
+        <li><span class="mono">2016</span><h3>Service Desk Analyst · SCC Plc (at MBDA)</h3><p>On-site IT support: hardware and software fixes, Office 365, call logging, escalation to 2nd and 3rd line.</p></li>
+        <li><span class="mono">2014 — 2015</span><h3>Customer Service Technician · Fujitsu Services</h3><p>Remote 1st-line support. Built Excel, Access and PowerPoint report templates and weekly SLA reports for customers.</p></li>
       </ul>
-    </section>
-
-    <!-- PROCESS -->
-    <section>
-      <div class="label"><span class="mono">How I work</span></div>
-      <div class="steps">
-        <div class="step"><span class="mono">01</span><h4>Email me the task</h4><p>Tell me in writing what eats your time. No calls needed.</p></div>
-        <div class="step"><span class="mono">02</span><h4>Quick prototype</h4><p>A small working version on your real examples.</p></div>
-        <div class="step"><span class="mono">03</span><h4>Build it properly</h4><p>Approvals and checks built in. AI suggests, you decide.</p></div>
-        <div class="step"><span class="mono">04</span><h4>Hand over</h4><p>The tool, simple instructions and support.</p></div>
-      </div>
     </section>
 
     <!-- CONTACT -->
