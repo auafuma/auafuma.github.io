@@ -28,12 +28,13 @@ def page(slug, title, desc, body):
     h = h.replace('content="Work · Nick Powell"', f'content="{title} · Nick Powell"')
     h = re.sub(r'(<meta (?:name|property)="(?:og:|twitter:)?description" content=")[^"]*"', rf'\g<1>{html.escape(desc)}"', h)
     h = h.replace('content="https://auafuma.github.io/work.html"', f'content="https://auafuma.github.io/{slug}.html"')
+    h = h.replace('<link rel="canonical" href="https://auafuma.github.io/work.html">', f'<link rel="canonical" href="https://auafuma.github.io/{slug}.html">')
     h = re.sub(r"<nav>.*?</nav>", ('<nav>\n      <a href="index.html">← Home</a>\n'
                                    '      <a href="work.html">All projects <span class="mono">→</span></a>\n'
                                    '      <a href="index.html#contact">Contact <span class="mono">→</span></a>\n    </nav>'), h, flags=re.S)
     out = (h + "\n    <!-- Built from work.html by tools/build_project_pages.py: edit work.html, not this file -->\n"
            '    <section class="case">\n'
-           '      <a class="case-back mono" href="work.html">← All projects</a>\n'
+           '      <a class="btn btn-ghost case-back" href="index.html#work">← Back to home page</a>\n'
            + body + "\n    </section>\n\n    " + tail)
     open(os.path.join(ROOT, f"{slug}.html"), "w", encoding="utf-8", newline="\n").write(out)
 
