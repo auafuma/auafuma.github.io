@@ -69,6 +69,7 @@
             <p><b>Problem:</b> small businesses lose hours a week finding the urgent emails, invoices and leads. I did this job by hand for years in sales admin.</p>
             <p><b>Built:</b> AI reads every email, labels it (urgent, lead, booking, invoice, complaint, spam), explains why, catches scams, drafts replies for a person to approve and writes a morning summary.</p>
             <p><b>Result:</b> in the demo, 12 emails are sorted in one click: 3 jobs flagged for today (including a gas leak that gets safety steps first), 2 sales leads, an overdue supplier bill and a phishing scam caught.</p>
+            <p><b>Learned:</b> the AI should sort the inbox and write draft replies, but a person sends them. Safety issues, like a gas leak, always come first.</p>
             <div class="flow" aria-label="How it works"><span class="mono">How it works</span><div class="flow-row"><span class="flow-step">New email</span><span class="flow-arrow">→</span><span class="flow-step">AI labels &amp; explains why</span><span class="flow-arrow">→</span><span class="flow-step">Drafts reply + morning summary</span><span class="flow-arrow">→</span><span class="flow-step flow-you">You approve &amp; send</span></div></div>
             <div class="tags"><span class="tag">LLM classification</span><span class="tag">Email</span><span class="tag">Prompt design</span></div>
             <a class="btn btn-accent demo-btn" href="demos/inbox-triage.html">Try the live demo ↗</a>
@@ -82,6 +83,7 @@
             <p><b>Problem:</b> agents that run around the clock need somewhere to report, ask for approval and show what they cost, or they turn into a black box.</p>
             <p><b>Built:</b> my Etsy and Fiverr agents live on a remote VPS and keep working 24/7. The Command Deck is where I run them: a daily "waiting on you" queue with approve, change or reject on every item, each agent's task history, notes and playbook, live Etsy and Printify connections, and spend per agent against a £7 daily cap.</p>
             <p><b>Result:</b> Matt, the manager agent, has handled 381 tasks. On the day shown, all agents together spent £0.98 of the £7 cap.</p>
+            <p><b>Learned:</b> agents need a daily spending limit and an approval queue, or you stop trusting what they do.</p>
             <div class="flow" aria-label="How it works"><span class="mono">How it works</span><div class="flow-row"><span class="flow-step">Agents work on the VPS</span><span class="flow-arrow">→</span><span class="flow-step">Report to the Deck</span><span class="flow-arrow">→</span><span class="flow-step">“Waiting on you” queue</span><span class="flow-arrow">→</span><span class="flow-step flow-you">You approve, change or reject</span><span class="flow-arrow">→</span><span class="flow-step">Agent carries on</span></div></div>
             <div class="tags"><span class="tag">VPS</span><span class="tag">Python</span><span class="tag">Dashboard</span><span class="tag">Human approval</span><span class="tag">Cost tracking</span></div>
           </div>
@@ -107,6 +109,7 @@
             <p><b>Problem:</b> a daily news channel means reading dozens of sites, scripting, editing and uploading, every day.</p>
             <p><b>Built:</b> one agent finds stories, one pitches the best, one writes and produces the video. A dashboard shows what's waiting for approval and what each run cost.</p>
             <p><b>Result:</b> 24 news feeds checked every hour at no AI cost; I approve the pitch, the script and the upload, and the agents do the rest.</p>
+            <p><b>Learned:</b> posting to TikTok every hour got the account held back. Now the agents follow posting limits, and anything that fails waits for me instead of retrying on its own.</p>
             <div class="tags"><span class="tag">Python</span><span class="tag">YouTube API</span><span class="tag">Voice cloning</span><span class="tag">Prompt design</span></div>
           </div>
         </article>
@@ -119,6 +122,7 @@
             <p><b>Problem:</b> clipping a 3-hour stream for TikTok, Reels and Shorts means hours of scrubbing and reframing.</p>
             <p><b>Built:</b> transcribes the stream and chat, finds the best moments, cuts 9:16 clips with the face-cam placed, and drafts titles. One key to keep or drop each clip.</p>
             <p><b>Result:</b> a 7-hour TheBurntPeanut stream was cut down to 31 kept moments, each with an AI title and caption. 25 finished vertical clips are in the library so far.</p>
+            <p><b>Learned:</b> the AI is good at finding good moments, but a person should still choose which clips get posted. That's why there's one key to keep or drop each clip.</p>
             <div class="flow" aria-label="How it works"><span class="mono">How it works</span><div class="flow-row"><span class="flow-step">Paste a VOD link</span><span class="flow-arrow">→</span><span class="flow-step">Transcribe &amp; score every moment</span><span class="flow-arrow">→</span><span class="flow-step flow-you">You keep or drop</span><span class="flow-arrow">→</span><span class="flow-step">Cut 9:16 clips + AI titles</span><span class="flow-arrow">→</span><span class="flow-step flow-you">You post</span></div></div>
             <div class="tags"><span class="tag">Node.js</span><span class="tag">FFmpeg</span><span class="tag">Speech-to-text</span><span class="tag">Claude API</span></div>
             <p class="credit-note">Demo recorded on my own PC. Short excerpts of streams by HutchMF, lordkebun and TheBurntPeanut, shown to demonstrate the tool.</p>
@@ -145,6 +149,7 @@
             <p><b>Problem:</b> a print-on-demand shop means finding niches that sell, checking trademarks, designing, listing and pricing every product by hand.</p>
             <p><b>Built:</b> one agent researches niches against real Etsy data, one checks profit and IP risk and approves, one designs the product and writes the listing. Nothing goes live without my approval.</p>
             <p><b>Result:</b> 168 niche reports written, 396 weak or risky ideas killed before any design work, and about 100 listings live.</p>
+            <p><b>Learned:</b> dropping weak ideas early costs far less than designing them. 396 ideas were dropped before any design work began.</p>
             <div class="flow" aria-label="How it works"><span class="mono">How it works</span><div class="flow-row"><span class="flow-step">Dennis researches a niche</span><span class="flow-arrow">→</span><span class="flow-step">Matt checks profit &amp; IP risk</span><span class="flow-arrow">→</span><span class="flow-step">Buncs designs &amp; writes the listing</span><span class="flow-arrow">→</span><span class="flow-step flow-you">You approve</span><span class="flow-arrow">→</span><span class="flow-step">Live on Etsy</span></div></div>
             <div class="tags"><span class="tag">Python</span><span class="tag">Etsy API</span><span class="tag">Printify API</span><span class="tag">Claude</span></div>
           </div>
@@ -171,6 +176,7 @@
             <p><b>Problem:</b> regular gameplay videos take hours of playing, recording, re-takes and editing.</p>
             <p><b>Built:</b> an app for my Pixelboy Vs Craft channel. I give it a blueprint; a bot joins a Minecraft server and builds it block by block like a player, the game records it, the app plans the camera shots, renders them and edits a finished video.</p>
             <p><b>Result:</b> 6 finished build guides so far, each with a long video, a vertical short, thumbnails, a title and a description. Recording and editing run with no input from me.</p>
+            <p><b>Learned:</b> changing too many things at once kept breaking the recording. Now I make one change at a time and test it on a small build first.</p>
             <div class="flow" aria-label="How it works"><span class="mono">How it works</span><div class="flow-row"><span class="flow-step">Blueprint</span><span class="flow-arrow">→</span><span class="flow-step">Bot builds it in-game</span><span class="flow-arrow">→</span><span class="flow-step">Replay recorded</span><span class="flow-arrow">→</span><span class="flow-step">Camera shots planned</span><span class="flow-arrow">→</span><span class="flow-step">Edited video + short</span></div></div>
             <div class="tags"><span class="tag">Game bot</span><span class="tag">Screen recording</span><span class="tag">Video editing</span><span class="tag">Automation</span></div>
           </div>
