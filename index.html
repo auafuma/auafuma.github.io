@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Tools Portfolio</title>
+  <meta name="description" content="I build custom AI tools that automate real work: video pipelines, clipping tools, AI agents and inbox automation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top"><span class="brand-mark">◆</span> <!-- EDIT: your name or brand -->Your Name</a>
+      <nav class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a class="btn btn-small" href="#contact">Hire me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero wrap">
+      <p class="eyebrow">AI automation &amp; custom tools</p>
+      <h1>I build AI tools that take repetitive work off your plate.</h1>
+      <p class="lede">From video pipelines that run a whole YouTube channel to tools that sort an inbox, I turn slow, manual jobs into software that does them for you, with you still in control of every decision that matters.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#work">See my work</a>
+        <a class="btn btn-ghost" href="#contact">Talk about your problem</a>
+      </div>
+      <ul class="stats">
+        <li><strong>3</strong><span>AI agents working as one newsroom</span></li>
+        <li><strong>24</strong><span>news feeds monitored hourly</span></li>
+        <li><strong>Hours → minutes</strong><span>stream VOD to ready-to-post clips</span></li>
+      </ul>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="section">
+      <div class="wrap">
+        <p class="eyebrow">Selected work</p>
+        <h2>Real projects, running on real problems</h2>
+        <p class="section-lede">Each one started as a job someone was doing by hand.</p>
+
+        <div class="projects">
+          <!-- Project: Newsroom -->
+          <article class="project">
+            <div class="project-visual v-news" aria-hidden="true">
+              <div class="flow">
+                <span class="chip">📰 Walter<br><small>finds stories</small></span>
+                <span class="arrow">→</span>
+                <span class="chip">📣 Remy<br><small>pitches</small></span>
+                <span class="arrow">→</span>
+                <span class="chip">✍️ Kyle<br><small>writes &amp; edits</small></span>
+                <span class="arrow">→</span>
+                <span class="chip chip-you">✅ You<br><small>approve</small></span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="tags"><span>Multi-agent AI</span><span>Python</span><span>YouTube API</span><span>Voice cloning</span></div>
+              <h3>AI Newsroom: a YouTube channel run by three agents</h3>
+              <p class="problem"><strong>Problem:</strong> Running a daily gaming-news channel means reading dozens of sites, picking stories, writing scripts, editing and uploading, every single day.</p>
+              <p><strong>What I built:</strong> I took the open-source MoneyPrinterTurbo video generator and rebuilt it into a newsroom. One agent watches 24 news feeds, one ranks and researches stories and pitches the best one, and one writes the script, makes the video and schedules the upload. A web dashboard shows what's waiting on a human and what each AI run cost.</p>
+              <ul class="bullets">
+                <li>Approval gates at every step: nothing is published without a yes</li>
+                <li>Cloned voice, trailer footage and audio polish added to the video pipeline</li>
+                <li>Audience page reads channel stats and comments to learn what works</li>
+              </ul>
+              <p class="credit">Built on <a href="https://github.com/harry0703/MoneyPrinterTurbo" target="_blank" rel="noopener">MoneyPrinterTurbo</a> (MIT licence).</p>
+            </div>
+          </article>
+
+          <!-- Project: Twitch Clipper -->
+          <article class="project">
+            <div class="project-visual v-clip" aria-hidden="true">
+              <div class="vod">
+                <div class="vod-bar"><i style="left:12%"></i><i style="left:38%"></i><i style="left:55%"></i><i style="left:81%"></i></div>
+                <span class="vod-label">3-hour stream</span>
+              </div>
+              <div class="phones">
+                <div class="phone"></div><div class="phone"></div><div class="phone"></div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="tags"><span>Node.js</span><span>FFmpeg</span><span>Speech-to-text</span><span>Claude API</span></div>
+              <h3>Stream Clipper: VODs to vertical clips and montages</h3>
+              <p class="problem"><strong>Problem:</strong> Clipping a long Twitch or Kick stream into TikToks, Reels and Shorts means scrubbing hours of footage and re-framing every clip by hand.</p>
+              <p><strong>What I built:</strong> A local tool that pulls in a VOD and its chat, transcribes it, finds the moments worth keeping, and cuts them into 1080×1920 vertical clips with the face-cam placed automatically. AI drafts the titles and captions; a review page lets you keep or drop each moment with one key, then builds 30–90 second "best of" montages.</p>
+              <ul class="bullets">
+                <li>Keyboard-driven review: K to keep, D to drop, nudge start and end</li>
+                <li>Per-streamer profiles: credits, tags, clip rules and face-cam position</li>
+                <li>Daily "top clips" builder with animated intro, name tags and end screen</li>
+                <li>Never auto-posts: a human reviews everything before it goes out</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Project: Etsy print-on-demand agents -->
+          <article class="project">
+            <div class="project-visual v-etsy" aria-hidden="true">
+              <div class="flow">
+                <span class="chip">🔍 Dennis<br><small>researches niches</small></span>
+                <span class="arrow">→</span>
+                <span class="chip">🧭 Matt<br><small>checks &amp; approves</small></span>
+                <span class="arrow">→</span>
+                <span class="chip">🧵 Buncs<br><small>designs &amp; lists</small></span>
+                <span class="arrow">→</span>
+                <span class="chip chip-you">✅ You<br><small>approve</small></span>
+              </div>
+              <div class="stats">
+                <span><b>168</b> niche reports</span>
+                <span><b>396</b> ideas killed</span>
+                <span><b>118</b> products built</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="tags"><span>Multi-agent AI</span><span>Python</span><span>Etsy API</span><span>Printify API</span><span>Claude</span></div>
+              <h3>Etsy Shop Agents: niche research to live listing</h3>
+              <p class="problem"><strong>Problem:</strong> Running a print-on-demand t-shirt shop means finding niches that sell, checking trademarks, designing, making mockups, writing listings and pricing every product, mostly by hand.</p>
+              <p><strong>What I built:</strong> Three AI agents that run the shop like a small team. Dennis researches a new niche every morning against real Etsy data and kills more ideas than he proposes. Matt, the manager, checks the evidence, profit and IP risk before approving a build. Buncs creates the design, the Printify product, the listing photos and an SEO-written listing. Once I press Approve, a sync script publishes it to Etsy.</p>
+              <ul class="bullets">
+                <li>Competitor tracker snapshots about 300 Etsy shops a day to see which niches are really selling</li>
+                <li>Automatic QA gate: profit after Etsy fees, colour and photo rules, no trademarked designs</li>
+                <li>Hard £5-a-day spend cap and a daily briefing of what needs a human decision</li>
+                <li>About 100 listings live; it now tracks views and favourites per design to learn what converts</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Project: Minecraft -->
+          <article class="project">
+            <div class="project-visual v-mc" aria-hidden="true">
+              <div class="blocks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <span class="rec">● REC</span>
+            </div>
+            <div class="project-body">
+              <div class="tags"><span>Automation</span><span>Video</span><span>AI content</span></div>
+              <h3>Minecraft Video Studio</h3>
+              <!-- EDIT: replace with the real details of your Minecraft app -->
+              <p class="problem"><strong>Problem:</strong> Producing regular Minecraft videos means hours of recording, re-takes and editing for every upload.</p>
+              <p><strong>What I built:</strong> An application that sets up, records and assembles Minecraft videos, so a channel can publish consistently without a full editing workflow behind every episode.</p>
+              <ul class="bullets">
+                <li>Automated recording sessions</li>
+                <li>Turns raw gameplay into finished, upload-ready videos</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Project: Email triage (coming soon) -->
+          <article class="project project-soon">
+            <div class="project-visual v-mail" aria-hidden="true">
+              <div class="inbox">
+                <div class="mail"><b class="lbl l1">Urgent</b><span></span></div>
+                <div class="mail"><b class="lbl l2">Invoice</b><span></span></div>
+                <div class="mail"><b class="lbl l3">Lead</b><span></span></div>
+                <div class="mail"><b class="lbl l4">Ignore</b><span></span></div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="tags"><span>Business automation</span><span>Email</span><span>LLM classification</span></div>
+              <h3>AI Inbox Triage <span class="badge">Demo coming soon</span></h3>
+              <p class="problem"><strong>Problem:</strong> Small businesses lose hours a week sorting email: finding the urgent ones, chasing invoices, spotting new leads under the noise.</p>
+              <p><strong>What I'm building:</strong> A live demo that reads incoming mail, labels it (urgent, invoice, sales lead, support, ignore), drafts replies for a human to check, and gives a daily summary of what needs attention.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section section-alt">
+      <div class="wrap">
+        <p class="eyebrow">What I can build for you</p>
+        <h2>If someone on your team does it by hand every day, it can probably be automated</h2>
+        <div class="services">
+          <div class="service">
+            <span class="icon">📥</span>
+            <h3>Inbox &amp; admin automation</h3>
+            <p>Sort, label and summarise email, draft replies, pull details out of invoices and forms into your spreadsheets.</p>
+          </div>
+          <div class="service">
+            <span class="icon">🎬</span>
+            <h3>Content &amp; video pipelines</h3>
+            <p>Turn long recordings into short clips, generate scripted videos, schedule uploads, keep a channel publishing.</p>
+          </div>
+          <div class="service">
+            <span class="icon">🤖</span>
+            <h3>AI agents with a human in charge</h3>
+            <p>Agents that research, draft and prepare work, then wait for your approval before anything goes out.</p>
+          </div>
+          <div class="service">
+            <span class="icon">🧩</span>
+            <h3>Custom internal tools</h3>
+            <p>Small, focused web apps that fit how your business already works, instead of forcing you into another subscription.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="section">
+      <div class="wrap">
+        <p class="eyebrow">How I work</p>
+        <h2>Simple, honest and in plain English</h2>
+        <ol class="steps">
+          <li><strong>Talk it through.</strong> You show me the task that eats your time. I ask how it's done today and what a good result looks like.</li>
+          <li><strong>Quick prototype.</strong> I build a small working version on your real examples, so you can see it before committing.</li>
+          <li><strong>Build it properly.</strong> Reviews, approvals and safety checks are built in: AI suggests, you decide.</li>
+          <li><strong>Hand over.</strong> You get the tool, simple instructions and support while it settles in.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <div class="wrap contact-inner">
+        <h2>Got a job that eats your week?</h2>
+        <p>Tell me what it is. I'll tell you honestly whether AI can help, and what it would take.</p>
+        <div class="hero-cta">
+          <!-- EDIT: put your real contact links here -->
+          <a class="btn" href="mailto:you@example.com">Email me</a>
+          <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">© <span id="year">2026</span> Your Name · Built by hand, with a little help from AI.</div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
