@@ -137,7 +137,7 @@
   .idea .who{display:block;margin-top:12px;font-size:12px;color:var(--dim)}
 
   /* skills */
-  .skills{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
   .skill-box{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card)}
   .skill-box h4{margin:0 0 14px;font-size:15px;font-weight:600}
   .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -202,3 +202,5 @@
     .dg-kit{padding:16px}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  .demo-btn{display:inline-flex;margin-top:16px}

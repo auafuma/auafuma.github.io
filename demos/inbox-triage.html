@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Inbox Triage · Demo</title>
+<meta name="description" content="Try it: watch AI sort a small business inbox, label every email, flag what's urgent and draft replies for a human to approve.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07090a; --bg2:#0b0f10; --card:#0f1416; --card2:#141b1d;
+    --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+    --text:#eef3f1; --muted:#8d9a97; --dim:#5d6866;
+    --accent:#3ef2b0; --accent-ink:#04140e;
+    --red:#ff6b6b; --amber:#ffc14d; --green:#3ef2b0; --blue:#6cb8ff; --violet:#b69cff; --pink:#ff8fd0; --grey:#8d9a97;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:-20vh -10vw auto auto;width:70vw;height:70vh;z-index:-1;background:radial-gradient(closest-side,rgba(25,196,138,.14),transparent);pointer-events:none}
+  a{color:inherit}
+  .mono{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+  .accent{color:var(--accent)}
+  .wrap{max-width:1200px;margin:0 auto;padding:28px 24px 60px}
+
+  .back{display:inline-flex;gap:8px;align-items:center;text-decoration:none;color:var(--muted);font-size:14px}
+  .back:hover{color:var(--text)}
+  header.hero{margin:26px 0 26px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:end}
+  h1{font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-.045em;font-weight:500;margin:10px 0 14px}
+  .hero p{color:var(--muted);font-size:17px;margin:0;max-width:580px}
+  .how{border:1px solid var(--line);border-radius:18px;background:var(--bg2);padding:18px 20px;font-size:14px;color:var(--muted)}
+  .how ol{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
+  .how b{color:var(--text);font-weight:600}
+
+  .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .biz{display:flex;align-items:center;gap:12px}
+  .biz .logo{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(140deg,#16302a,#0d1a1f);border:1px solid var(--line2);font-weight:700;font-size:14px}
+  .biz b{display:block;font-size:15px}
+  .biz span{font-size:13px;color:var(--muted)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font:600 14px Inter,sans-serif;border:1px solid var(--line2);background:transparent;color:var(--text);cursor:pointer;transition:.2s}
+  .btn:hover{background:rgba(255,255,255,.05)}
+  .btn-accent{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 10px 36px -12px rgba(62,242,176,.8)}
+  .btn-accent:hover{background:var(--accent);transform:translateY(-1px)}
+  .btn:disabled{opacity:.5;cursor:default;transform:none}
+
+  /* summary */
+  .summary{display:none;border:1px solid rgba(62,242,176,.3);background:linear-gradient(180deg,rgba(62,242,176,.07),transparent);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+  .summary.show{display:block;animation:fade .4s ease}
+  .summary h3{margin:6px 0 10px;font-size:19px;font-weight:600;letter-spacing:-.02em}
+  .summary ul{margin:0;padding-left:18px;color:var(--muted);display:grid;gap:3px;font-size:14.5px}
+  .summary ul b{color:var(--text)}
+  .counts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .filter{font:500 12.5px Inter,sans-serif;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer}
+  .filter.on{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+
+  /* inbox */
+  .app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);min-height:560px}
+  .list{border-right:1px solid var(--line);overflow:auto;max-height:720px}
+  .mail{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;width:100%;text-align:left;padding:14px 16px;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer;position:relative;transition:background .2s}
+  .mail:hover{background:rgba(255,255,255,.025)}
+  .mail.sel{background:rgba(62,242,176,.06)}
+  .mail.sel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
+  .av{grid-row:span 3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;background:var(--card2);border:1px solid var(--line2);color:var(--muted)}
+  .row1{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+  .row1 b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row1 time{color:var(--dim);font-size:12.5px;white-space:nowrap}
+  .subj{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .snip{font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lbl{display:inline-flex;align-items:center;gap:6px;font:600 11px Inter,sans-serif;padding:3px 9px;border-radius:999px;border:1px solid currentColor;margin-right:6px;vertical-align:1px;white-space:nowrap}
+  .lbl i{width:6px;height:6px;border-radius:50%;background:currentColor}
+  .tagline{min-height:0;margin-top:4px}
+  .tagline .lbl{animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+  .mail.scan::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(62,242,176,.16),transparent);animation:scan .5s linear}
+  .mail.dim{opacity:.35}
+  .L-urgent{color:var(--red)} .L-lead{color:var(--green)} .L-booking{color:var(--blue)} .L-invoice{color:var(--amber)}
+  .L-complaint{color:var(--pink)} .L-feedback{color:var(--violet)} .L-newsletter{color:var(--grey)} .L-spam{color:var(--grey)}
+
+  /* reader */
+  .reader{padding:24px;overflow:auto;max-height:720px}
+  .empty{height:100%;display:grid;place-items:center;text-align:center;color:var(--dim);font-size:14px;padding:40px}
+  .reader h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:8px 0 6px;line-height:1.25}
+  .from{font-size:13.5px;color:var(--muted);margin-bottom:16px}
+  .body{white-space:pre-wrap;font-size:14.5px;color:#cfd8d5;border-left:2px solid var(--line2);padding-left:14px;margin:0 0 20px}
+  .ai{border:1px solid rgba(62,242,176,.28);border-radius:16px;background:rgba(62,242,176,.04);padding:16px 18px;margin-bottom:14px;animation:fade .35s ease}
+  .ai .head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .ai dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:14px}
+  .ai dt{color:var(--muted)}
+  .ai dd{margin:0}
+  .draft{border:1px solid var(--line2);border-radius:16px;padding:16px 18px;background:var(--card2);animation:fade .35s ease}
+  .draft textarea{width:100%;min-height:170px;resize:vertical;background:transparent;border:1px solid var(--line);border-radius:10px;color:var(--text);font:14px/1.55 Inter,sans-serif;padding:12px;margin:10px 0 12px}
+  .draft .actions .btn{padding:9px 14px;font-size:13px}
+  .note{font-size:13px;color:var(--muted);margin-top:10px}
+  .waiting{font-size:14px;color:var(--muted);border:1px dashed var(--line2);border-radius:14px;padding:14px 16px}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--card2);border:1px solid var(--line2);padding:12px 18px;border-radius:12px;font-size:14px;transition:.3s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .honest{margin-top:22px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .honest b{color:var(--text)}
+  .cta{margin-top:28px;border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--bg2);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  .cta h3{margin:0;font-size:24px;font-weight:500;letter-spacing:-.03em}
+
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+  @keyframes scan{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+
+  @media (max-width:860px){
+    header.hero{grid-template-columns:1fr}
+    .app{grid-template-columns:1fr}
+    .list{border-right:0;max-height:none}
+    .reader{border-top:1px solid var(--line);max-height:none}
+    .honest{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .wrap{padding:20px 16px 48px}
+    .reader{padding:18px 16px}
+    .actions{width:100%}
+    .bar .actions .btn{flex:1;justify-content:center}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html#projects">← Back to Nick Powell's portfolio</a>
+
+  <header class="hero">
+    <div>
+      <span class="mono">Live demo · AI Inbox Triage</span>
+      <h1>Your inbox, <span class="serif accent">sorted before you've had a brew.</span></h1>
+      <p>This is a sample inbox for a made-up heating and plumbing firm. Press <b>Sort my inbox</b> to see AI read every email, label it, flag what can't wait and draft replies, ready for a person to check before anything is sent.</p>
+    </div>
+    <div class="how">
+      <span class="mono">How to try it</span>
+      <ol>
+        <li>Press <b>Sort my inbox</b>.</li>
+        <li>Read the morning summary at the top.</li>
+        <li>Tap any email to see why it got its label, and the drafted reply.</li>
+      </ol>
+    </div>
+  </header>
+
+  <div class="bar">
+    <div class="biz"><div class="logo">HH</div><div><b>Hartley Heating &amp; Plumbing</b><span>office@hartley-heating.example · 12 unread</span></div></div>
+    <div class="actions">
+      <button class="btn" id="reset" disabled>Reset</button>
+      <button class="btn btn-accent" id="sort">✨ Sort my inbox</button>
+    </div>
+  </div>
+
+  <section class="summary" id="summary" aria-live="polite"></section>
+
+  <div class="app">
+    <div class="list" id="list" role="list"></div>
+    <div class="reader" id="reader"><div class="empty">Pick an email to read it.<br>Sort the inbox first to see what the AI makes of it.</div></div>
+  </div>
+
+  <div class="honest">
+    <p><b>What's real here?</b> The emails are made up, so no one's private data is used. Claude read and labelled each one, and wrote the drafts, ahead of time. This page plays those results back, because a public web page can't safely hold an AI key.</p>
+    <p><b>In the real tool</b>, it connects to your Gmail or Outlook, runs on new mail as it arrives, applies the labels inside your inbox and saves replies as drafts. Nothing is sent until you press send.</p>
+  </div>
+
+  <div class="cta">
+    <h3>Want this on <span class="serif accent">your</span> inbox?</h3>
+    <a class="btn btn-accent" href="../index.html#contact">Talk to Nick ↗</a>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const LABELS = {
+  urgent:     {name:"Urgent",     rank:0},
+  complaint:  {name:"Complaint",  rank:1},
+  lead:       {name:"New lead",   rank:2},
+  booking:    {name:"Booking",    rank:3},
+  invoice:    {name:"Invoice",    rank:4},
+  feedback:   {name:"Feedback",   rank:5},
+  newsletter: {name:"Newsletter", rank:6},
+  spam:       {name:"Spam / scam",rank:7},
+};
+
+const EMAILS = [
+  { id:1, from:"Sandra Okafor", addr:"sandra.okafor@example.com", time:"07:42", subject:"No heating or hot water - mum is 84",
+    body:"Hi,\n\nMy mum's boiler stopped working last night and she has no heating or hot water. She's 84 and it's freezing in the house. The boiler is showing an F28 error. Can someone come out today please? She lives at 14 Elm Close.\n\nThanks,\nSandra",
+    label:"urgent", priority:"Today, first job", why:"No heating for a vulnerable elderly customer in cold weather. F28 usually means an ignition fault.",
+    action:"Call Sandra back and book the first free slot today.",
+    draft:"Hi Sandra,\n\nSorry to hear about your mum. We've got her down as a priority today. An engineer can be with her between 10am and 12pm. An F28 code is usually an ignition fault, so please make sure the gas supply to the house is on.\n\nIf she has a fan heater or plenty of blankets, it's worth keeping her warm until we arrive.\n\nWe'll call when we're on the way.\n\nHartley Heating & Plumbing" },
+  { id:2, from:"James Whitfield", addr:"j.whitfield@example.com", time:"07:15", subject:"Smell of gas in kitchen?",
+    body:"Morning, I think I can smell gas near the cooker when I came down this morning. It's not strong. Is this something you can look at this week?\n\nJames",
+    label:"urgent", priority:"Right now: safety", why:"Possible gas leak. The customer is treating it as a 'this week' job, but it needs emergency advice straight away.",
+    action:"Reply now with the gas emergency steps, then phone him.",
+    draft:"Hi James,\n\nPlease don't wait on this. If you can smell gas:\n\n• Call the National Gas Emergency line now on 0800 111 999. It's free and open 24/7.\n• Open doors and windows.\n• Don't use light switches, the cooker or anything that could spark.\n• Turn off the gas at the meter if it's safe to.\n\nOnce the emergency team has made it safe, we'll come out to find and fix the cause. I'll ring you in a few minutes.\n\nHartley Heating & Plumbing" },
+  { id:3, from:"Priya Shah", addr:"priya@shahlettings.example", time:"Yesterday", subject:"Gas safety certificates x4 properties",
+    body:"Hello,\n\nI manage four rental flats in town and the gas safety certificates are all due in January. Could you quote for doing all four, and do you offer a discount for landlords with several properties? Ideally on the same day if they can be done together.\n\nKind regards,\nPriya Shah\nShah Lettings",
+    label:"lead", priority:"This week", why:"A landlord with 4 properties: repeat yearly work worth winning.",
+    action:"Send a multi-property quote and offer a yearly reminder service.",
+    draft:"Hi Priya,\n\nThanks for getting in touch. We'd be happy to do all four certificates on the same day in January.\n\nOur standard landlord gas safety check is £[price] per property, and for four or more booked together we can do £[discount price] each. We can also send you a reminder each year before they're due, so nothing lapses.\n\nWhich days in January suit you and your tenants?\n\nHartley Heating & Plumbing" },
+  { id:4, from:"Tom Reeves", addr:"tom.reeves@example.com", time:"Yesterday", subject:"Quote for new bathroom",
+    body:"Hi there, we're looking to replace our bathroom suite (bath, toilet, basin) and possibly swap the bath for a walk-in shower. Could someone come and have a look and give us a price? We're flexible on dates.\n\nTom",
+    label:"lead", priority:"This week", why:"A new customer asking for a quote on a bathroom refit. A bigger job.",
+    action:"Offer two survey slots.",
+    draft:"Hi Tom,\n\nThanks for thinking of us. We'd be glad to come and take a look and talk through the shower option.\n\nWe could do a free survey on Tuesday at 4pm or Thursday at 9am. Would either of those work? It takes about 30 minutes, and we'll send a written quote within two days.\n\nHartley Heating & Plumbing" },
+  { id:5, from:"Linda Marsh", addr:"linda.marsh@example.com", time:"Yesterday", subject:"Radiator STILL leaking after your visit",
+    body:"I had one of your engineers out on Monday to fix the radiator in the back bedroom. It's leaking again and there's now a stain on the carpet. I paid £95 for this. Not happy at all.\n\nLinda Marsh",
+    label:"complaint", priority:"Today", why:"An unhappy paying customer. A repeat fault after a paid visit risks a bad review.",
+    action:"Apologise, offer a free return visit and check the job notes.",
+    draft:"Hi Linda,\n\nI'm really sorry the radiator is leaking again, and about the carpet. That's not the standard we aim for.\n\nWe'd like to send an engineer back free of charge to sort it properly. Could we come tomorrow morning? If the carpet needs cleaning because of the leak, let us know and we'll talk about putting that right too.\n\nHartley Heating & Plumbing" },
+  { id:6, from:"Mark Ellis", addr:"mark.ellis@example.com", time:"Yesterday", subject:"Can we move Thursday's boiler service?",
+    body:"Hi, I'm booked in for a boiler service this Thursday at 2pm but something's come up at work. Is there any chance of next week instead, any morning?\n\nCheers, Mark",
+    label:"booking", priority:"This week", why:"Reschedule request for an existing booking.",
+    action:"Offer a morning slot next week and free up Thursday 2pm.",
+    draft:"Hi Mark,\n\nNo problem at all. We can move your service to next Tuesday or Wednesday at 9am. Just reply with which one suits and we'll confirm.\n\nHartley Heating & Plumbing" },
+  { id:7, from:"Trent Valley Supplies", addr:"accounts@trentvalley.example", time:"Mon", subject:"Reminder: invoice TVS-20418 now 14 days overdue",
+    body:"Dear customer,\n\nOur records show invoice TVS-20418 for £1,284.60 (copper pipe, fittings, 2x combi boiler) is now 14 days past its due date. Please arrange payment at your earliest convenience to avoid your trade account being placed on hold.\n\nAccounts Team",
+    label:"invoice", priority:"This week", why:"A supplier bill, now overdue. Account could be put on hold, which would stop you buying parts.",
+    action:"Pay £1,284.60 or call accounts to agree a date.",
+    draft:null },
+  { id:8, from:"Rachel Dunn", addr:"rachel.dunn@example.com", time:"Mon", subject:"Payment sent - invoice 1047",
+    body:"Hi, just to let you know I've paid invoice 1047 (£240) by bank transfer this morning. Thanks again for the quick job on the outside tap.\n\nRachel",
+    label:"invoice", priority:"No rush", why:"A customer says they've paid. Mark it as paid once it's in the bank.",
+    action:"Check the bank and mark invoice 1047 as paid.",
+    draft:"Hi Rachel,\n\nThanks for letting us know, and for the kind words. We'll mark invoice 1047 as paid once it shows in our account.\n\nHartley Heating & Plumbing" },
+  { id:9, from:"Dave Collins", addr:"dave.c@example.com", time:"Mon", subject:"Thank you!",
+    body:"Just wanted to say thanks to Gary for fitting our new boiler last week. Tidy, friendly and explained everything. Will be recommending you.\n\nDave",
+    label:"feedback", priority:"No rush", why:"A happy customer, a good moment to ask for a review.",
+    action:"Thank him, pass it on to Gary and ask for a Google review.",
+    draft:"Hi Dave,\n\nThank you, that's really kind. I'll make sure Gary sees this.\n\nIf you've got a minute, a quick Google review would really help a small local business like ours: [review link]\n\nEnjoy the new boiler!\n\nHartley Heating & Plumbing" },
+  { id:10, from:"BoilerPro Installer News", addr:"news@boilerpro.example", time:"Sun", subject:"Winter 2026 installer offers + new training dates",
+    body:"Hi installer,\n\nCheck out this month's offers on our combi range, plus new training dates for heat pump installation in the spring...\n\n[Unsubscribe]",
+    label:"newsletter", priority:"Whenever", why:"A marketing newsletter. Nothing to act on.",
+    action:"Archive. Read later if you're interested in the heat pump training.",
+    draft:null },
+  { id:11, from:"Microsoft 365 Support", addr:"security@micros0ft-support.example", time:"Sun", subject:"URGENT: your password expires in 24 hours",
+    body:"Your Microsoft 365 password will expire in 24 hours. To keep using your mailbox, verify your account now:\n\nhttp://m365-verify-login.example/keep-password\n\nMicrosoft Security Team",
+    label:"spam", priority:"Don't click", why:"A scam. The sender's address uses a zero ('micros0ft'), the link isn't a Microsoft site, and it's pushing urgency.",
+    action:"Don't click the link. Delete it and report it as phishing.",
+    draft:null },
+  { id:12, from:"RankFast SEO", addr:"hello@rankfast.example", time:"Sat", subject:"Get your plumbing business to #1 on Google GUARANTEED",
+    body:"Hi there! We noticed your website isn't ranking on page 1. For just £49/month we GUARANTEE top position...",
+    label:"spam", priority:"Ignore", why:"Unsolicited sales spam with a guaranteed-ranking claim.",
+    action:"Delete.",
+    draft:null },
+];
+
+const $ = s => document.querySelector(s);
+const list = $("#list"), reader = $("#reader"), summary = $("#summary");
+const sortBtn = $("#sort"), resetBtn = $("#reset");
+let sorted = false, selected = null, filter = null;
+const order = () => sorted ? [...EMAILS].sort((a,b)=>LABELS[a.label].rank-LABELS[b.label].rank || a.id-b.id) : EMAILS;
+const initials = n => n.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
+
+function el(tag, attrs={}, ...kids){
+  const n = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs)) k==="class" ? n.className=v : n.setAttribute(k,v);
+  for (const k of kids) n.append(k);
+  return n;
+}
+function labelChip(key){
+  const c = el("span",{class:`lbl L-${key}`}); c.append(el("i"), LABELS[key].name); return c;
+}
+
+function renderList(){
+  list.textContent = "";
+  for (const m of order()){
+    const btn = el("button",{class:"mail"+(m.id===selected?" sel":"")+(filter && m.label!==filter?" dim":""),"data-id":m.id,role:"listitem"});
+    btn.append(
+      el("span",{class:"av"},initials(m.from)),
+      (()=>{const r=el("div",{class:"row1"}); r.append(el("b",{},m.from), el("time",{},m.time)); return r;})(),
+      el("div",{class:"subj"},m.subject),
+      el("div",{class:"snip"},m.body.replace(/\s+/g," ").slice(0,90)),
+    );
+    const t = el("div",{class:"tagline"});
+    if (m.tagged) t.append(labelChip(m.label));
+    btn.lastChild.after(el("span"), t);  // keep grid: empty cell under avatar column
+    btn.onclick = () => { selected = m.id; renderList(); renderReader(); if (innerWidth<=860) reader.scrollIntoView({behavior:"smooth",block:"start"}); };
+    list.append(btn);
+  }
+}
+
+function renderReader(){
+  const m = EMAILS.find(e=>e.id===selected);
+  reader.textContent = "";
+  if (!m){ reader.append(el("div",{class:"empty"},"Pick an email to read it.")); return; }
+  reader.append(
+    el("span",{class:"mono"}, m.time),
+    el("h2",{}, m.subject),
+    el("div",{class:"from"}, `${m.from} <${m.addr}>`),
+    el("p",{class:"body"}, m.body),
+  );
+  if (!m.tagged){
+    reader.append(el("div",{class:"waiting"},"Not sorted yet. Press ✨ Sort my inbox to see what the AI decides."));
+    return;
+  }
+  const ai = el("div",{class:"ai"});
+  const head = el("div",{class:"head"}); head.append(el("span",{class:"mono accent"},"AI triage"), labelChip(m.label));
+  const dl = el("dl");
+  for (const [k,v] of [["Priority",m.priority],["Why",m.why],["Next step",m.action]]) dl.append(el("dt",{},k), el("dd",{},v));
+  ai.append(head, dl);
+  reader.append(ai);
+
+  if (m.draft){
+    const d = el("div",{class:"draft"});
+    const ta = el("textarea",{"aria-label":"Draft reply"}); ta.value = m.draft;
+    const acts = el("div",{class:"actions"});
+    const send = el("button",{class:"btn btn-accent"},"Approve & send");
+    const edit = el("button",{class:"btn"},"Edit");
+    const skip = el("button",{class:"btn"},"Not now");
+    send.onclick = () => toast("Demo only: in the real tool this sends from your own inbox, only after you press it.");
+    edit.onclick = () => { ta.focus(); toast("Edit the draft as much as you like. You always have the final say."); };
+    skip.onclick = () => toast("Left in your drafts for later.");
+    acts.append(send, edit, skip);
+    d.append(el("span",{class:"mono"},"Drafted reply · waiting for your OK"), ta, acts);
+    reader.append(d);
+  } else {
+    reader.append(el("p",{class:"note"}, m.label==="spam" ? "No reply drafted: you should never reply to these." : "No reply needed."));
+  }
+}
+
+function renderSummary(){
+  const n = k => EMAILS.filter(e=>e.label===k).length;
+  summary.textContent = "";
+  summary.append(el("span",{class:"mono accent"},"Morning summary · written by AI"));
+  summary.append(el("h3",{},"12 emails sorted. 3 need you today."));
+  const ul = el("ul");
+  const li = (b,t) => { const x = el("li"); x.append(el("b",{},b), t); ul.append(x); };
+  li("Gas smell at James Whitfield's: ","emergency steps are drafted. Send them and phone him now.");
+  li("Sandra Okafor's mum (84) has no heating: ","book the first slot today.");
+  li("Linda Marsh's radiator is leaking again: ","offer a free return visit before it becomes a bad review.");
+  li("2 new quotes worth chasing: ","a landlord with 4 properties and a bathroom refit.");
+  li("Trent Valley Supplies is owed £1,284.60, 14 days overdue: ","pay it to keep your trade account open.");
+  li("1 phishing email caught: ","the fake Microsoft one. Don't click it.");
+  summary.append(ul);
+  const counts = el("div",{class:"counts"});
+  const all = el("button",{class:"filter"+(filter?"":" on")},`All · ${EMAILS.length}`);
+  all.onclick = () => { filter=null; renderSummary(); renderList(); };
+  counts.append(all);
+  for (const k of Object.keys(LABELS)){
+    if (!n(k)) continue;
+    const b = el("button",{class:"filter"+(filter===k?" on":"")},`${LABELS[k].name} · ${n(k)}`);
+    b.onclick = () => { filter = filter===k?null:k; renderSummary(); renderList(); };
+    counts.append(b);
+  }
+  summary.append(counts);
+  summary.classList.add("show");
+}
+
+let tId;
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(tId); tId=setTimeout(()=>t.classList.remove("show"),2800); }
+
+const wait = ms => new Promise(r=>setTimeout(r,ms));
+sortBtn.onclick = async () => {
+  sortBtn.disabled = true; sortBtn.textContent = "Reading emails…";
+  const fast = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (const m of EMAILS){
+    const row = list.querySelector(`[data-id="${m.id}"]`);
+    row?.classList.add("scan");
+    await wait(fast?0:260);
+    m.tagged = true;
+    row?.querySelector(".tagline").append(labelChip(m.label));
+    row?.classList.remove("scan");
+  }
+  await wait(fast?0:400);
+  sorted = true; renderList(); renderSummary();
+  if (selected) renderReader(); else { selected = order()[0].id; renderList(); renderReader(); }
+  sortBtn.textContent = "✓ Sorted"; resetBtn.disabled = false;
+};
+resetBtn.onclick = () => {
+  EMAILS.forEach(m=>m.tagged=false); sorted=false; selected=null; filter=null;
+  summary.classList.remove("show"); summary.textContent="";
+  sortBtn.disabled=false; sortBtn.textContent="✨ Sort my inbox"; resetBtn.disabled=true;
+  renderList(); reader.textContent=""; reader.append(el("div",{class:"empty"},"Pick an email to read it."));
+};
+
+renderList();
+</script>
+</body>
+</html>
