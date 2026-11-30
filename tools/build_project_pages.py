@@ -27,8 +27,8 @@ def page(slug, title, desc, body):
     h = h.replace("<title>Work · Nick Powell</title>", f"<title>{title} · Nick Powell</title>")
     h = h.replace('content="Work · Nick Powell"', f'content="{title} · Nick Powell"')
     h = re.sub(r'(<meta (?:name|property)="(?:og:|twitter:)?description" content=")[^"]*"', rf'\g<1>{html.escape(desc)}"', h)
-    h = h.replace('content="https://auafuma.github.io/work.html"', f'content="https://auafuma.github.io/{slug}.html"')
-    h = h.replace('<link rel="canonical" href="https://auafuma.github.io/work.html">', f'<link rel="canonical" href="https://auafuma.github.io/{slug}.html">')
+    h = h.replace('content="https://nickpowell.dev/work.html"', f'content="https://nickpowell.dev/{slug}.html"')
+    h = h.replace('<link rel="canonical" href="https://nickpowell.dev/work.html">', f'<link rel="canonical" href="https://nickpowell.dev/{slug}.html">')
     h = re.sub(r"<nav>.*?</nav>", ('<nav>\n      <a href="index.html">← Home</a>\n'
                                    '      <a href="work.html">All projects <span class="mono">→</span></a>\n'
                                    '      <a href="index.html#contact">Contact <span class="mono">→</span></a>\n    </nav>'), h, flags=re.S)
@@ -60,7 +60,7 @@ REDIRECTS = {"command-deck": "etsy-system", "etsy-agents": "etsy-system"}
 for old, new in REDIRECTS.items():
     open(os.path.join(ROOT, f"{old}.html"), "w", encoding="utf-8", newline="\n").write(
         f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>Moved · Nick Powell</title>\n'
-        f'<link rel="canonical" href="https://auafuma.github.io/{new}.html">\n'
+        f'<link rel="canonical" href="https://nickpowell.dev/{new}.html">\n'
         f'<meta http-equiv="refresh" content="0; url={new}.html"></head>\n'
         f'<body style="background:#0b0f10;color:#eef3f1;font-family:sans-serif">This page has moved to <a style="color:#3ef2b0" href="{new}.html">{new}.html</a>.</body></html>\n')
 print("built", len(PROJECTS) + 1, "pages and", len(REDIRECTS), "redirects")
