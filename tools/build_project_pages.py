@@ -39,10 +39,9 @@ def page(slug, title, desc, body):
 
 
 PROJECTS = {
-    "command-deck": ("Command Deck", "One dashboard to run 12 AI agents 24/7, with approval on every step and a daily spend cap."),
+    "etsy-system": ("Etsy Research & Design System", "AI agents that research Etsy niches, check profit and IP risk, design products and write listings, with approval on every one."),
     "newsroom": ("AI Newsroom", "Three AI agents take gaming news from 24 feeds to a scheduled YouTube upload, with a person approving each step."),
     "stream-clipper": ("Stream Clipper", "A long stream in, vertical clips out: transcribed, the best moments found, cut to 9:16 with AI titles."),
-    "etsy-agents": ("Etsy Shop Agents", "AI agents that research niches, check profit and IP risk, design products and write Etsy listings for approval."),
     "minecraft": ("Minecraft Video Studio", "A bot builds a blueprint in Minecraft, the game records it, and the app edits a finished build guide."),
 }
 for slug, (title, desc) in PROJECTS.items():
@@ -55,4 +54,12 @@ for slug, (title, desc) in PROJECTS.items():
 design = block('<section id="design">', "</section>")
 design_body = design[design.index("\n") + 1:design.rindex("</section>")].rstrip().replace("02 — Design work", "Design work")
 page("design", "Design work", "Channel kits, thumbnails and Twitch stream packs made by Nick Powell's design agents.", design_body)
-print("built", len(PROJECTS) + 1, "pages")
+# Old addresses that were shared before the Etsy projects were merged: send them to the new page.
+REDIRECTS = {"command-deck": "etsy-system", "etsy-agents": "etsy-system"}
+for old, new in REDIRECTS.items():
+    open(os.path.join(ROOT, f"{old}.html"), "w", encoding="utf-8", newline="\n").write(
+        f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>Moved · Nick Powell</title>\n'
+        f'<link rel="canonical" href="https://auafuma.github.io/{new}.html">\n'
+        f'<meta http-equiv="refresh" content="0; url={new}.html"></head>\n'
+        f'<body style="background:#0b0f10;color:#eef3f1;font-family:sans-serif">This page has moved to <a style="color:#3ef2b0" href="{new}.html">{new}.html</a>.</body></html>\n')
+print("built", len(PROJECTS) + 1, "pages and", len(REDIRECTS), "redirects")
