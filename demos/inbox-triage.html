@@ -12,107 +12,135 @@
 <meta property="og:title" content="AI Inbox Triage · Live demo by Nick Powell">
 <meta property="og:description" content="Watch AI sort a small business inbox, label every email, flag what's urgent and draft replies for a human to approve.">
 <meta property="og:url" content="https://nickpowell.dev/demos/inbox-triage.html">
-<meta property="og:image" content="https://nickpowell.dev/images/inbox-triage-shot.webp">
+<meta property="og:image" content="https://nickpowell.dev/images/inbox-triage-shot.webp?v=2">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../fonts/fonts.css?v=1">
+<script src="../paper.js?v=1"></script>
+<link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/fonts.css?v=2">
 <style>
+  /* Studio paper, matching site.css. Label colours are status colours, separate from the orange action. */
   :root{
-    --bg:#07090a; --bg2:#0b0f10; --card:#0f1416; --card2:#141b1d;
-    --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
-    --text:#eef3f1; --muted:#8d9a97; --dim:#5d6866;
-    --accent:#3ef2b0; --accent-ink:#04140e;
-    --red:#ff6b6b; --amber:#ffc14d; --green:#3ef2b0; --blue:#6cb8ff; --violet:#b69cff; --pink:#ff8fd0; --grey:#8d9a97;
+    --bg:oklch(97.2% 0.006 215); --bg2:oklch(94% 0.009 215); --card:oklch(99% 0.004 215); --card2:oklch(95.5% 0.008 215);
+    --line:oklch(86% 0.010 225); --line2:oklch(78% 0.012 230);
+    --text:oklch(16% 0.032 250); --muted:oklch(42% 0.02 240); --dim:oklch(52% 0.018 240);
+    --accent:oklch(68% 0.172 50); --accent-hover:oklch(72% 0.17 50); --accent-ink:oklch(16% 0.032 250); --focus:oklch(52% 0.15 48);
+    --sel:oklch(93% 0.03 60);
+    --red:oklch(52% 0.19 27); --amber:oklch(55% 0.13 75); --green:oklch(50% 0.12 155); --blue:oklch(50% 0.14 250);
+    --violet:oklch(50% 0.15 300); --pink:oklch(52% 0.17 350); --grey:oklch(52% 0.015 240);
+    --shadow:1px 2px 0 color-mix(in oklab,var(--text) 7%,transparent),10px 18px 36px -14px color-mix(in oklab,var(--text) 30%,transparent);
+    --dot:color-mix(in oklab,var(--text) 18%,transparent);
+    --font-display:"Hedvig Letters Serif",ui-serif,Georgia,serif; --font-body:"Geist",ui-sans-serif,system-ui,sans-serif;
+    color-scheme:light;
+  }
+  :root[data-mode="dark"]{
+    --bg:oklch(18.5% 0.03 252); --bg2:oklch(22% 0.032 252); --card:oklch(21% 0.032 252); --card2:oklch(25% 0.034 252);
+    --line:oklch(32% 0.03 250); --line2:oklch(40% 0.03 250);
+    --text:oklch(95% 0.014 85); --muted:oklch(78% 0.02 240); --dim:oklch(68% 0.02 240);
+    --accent:oklch(72% 0.17 52); --accent-hover:oklch(77% 0.16 54); --focus:oklch(76% 0.16 52);
+    --sel:oklch(27% 0.05 60);
+    --red:oklch(72% 0.16 27); --amber:oklch(80% 0.13 80); --green:oklch(76% 0.13 155); --blue:oklch(75% 0.11 250);
+    --violet:oklch(76% 0.11 300); --pink:oklch(76% 0.14 350); --grey:oklch(70% 0.015 240);
+    --shadow:1px 2px 0 oklch(8% 0.02 252 / .5),10px 18px 36px -14px oklch(6% 0.02 252 / .85);
+    --dot:color-mix(in oklab,var(--text) 14%,transparent);
+    color-scheme:dark;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  body::before{content:"";position:fixed;inset:-20vh -10vw auto auto;width:70vw;height:70vh;z-index:-1;background:radial-gradient(closest-side,rgba(25,196,138,.14),transparent);pointer-events:none}
+  html,body{overflow-x:clip}
+  body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 var(--font-body);-webkit-font-smoothing:antialiased}
   a{color:inherit}
-  .mono{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-  .serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
-  .accent{color:var(--accent)}
-  .wrap{max-width:1200px;margin:0 auto;padding:28px 24px 60px}
+  :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+  .small-label{font-size:14px;font-weight:500;color:var(--muted)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right,0px)) 64px max(20px,env(safe-area-inset-left,0px))}
 
-  .back{display:inline-flex;gap:8px;align-items:center;text-decoration:none;color:var(--muted);font-size:14px}
-  .back:hover{color:var(--text)}
-  header.hero{margin:26px 0 26px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:end}
-  h1{font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-.045em;font-weight:500;margin:10px 0 14px}
+  .site-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;height:72px;border-bottom:1px solid var(--text)}
+  .site-nav .wordmark{font-family:var(--font-display);font-size:21px;text-decoration:none}
+  .site-nav nav{display:flex;align-items:center;gap:24px;font-size:15px}
+  .site-nav nav a:not(.btn){text-decoration:none;color:var(--muted)}
+  .site-nav nav a:not(.btn):hover{color:var(--text);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+  .mode{font:500 14px var(--font-body);color:var(--muted);background:none;border:0;border-bottom:1px solid var(--line);padding:2px 0;cursor:pointer}
+  .mode:hover{color:var(--text);border-bottom-color:var(--accent)}
+  .proof{background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:24px 24px}
+
+  header.hero{margin:36px 0 32px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 56px;align-items:end}
+  h1{font-family:var(--font-display);font-weight:400;font-size:clamp(38px,5vw,64px);line-height:1;letter-spacing:-.025em;margin:8px 0 16px;text-wrap:balance}
   .hero p{color:var(--muted);font-size:17px;margin:0;max-width:580px}
-  .how{border:1px solid var(--line);border-radius:18px;background:var(--bg2);padding:18px 20px;font-size:14px;color:var(--muted)}
-  .how ol{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
-  .how b{color:var(--text);font-weight:600}
+  .how{border-top:1px solid var(--text);padding-top:12px;font-size:15px;color:var(--muted)}
+  .how ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
+  .how b{color:var(--text);font-weight:500}
 
-  .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
   .biz{display:flex;align-items:center;gap:12px}
-  .biz .logo{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(140deg,#16302a,#0d1a1f);border:1px solid var(--line2);font-weight:700;font-size:14px}
-  .biz b{display:block;font-size:15px}
-  .biz span{font-size:13px;color:var(--muted)}
+  .biz .logo{width:40px;height:40px;border-radius:2px;display:grid;place-items:center;background:var(--card);border:1px solid var(--text);font-family:var(--font-display);font-size:16px}
+  .biz b{display:block;font-size:15px;font-weight:500}
+  .biz span{font-size:14px;color:var(--muted)}
   .actions{display:flex;gap:10px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font:600 14px Inter,sans-serif;border:1px solid var(--line2);background:transparent;color:var(--text);cursor:pointer;transition:.2s}
-  .btn:hover{background:rgba(255,255,255,.05)}
-  .btn-accent{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 10px 36px -12px rgba(62,242,176,.8)}
-  .btn-accent:hover{background:var(--accent);transform:translateY(-1px)}
-  .btn:disabled{opacity:.5;cursor:default;transform:none}
+  .btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:2px;font:500 14px var(--font-body);text-decoration:none;cursor:pointer;
+    border:1px solid var(--text);background:transparent;color:var(--text);box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 3px var(--text);transition:background-color .15s ease-out}
+  .btn:hover{background:var(--card)}
+  .btn-accent{background:var(--accent);border-color:var(--accent-ink);color:var(--accent-ink);box-shadow:inset 0 0 0 2px var(--accent),inset 0 0 0 3px var(--accent-ink)}
+  .btn-accent:hover{background:var(--accent-hover)}
+  .btn:disabled{opacity:.5;cursor:default}
 
   /* summary */
-  .summary{display:none;border:1px solid rgba(62,242,176,.3);background:linear-gradient(180deg,rgba(62,242,176,.07),transparent);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+  .summary{display:none;background:var(--card);box-shadow:var(--shadow);padding:20px 22px;margin-bottom:18px;border-top:2px solid var(--accent)}
   .summary.show{display:block;animation:fade .4s ease}
-  .summary h3{margin:6px 0 10px;font-size:19px;font-weight:600;letter-spacing:-.02em}
-  .summary ul{margin:0;padding-left:18px;color:var(--muted);display:grid;gap:3px;font-size:14.5px}
-  .summary ul b{color:var(--text)}
-  .counts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .filter{font:500 12.5px Inter,sans-serif;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer}
-  .filter.on{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+  .summary h3{font-family:var(--font-display);font-weight:400;margin:4px 0 10px;font-size:26px;letter-spacing:-.015em;line-height:1.15}
+  .summary ul{margin:0;padding-left:18px;color:var(--muted);display:grid;gap:4px;font-size:15px}
+  .summary ul b{color:var(--text);font-weight:500}
+  .counts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .filter{font:500 13px var(--font-body);padding:5px 12px;border-radius:2px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer}
+  .filter:hover{color:var(--text);border-color:var(--text)}
+  .filter.on{color:var(--bg);background:var(--text);border-color:var(--text)}
 
   /* inbox */
-  .app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);min-height:560px}
+  .app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border:1px solid var(--text);overflow:hidden;background:var(--card);min-height:560px}
   .list{border-right:1px solid var(--line);overflow:auto;max-height:720px}
-  .mail{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;width:100%;text-align:left;padding:14px 16px;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer;position:relative;transition:background .2s}
-  .mail:hover{background:rgba(255,255,255,.025)}
-  .mail.sel{background:rgba(62,242,176,.06)}
-  .mail.sel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
-  .av{grid-row:span 3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;background:var(--card2);border:1px solid var(--line2);color:var(--muted)}
+  .mail{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;width:100%;text-align:left;padding:14px 16px;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer;position:relative;transition:background-color .2s}
+  .mail:hover{background:var(--card2)}
+  .mail.sel{background:var(--sel)}
+  .mail.sel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent)}
+  .av{grid-row:span 3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:500;background:var(--bg2);border:1px solid var(--line2);color:var(--muted)}
   .row1{display:flex;justify-content:space-between;gap:8px;font-size:14px}
-  .row1 b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .row1 time{color:var(--dim);font-size:12.5px;white-space:nowrap}
+  .row1 b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row1 time{color:var(--dim);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
   .subj{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .snip{font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .lbl{display:inline-flex;align-items:center;gap:6px;font:600 11px Inter,sans-serif;padding:3px 9px;border-radius:999px;border:1px solid currentColor;margin-right:6px;vertical-align:1px;white-space:nowrap}
-  .lbl i{width:6px;height:6px;border-radius:50%;background:currentColor}
+  .lbl{display:inline-flex;align-items:center;font:500 12px var(--font-body);padding:2px 8px;border-radius:2px;border:1px solid currentColor;margin-right:6px;vertical-align:1px;white-space:nowrap}
+  .lbl i{display:none}
   .tagline{min-height:0;margin-top:4px}
-  .tagline .lbl{animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
-  .mail.scan::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(62,242,176,.16),transparent);animation:scan .5s linear}
+  .tagline .lbl{animation:pop .3s ease-out}
+  .mail.scan::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--accent) 22%,transparent),transparent);animation:scan .5s linear}
   .mail.dim{opacity:.35}
   .L-urgent{color:var(--red)} .L-lead{color:var(--green)} .L-booking{color:var(--blue)} .L-invoice{color:var(--amber)}
   .L-complaint{color:var(--pink)} .L-feedback{color:var(--violet)} .L-newsletter{color:var(--grey)} .L-spam{color:var(--grey)}
 
   /* reader */
   .reader{padding:24px;overflow:auto;max-height:720px}
-  .empty{height:100%;display:grid;place-items:center;text-align:center;color:var(--dim);font-size:14px;padding:40px}
-  .reader h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:8px 0 6px;line-height:1.25}
-  .from{font-size:13.5px;color:var(--muted);margin-bottom:16px}
-  .body{white-space:pre-wrap;font-size:14.5px;color:#cfd8d5;border-left:2px solid var(--line2);padding-left:14px;margin:0 0 20px}
-  .ai{border:1px solid rgba(62,242,176,.28);border-radius:16px;background:rgba(62,242,176,.04);padding:16px 18px;margin-bottom:14px;animation:fade .35s ease}
+  .empty{height:100%;display:grid;place-items:center;text-align:center;color:var(--dim);font-size:15px;padding:40px}
+  .reader h2{font-family:var(--font-display);font-weight:400;font-size:28px;letter-spacing:-.015em;margin:6px 0 6px;line-height:1.15}
+  .from{font-size:14px;color:var(--muted);margin-bottom:16px}
+  .body{white-space:pre-wrap;font-size:15px;color:var(--text);border-left:1px solid var(--line2);padding-left:14px;margin:0 0 20px}
+  .ai{border-top:1px solid var(--text);padding:14px 0 6px;margin-bottom:16px;animation:fade .35s ease}
   .ai .head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-  .ai dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:14px}
-  .ai dt{color:var(--muted)}
-  .ai dd{margin:0}
-  .draft{border:1px solid var(--line2);border-radius:16px;padding:16px 18px;background:var(--card2);animation:fade .35s ease}
-  .draft textarea{width:100%;min-height:170px;resize:vertical;background:transparent;border:1px solid var(--line);border-radius:10px;color:var(--text);font:14px/1.55 Inter,sans-serif;padding:12px;margin:10px 0 12px}
-  .draft .actions .btn{padding:9px 14px;font-size:13px}
-  .note{font-size:13px;color:var(--muted);margin-top:10px}
-  .waiting{font-size:14px;color:var(--muted);border:1px dashed var(--line2);border-radius:14px;padding:14px 16px}
+  .ai dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:15px}
+  .ai dt{font-family:var(--font-display);font-size:17px}
+  .ai dd{margin:0;color:var(--muted)}
+  .draft{background:var(--bg);box-shadow:var(--shadow);padding:16px 18px;animation:fade .35s ease}
+  .draft textarea{width:100%;min-height:170px;resize:vertical;background:var(--card);border:1px solid var(--line2);border-radius:2px;color:var(--text);font:15px/1.55 var(--font-body);padding:12px;margin:10px 0 12px}
+  .draft .actions .btn{height:40px;padding:0 14px;font-size:13px}
+  .note{font-size:14px;color:var(--muted);margin-top:10px}
+  .waiting{font-size:15px;color:var(--muted);border:1px dashed var(--line2);padding:14px 16px}
 
-  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--card2);border:1px solid var(--line2);padding:12px 18px;border-radius:12px;font-size:14px;transition:.3s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--text);color:var(--bg);padding:12px 18px;border-radius:2px;font-size:14px;transition:opacity .3s,transform .3s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-  .honest{margin-top:22px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
-  .honest b{color:var(--text)}
-  .cta{margin-top:28px;border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--bg2);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-  .cta h3{margin:0;font-size:24px;font-weight:500;letter-spacing:-.03em}
+  .honest{margin-top:28px;font-size:15px;color:var(--muted);border-top:1px solid var(--text);padding-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  .honest b{color:var(--text);font-weight:500}
+  .cta{margin-top:40px;padding:40px 0 8px;border-top:1px solid var(--text);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  .cta h3{font-family:var(--font-display);font-weight:400;margin:0;font-size:clamp(30px,4vw,44px);letter-spacing:-.02em;line-height:1.05}
 
   @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-  @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+  @keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
   @keyframes scan{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 
   @media (max-width:860px){
@@ -121,9 +149,9 @@
     .list{border-right:0;max-height:none}
     .reader{border-top:1px solid var(--line);max-height:none}
     .honest{grid-template-columns:1fr}
+    .site-nav nav a:not(.btn){display:none}
   }
   @media (max-width:520px){
-    .wrap{padding:20px 16px 48px}
     .reader{padding:18px 16px}
     .actions{width:100%}
     .bar .actions .btn{flex:1;justify-content:center}
@@ -132,17 +160,30 @@
 </style>
 </head>
 <body>
+<div class="proof">
 <div class="wrap">
-  <a class="back" href="../index.html#work">← Back to home page</a>
+  <header class="site-nav">
+    <a class="wordmark" href="../index.html">Nick Powell</a>
+    <nav aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../work.html">Work</a>
+      <a href="../design.html">Design</a>
+      <button class="mode" type="button" data-paper-toggle aria-pressed="false">Dark paper</button>
+      <a class="btn" href="../index.html#contact">Email me</a>
+    </nav>
+  </header>
+</div>
+</div>
+<div class="wrap">
 
   <header class="hero">
     <div>
-      <span class="mono">Live demo · AI Inbox Triage</span>
-      <h1>Your inbox, <span class="serif accent">sorted before you've had a brew.</span></h1>
+      <span class="small-label">Live demo of AI Inbox Triage</span>
+      <h1>Your inbox, sorted before you've had a brew.</h1>
       <p>This is a sample inbox for a made-up heating and plumbing firm. Press <b>Sort my inbox</b> to see AI read every email, label it, flag what can't wait and draft replies, ready for a person to check before anything is sent.</p>
     </div>
     <div class="how">
-      <span class="mono">How to try it</span>
+      <span class="small-label">How to try it</span>
       <ol>
         <li>Press <b>Sort my inbox</b>.</li>
         <li>Read the morning summary at the top.</li>
@@ -152,10 +193,10 @@
   </header>
 
   <div class="bar">
-    <div class="biz"><div class="logo">HH</div><div><b>Hartley Heating &amp; Plumbing</b><span>office@hartley-heating.example · 12 unread</span></div></div>
+    <div class="biz"><div class="logo">HH</div><div><b>Hartley Heating &amp; Plumbing</b><span>office@hartley-heating.example, 12 unread</span></div></div>
     <div class="actions">
       <button class="btn" id="reset" disabled>Reset</button>
-      <button class="btn btn-accent" id="sort">✨ Sort my inbox</button>
+      <button class="btn btn-accent" id="sort">Sort my inbox</button>
     </div>
   </div>
 
@@ -172,8 +213,8 @@
   </div>
 
   <div class="cta">
-    <h3>Want this on <span class="serif accent">your</span> inbox?</h3>
-    <a class="btn btn-accent" href="mailto:nickapowell@pm.me">Email me ↗</a>
+    <h3>Want this on your inbox?</h3>
+    <a class="btn btn-accent" href="mailto:nickapowell@pm.me">Email me</a>
   </div>
 </div>
 
@@ -294,17 +335,17 @@ function renderReader(){
   reader.textContent = "";
   if (!m){ reader.append(el("div",{class:"empty"},"Pick an email to read it.")); return; }
   reader.append(
-    el("span",{class:"mono"}, m.time),
+    el("span",{class:"small-label"}, m.time),
     el("h2",{}, m.subject),
     el("div",{class:"from"}, `${m.from} <${m.addr}>`),
     el("p",{class:"body"}, m.body),
   );
   if (!m.tagged){
-    reader.append(el("div",{class:"waiting"},"Not sorted yet. Press ✨ Sort my inbox to see what the AI decides."));
+    reader.append(el("div",{class:"waiting"},"Not sorted yet. Press Sort my inbox to see what the AI decides."));
     return;
   }
   const ai = el("div",{class:"ai"});
-  const head = el("div",{class:"head"}); head.append(el("span",{class:"mono accent"},"AI triage"), labelChip(m.label));
+  const head = el("div",{class:"head"}); head.append(el("span",{class:"small-label"},"AI triage"), labelChip(m.label));
   const dl = el("dl");
   for (const [k,v] of [["Priority",m.priority],["Why",m.why],["Next step",m.action]]) dl.append(el("dt",{},k), el("dd",{},v));
   ai.append(head, dl);
@@ -321,7 +362,7 @@ function renderReader(){
     edit.onclick = () => { ta.focus(); toast("Edit the draft as much as you like. You always have the final say."); };
     skip.onclick = () => toast("Left in your drafts for later.");
     acts.append(send, edit, skip);
-    d.append(el("span",{class:"mono"},"Drafted reply · waiting for your OK"), ta, acts);
+    d.append(el("span",{class:"small-label"},"Drafted reply, waiting for your OK"), ta, acts);
     reader.append(d);
   } else {
     reader.append(el("p",{class:"note"}, m.label==="spam" ? "No reply drafted: you should never reply to these." : "No reply needed."));
@@ -331,7 +372,7 @@ function renderReader(){
 function renderSummary(){
   const n = k => EMAILS.filter(e=>e.label===k).length;
   summary.textContent = "";
-  summary.append(el("span",{class:"mono accent"},"Morning summary · written by AI"));
+  summary.append(el("span",{class:"small-label"},"Morning summary, written by AI"));
   summary.append(el("h3",{},"12 emails sorted. 3 need you today."));
   const ul = el("ul");
   const li = (b,t) => { const x = el("li"); x.append(el("b",{},b), t); ul.append(x); };
@@ -343,12 +384,12 @@ function renderSummary(){
   li("1 phishing email caught: ","the fake Microsoft one. Don't click it.");
   summary.append(ul);
   const counts = el("div",{class:"counts"});
-  const all = el("button",{class:"filter"+(filter?"":" on")},`All · ${EMAILS.length}`);
+  const all = el("button",{class:"filter"+(filter?"":" on")},`All (${EMAILS.length})`);
   all.onclick = () => { filter=null; renderSummary(); renderList(); };
   counts.append(all);
   for (const k of Object.keys(LABELS)){
     if (!n(k)) continue;
-    const b = el("button",{class:"filter"+(filter===k?" on":"")},`${LABELS[k].name} · ${n(k)}`);
+    const b = el("button",{class:"filter"+(filter===k?" on":"")},`${LABELS[k].name} (${n(k)})`);
     b.onclick = () => { filter = filter===k?null:k; renderSummary(); renderList(); };
     counts.append(b);
   }
@@ -379,7 +420,7 @@ sortBtn.onclick = async () => {
 resetBtn.onclick = () => {
   EMAILS.forEach(m=>m.tagged=false); sorted=false; selected=null; filter=null;
   summary.classList.remove("show"); summary.textContent="";
-  sortBtn.disabled=false; sortBtn.textContent="✨ Sort my inbox"; resetBtn.disabled=true;
+  sortBtn.disabled=false; sortBtn.textContent="Sort my inbox"; resetBtn.disabled=true;
   renderList(); reader.textContent=""; reader.append(el("div",{class:"empty"},"Pick an email to read it."));
 };
 

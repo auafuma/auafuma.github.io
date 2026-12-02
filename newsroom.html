@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="description" content="Three AI agents take gaming news from 24 feeds to a scheduled YouTube upload, with a person approving each step.">
 <title>AI Newsroom · Nick Powell</title>
-<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css?v=1">
+<script src="paper.js?v=1"></script>
+<link rel="preload" href="fonts/hedvig-letters-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css?v=2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI Newsroom · Nick Powell">
 <meta property="og:description" content="Three AI agents take gaming news from 24 feeds to a scheduled YouTube upload, with a person approving each step.">
@@ -21,86 +23,69 @@
 <meta name="twitter:image" content="https://nickpowell.dev/images/og-card.jpg">
 <link rel="canonical" href="https://nickpowell.dev/newsroom.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261130m">
+<link rel="stylesheet" href="site.css?v=20261202">
 </head>
 <body>
-
-<div class="page">
-
-  <!-- ===== CV SIDEBAR ===== -->
-  <aside class="side">
-    <div class="photo"><img src="images/nick-powell.webp?v=3" alt="Nick Powell" width="96" height="96"></div>
-    <h1>Nick Powell</h1>
-    <p class="role">AI Tools &amp; Automation Builder</p>
-    <span class="status"><i></i>Open to work · freelance &amp; full-time</span>
-
-    <ul class="facts">
-      <li><span>Based in</span>United Kingdom</li>
-      <li><span>Works</span>Remote only</li>
-      <li><span>Focus</span>AI agents · video · admin</li>
-      <li><span>Contact</span>Email only</li>
-      <li><span>Replies</span>Within 2 working days</li>
-    </ul>
-
-    <div class="btns">
-      <a class="btn btn-accent" href="index.html#contact">Hire me ↗</a>
-    </div>
-    <div class="socials"><a href="mailto:nickapowell@pm.me">Email</a><a href="https://www.linkedin.com/in/nicholas-powell-3364541a/" target="_blank" rel="noopener me">LinkedIn</a></div>
-
-    <nav>
-      <a href="index.html">← Home</a>
-      <a href="work.html">All projects <span class="mono">→</span></a>
-      <a href="index.html#contact">Contact <span class="mono">→</span></a>
-    </nav>
-  </aside>
-
-  <main>
-    <!-- Built from work.html by tools/build_project_pages.py: edit work.html, not this file -->
-    <section class="case">
-      <a class="btn btn-ghost case-back" href="index.html#work">← Back to home page</a>
-      <div class="projects">
-        <article class="proj deck" id="newsroom">
-          <button class="dg-shot deck-hero" data-full="images/newsroom.webp"><img src="images/newsroom.webp" alt="The Newsroom dashboard: Walter, Remy and Kyle with their status, 112 news items in 24 hours, one pitch waiting for approval and 127 videos live" loading="lazy" width="1600" height="871"></button>
-          <div class="body">
-            <div class="top"><span class="mono">Multi-agent AI</span><span class="tag ok">Live</span></div>
-            <h3>AI Newsroom: a YouTube channel run by three agents</h3>
-            <p><b>Problem:</b> a daily news channel means reading dozens of sites, scripting, editing and uploading, every day.</p>
-            <p><b>Built:</b> one agent finds stories, one pitches the best, one writes and produces the video. A dashboard shows what's waiting for approval and what each run cost.</p>
-            <p><b>Result:</b> 24 news feeds checked every hour at no AI cost; I approve the pitch, the script and the upload, and the agents do the rest.</p>
-            <p><b>Learned:</b> the newsroom also posts to TikTok, and posting every hour got that account held back. Now the agents follow posting limits, and anything that fails waits for me instead of retrying on its own.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">YouTube API</span><span class="tag">Voice cloning</span><span class="tag">Prompt design</span></div>
-          </div>
-        </article>
-      </div>
-
-      <dialog id="dg-lightbox" class="dg-lightbox" aria-label="Full-size image">
-        <form method="dialog"><button class="dg-close" aria-label="Close">×</button></form>
-        <img alt="">
-      </dialog>
-    </section>
-
-    <section>
-      <div class="contact">
-        <h2>Got a job that eats your <span class="serif accent">week?</span></h2>
-        <p>Email me the task that eats your time. I'll reply in writing, within 2 working days, with an honest answer on whether AI can help and what it would take.</p>
-        <div class="row"><a class="btn btn-accent" href="mailto:nickapowell@pm.me">Email me ↗</a><a class="btn btn-ghost" href="index.html">← Back to home</a></div>
-      </div>
-      <footer><span class="mono">© 2026 Nick Powell · <a href="https://www.linkedin.com/in/nicholas-powell-3364541a/" target="_blank" rel="noopener me">LinkedIn ↗</a></span><span class="mono">Built by hand, with a little help from AI</span></footer>
-    </section>
-  </main>
+<div class="proof site-head">
+  <div class="in">
+    <header class="nav">
+      <a class="wordmark" href="index.html">Nick Powell</a>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="work.html">Work</a>
+        <a href="design.html">Design</a>
+        <button class="mode" type="button" data-paper-toggle aria-pressed="false">Dark paper</button>
+        <a class="btn" href="index.html#contact">Email me</a>
+      </nav>
+    </header>
+  </div>
 </div>
-<script>
-  (function () {
-    const lb = document.getElementById('dg-lightbox');
-    if (!lb) return;
-    const img = lb.querySelector('img');
-    document.querySelectorAll('.dg-shot').forEach(btn => btn.addEventListener('click', () => {
-      img.src = btn.dataset.full;
-      img.alt = btn.querySelector('img').alt;
-      lb.showModal();
-    }));
-    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
-  })();
-</script>
+
+<main>
+  <!-- Built from work.html by tools/build_project_pages.py: edit work.html, not this file -->
+  <div class="in">
+    <p class="crumb"><a class="link" href="work.html">All work</a></p>
+    <article class="case-study" id="newsroom">
+        <div class="case-top">
+          <div>
+            <h1>AI Newsroom</h1>
+            <p class="case-meta"><span>Multi-agent AI</span><span class="live">Running</span></p>
+          </div>
+          <dl class="pbrl">
+            <div><dt>Problem</dt><dd>A daily news channel means reading dozens of sites, scripting, editing and uploading, every day.</dd></div>
+            <div><dt>Built</dt><dd>One agent finds stories, one pitches the best, one writes and produces the video. A dashboard shows what's waiting for approval and what each run cost.</dd></div>
+            <div><dt>Result</dt><dd>24 news feeds checked every hour at no AI cost. I approve the pitch, the script and the upload, and the agents do the rest.</dd></div>
+            <div><dt>Learned</dt><dd>The newsroom also posts to TikTok, and posting every hour got that account held back. Now the agents follow posting limits, and anything that fails waits for me instead of retrying on its own.</dd></div>
+          </dl>
+        </div>
+        <figure class="media marked"><button class="shot" type="button" data-full="images/newsroom.webp"><img src="images/newsroom.webp" alt="The Newsroom dashboard: Walter, Remy and Kyle with their status, 112 news items in 24 hours, one pitch waiting for approval and 127 videos live" loading="lazy" width="1600" height="871"></button></figure>
+        <p class="built-with"><b>Built with</b> Python, the YouTube API, voice cloning and prompt design.</p>
+      </article>
+  </div>
+
+  <!-- contact -->
+  <section class="contact proof" id="contact">
+    <div class="in">
+      <h2>Got a job that eats your week?</h2>
+      <p class="lede">Email me the task. I'll reply in writing within 2 working days with an honest answer on whether AI can help and what it would take.</p>
+      <div class="row">
+        <a class="btn primary" href="mailto:nickapowell@pm.me">Email me</a>
+        <span class="address">nickapowell@pm.me</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>© 2026 Nick Powell. <a class="link" href="https://www.linkedin.com/in/nicholas-powell-3364541a/" target="_blank" rel="noopener me">LinkedIn</a></span>
+    <span>Built by hand, with a little help from AI</span>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Full-size image">
+  <form method="dialog"><button type="submit" aria-label="Close">Close</button></form>
+  <img alt="">
+</dialog>
 </body>
 </html>

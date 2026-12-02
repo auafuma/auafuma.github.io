@@ -2,127 +2,115 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="description" content="AI agents that research Etsy niches, check profit and IP risk, design products and write listings, with approval on every one.">
-<title>Etsy Research & Design System · Nick Powell</title>
-<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css?v=1">
+<title>Etsy Research &amp; Design System · Nick Powell</title>
+<script src="paper.js?v=1"></script>
+<link rel="preload" href="fonts/hedvig-letters-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css?v=2">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Etsy Research & Design System · Nick Powell">
+<meta property="og:title" content="Etsy Research &amp; Design System · Nick Powell">
 <meta property="og:description" content="AI agents that research Etsy niches, check profit and IP risk, design products and write listings, with approval on every one.">
 <meta property="og:url" content="https://nickpowell.dev/etsy-system.html">
 <meta property="og:image" content="https://nickpowell.dev/images/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Etsy Research & Design System · Nick Powell">
+<meta name="twitter:title" content="Etsy Research &amp; Design System · Nick Powell">
 <meta name="twitter:description" content="AI agents that research Etsy niches, check profit and IP risk, design products and write listings, with approval on every one.">
 <meta name="twitter:image" content="https://nickpowell.dev/images/og-card.jpg">
 <link rel="canonical" href="https://nickpowell.dev/etsy-system.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261130m">
+<link rel="stylesheet" href="site.css?v=20261202">
 </head>
 <body>
-
-<div class="page">
-
-  <!-- ===== CV SIDEBAR ===== -->
-  <aside class="side">
-    <div class="photo"><img src="images/nick-powell.webp?v=3" alt="Nick Powell" width="96" height="96"></div>
-    <h1>Nick Powell</h1>
-    <p class="role">AI Tools &amp; Automation Builder</p>
-    <span class="status"><i></i>Open to work · freelance &amp; full-time</span>
-
-    <ul class="facts">
-      <li><span>Based in</span>United Kingdom</li>
-      <li><span>Works</span>Remote only</li>
-      <li><span>Focus</span>AI agents · video · admin</li>
-      <li><span>Contact</span>Email only</li>
-      <li><span>Replies</span>Within 2 working days</li>
-    </ul>
-
-    <div class="btns">
-      <a class="btn btn-accent" href="index.html#contact">Hire me ↗</a>
-    </div>
-    <div class="socials"><a href="mailto:nickapowell@pm.me">Email</a><a href="https://www.linkedin.com/in/nicholas-powell-3364541a/" target="_blank" rel="noopener me">LinkedIn</a></div>
-
-    <nav>
-      <a href="index.html">← Home</a>
-      <a href="work.html">All projects <span class="mono">→</span></a>
-      <a href="index.html#contact">Contact <span class="mono">→</span></a>
-    </nav>
-  </aside>
-
-  <main>
-    <!-- Built from work.html by tools/build_project_pages.py: edit work.html, not this file -->
-    <section class="case">
-      <a class="btn btn-ghost case-back" href="index.html#work">← Back to home page</a>
-      <div class="projects">
-        <article class="proj deck" id="etsy-system">
-          <button class="dg-shot deck-hero" data-full="images/deck/today.webp"><img src="images/deck/today.webp" alt="The dashboard's 'Today' view: products waiting for my approval, products in flight and the live Etsy and Printify connections" width="2000" height="989"></button>
-          <div class="body">
-            <div class="top"><span class="mono">Etsy automation</span><span class="tag ok">Live 24/7</span></div>
-            <h3>Etsy Research &amp; Design System: niche to live listing</h3>
-            <p><b>Problem:</b> a print-on-demand shop means finding niches that sell, checking trademarks, designing, listing and pricing every product by hand.</p>
-            <p><b>Built:</b> a team of agents on a remote server that works 24/7. Dennis researches niches against real Etsy data, Matt checks profit and IP risk, and Buncs designs the product and writes the listing. Everything lands on a dashboard I built, where each product waits for me to approve, change or reject it, with live Etsy and Printify connections.</p>
-            <p><b>Result:</b> 168 niche reports written, 396 weak or risky ideas dropped before any design work, and about 100 listings live. Matt, the manager agent, has handled 381 tasks.</p>
-            <p><b>Learned:</b> dropping weak ideas early costs far less than designing them. 396 ideas were dropped before any design work began.</p>
-            <div class="flow" aria-label="How it works"><span class="mono">How it works</span><div class="flow-row"><span class="flow-step">Dennis researches a niche</span><span class="flow-arrow">→</span><span class="flow-step">Matt checks profit &amp; IP risk</span><span class="flow-arrow">→</span><span class="flow-step">Buncs designs &amp; writes the listing</span><span class="flow-arrow">→</span><span class="flow-step flow-you">You approve</span><span class="flow-arrow">→</span><span class="flow-step">Live on Etsy</span></div></div>
-            <div class="tags"><span class="tag">Python</span><span class="tag">Etsy API</span><span class="tag">Printify API</span><span class="tag">Claude</span><span class="tag">Dashboard</span><span class="tag">Human approval</span></div>
-          </div>
-          <figure class="designs">
-            <figcaption class="mono">Designs the agents researched, drew and listed</figcaption>
-            <div class="design-grid">
-              <img src="images/etsy/wild-swimmer.jpg" alt="Wild Swimmer t-shirt design on a pink tee" loading="lazy" width="480" height="480">
-              <img src="images/etsy/krampus.jpg" alt="Krampus folk-horror Christmas t-shirt design" loading="lazy" width="480" height="480">
-              <img src="images/etsy/allotment.jpg" alt="Local Allotment Crew badge t-shirt design" loading="lazy" width="480" height="480">
-              <img src="images/etsy/moon-fox.jpg" alt="Fox howling at the moon sweatshirt design" loading="lazy" width="480" height="480">
-              <img src="images/etsy/garden-birds.jpg" alt="British garden birds field-guide t-shirt design" loading="lazy" width="480" height="480">
-              <img src="images/etsy/fly-agaric.jpg" alt="Fly agaric 'Admire, don't eat' mushroom sweatshirt design" loading="lazy" width="480" height="480">
-              <img src="images/etsy/folk-hare.jpg" alt="Folk-art hare linocut t-shirt design" loading="lazy" width="480" height="480">
-              <img src="images/etsy/trail-crew.jpg" alt="Local Trail Crew volunteer badge t-shirt design" loading="lazy" width="480" height="480">
-            </div>
-          </figure>
-          <figure class="designs">
-            <figcaption class="mono">Inside the dashboard · click to enlarge</figcaption>
-            <div class="deck-grid deck-grid-3">
-              <figure><button class="dg-shot" data-full="images/deck/dennis.webp"><img src="images/deck/dennis.webp" alt="Dennis, the niche researcher: task history of niches swept and killed" loading="lazy" width="2000" height="989"></button><figcaption class="mono">Dennis · research</figcaption></figure>
-              <figure><button class="dg-shot" data-full="images/deck/matt.webp"><img src="images/deck/matt.webp" alt="Matt, the manager agent: daily briefings and approved build tasks" loading="lazy" width="2000" height="989"></button><figcaption class="mono">Matt · manager</figcaption></figure>
-              <figure><button class="dg-shot" data-full="images/deck/buncs.webp"><img src="images/deck/buncs.webp" alt="Buncs, the product builder: a t-shirt design waiting for approve, changes or reject" loading="lazy" width="2000" height="989"></button><figcaption class="mono">Buncs · products</figcaption></figure>
-            </div>
-          </figure>
-        </article>
-      </div>
-
-      <dialog id="dg-lightbox" class="dg-lightbox" aria-label="Full-size image">
-        <form method="dialog"><button class="dg-close" aria-label="Close">×</button></form>
-        <img alt="">
-      </dialog>
-    </section>
-
-    <section>
-      <div class="contact">
-        <h2>Got a job that eats your <span class="serif accent">week?</span></h2>
-        <p>Email me the task that eats your time. I'll reply in writing, within 2 working days, with an honest answer on whether AI can help and what it would take.</p>
-        <div class="row"><a class="btn btn-accent" href="mailto:nickapowell@pm.me">Email me ↗</a><a class="btn btn-ghost" href="index.html">← Back to home</a></div>
-      </div>
-      <footer><span class="mono">© 2026 Nick Powell · <a href="https://www.linkedin.com/in/nicholas-powell-3364541a/" target="_blank" rel="noopener me">LinkedIn ↗</a></span><span class="mono">Built by hand, with a little help from AI</span></footer>
-    </section>
-  </main>
+<div class="proof site-head">
+  <div class="in">
+    <header class="nav">
+      <a class="wordmark" href="index.html">Nick Powell</a>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="work.html">Work</a>
+        <a href="design.html">Design</a>
+        <button class="mode" type="button" data-paper-toggle aria-pressed="false">Dark paper</button>
+        <a class="btn" href="index.html#contact">Email me</a>
+      </nav>
+    </header>
+  </div>
 </div>
-<script>
-  (function () {
-    const lb = document.getElementById('dg-lightbox');
-    if (!lb) return;
-    const img = lb.querySelector('img');
-    document.querySelectorAll('.dg-shot').forEach(btn => btn.addEventListener('click', () => {
-      img.src = btn.dataset.full;
-      img.alt = btn.querySelector('img').alt;
-      lb.showModal();
-    }));
-    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
-  })();
-</script>
+
+<main>
+  <!-- Built from work.html by tools/build_project_pages.py: edit work.html, not this file -->
+  <div class="in">
+    <p class="crumb"><a class="link" href="work.html">All work</a></p>
+    <article class="case-study" id="etsy-system">
+        <div class="case-top">
+          <div>
+            <h1>Etsy Research &amp; Design System</h1>
+            <p class="case-meta"><span>Etsy automation</span><span class="live">Running 24/7</span></p>
+          </div>
+          <dl class="pbrl">
+            <div><dt>Problem</dt><dd>A print-on-demand shop means finding niches that sell, checking trademarks, designing, listing and pricing every product by hand.</dd></div>
+            <div><dt>Built</dt><dd>A team of agents on a remote server that works 24/7. Dennis researches niches against real Etsy data, Matt checks profit and IP risk, and Buncs designs the product and writes the listing. Everything lands on a dashboard I built, where each product waits for me to approve, change or reject it, with live Etsy and Printify connections.</dd></div>
+            <div><dt>Result</dt><dd>168 niche reports written, 396 weak or risky ideas dropped before any design work, and about 100 listings live. Matt, the manager agent, has handled 381 tasks.</dd></div>
+            <div><dt>Learned</dt><dd>Dropping weak ideas early costs far less than designing them. 396 ideas were dropped before any design work began.</dd></div>
+          </dl>
+        </div>
+        <figure class="media marked"><button class="shot" type="button" data-full="images/deck/today.webp"><img src="images/deck/today.webp" alt="The dashboard's Today view: products waiting for my approval, products in flight and the live Etsy and Printify connections" width="2000" height="989"></button></figure>
+        <div class="flow">
+          <h3>How it works</h3>
+          <ol><li>Dennis researches a niche</li><li>Matt checks profit and IP risk</li><li>Buncs designs it and writes the listing</li><li class="you">You approve</li><li>It goes live on Etsy</li></ol>
+        </div>
+        <p class="built-with"><b>Built with</b> Python, the Etsy and Printify APIs, Claude, a custom dashboard and human approval.</p>
+        <figure class="gallery">
+          <figcaption class="gallery-title">Designs the agents researched, drew and listed</figcaption>
+          <div class="grid-4">
+            <img src="images/etsy/wild-swimmer.jpg" alt="Wild Swimmer t-shirt design on a pink tee" loading="lazy" width="480" height="480">
+            <img src="images/etsy/krampus.jpg" alt="Krampus folk-horror Christmas t-shirt design" loading="lazy" width="480" height="480">
+            <img src="images/etsy/allotment.jpg" alt="Local Allotment Crew badge t-shirt design" loading="lazy" width="480" height="480">
+            <img src="images/etsy/moon-fox.jpg" alt="Fox howling at the moon sweatshirt design" loading="lazy" width="480" height="480">
+            <img src="images/etsy/garden-birds.jpg" alt="British garden birds field-guide t-shirt design" loading="lazy" width="480" height="480">
+            <img src="images/etsy/fly-agaric.jpg" alt="Fly agaric 'Admire, don't eat' mushroom sweatshirt design" loading="lazy" width="480" height="480">
+            <img src="images/etsy/folk-hare.jpg" alt="Folk-art hare linocut t-shirt design" loading="lazy" width="480" height="480">
+            <img src="images/etsy/trail-crew.jpg" alt="Local Trail Crew volunteer badge t-shirt design" loading="lazy" width="480" height="480">
+          </div>
+        </figure>
+        <div class="gallery">
+          <p class="gallery-title">Inside the dashboard. Click a picture to enlarge it.</p>
+          <div class="grid-3">
+            <figure><button class="shot" type="button" data-full="images/deck/dennis.webp"><img src="images/deck/dennis.webp" alt="Dennis, the niche researcher: task history of niches swept and killed" loading="lazy" width="2000" height="989"></button><figcaption>Dennis, research</figcaption></figure>
+            <figure><button class="shot" type="button" data-full="images/deck/matt.webp"><img src="images/deck/matt.webp" alt="Matt, the manager agent: daily briefings and approved build tasks" loading="lazy" width="2000" height="989"></button><figcaption>Matt, manager</figcaption></figure>
+            <figure><button class="shot" type="button" data-full="images/deck/buncs.webp"><img src="images/deck/buncs.webp" alt="Buncs, the product builder: a t-shirt design waiting for approve, changes or reject" loading="lazy" width="2000" height="989"></button><figcaption>Buncs, products</figcaption></figure>
+          </div>
+        </div>
+      </article>
+  </div>
+
+  <!-- contact -->
+  <section class="contact proof" id="contact">
+    <div class="in">
+      <h2>Got a job that eats your week?</h2>
+      <p class="lede">Email me the task. I'll reply in writing within 2 working days with an honest answer on whether AI can help and what it would take.</p>
+      <div class="row">
+        <a class="btn primary" href="mailto:nickapowell@pm.me">Email me</a>
+        <span class="address">nickapowell@pm.me</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>© 2026 Nick Powell. <a class="link" href="https://www.linkedin.com/in/nicholas-powell-3364541a/" target="_blank" rel="noopener me">LinkedIn</a></span>
+    <span>Built by hand, with a little help from AI</span>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Full-size image">
+  <form method="dialog"><button type="submit" aria-label="Close">Close</button></form>
+  <img alt="">
+</dialog>
 </body>
 </html>

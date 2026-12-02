@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="description" content="Nick Powell's AI projects, demo videos and design work: inbox automation, stream clipping, multi-agent tools and channel branding.">
 <title>Work · Nick Powell</title>
-<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css?v=1">
+<script src="paper.js?v=1"></script>
+<link rel="preload" href="fonts/hedvig-letters-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css?v=2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Work · Nick Powell">
 <meta property="og:description" content="Case studies of Nick Powell's AI tools: problem, build, result. Live demo, demo video and real screenshots.">
@@ -21,284 +23,302 @@
 <meta name="twitter:image" content="https://nickpowell.dev/images/og-card.jpg">
 <link rel="canonical" href="https://nickpowell.dev/work.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261130m">
+<link rel="stylesheet" href="site.css?v=20261202">
 </head>
 <body>
+<div class="proof site-head">
+  <div class="in">
+    <header class="nav">
+      <a class="wordmark" href="index.html">Nick Powell</a>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="work.html">Work</a>
+        <a href="design.html">Design</a>
+        <button class="mode" type="button" data-paper-toggle aria-pressed="false">Dark paper</button>
+        <a class="btn" href="index.html#contact">Email me</a>
+      </nav>
+    </header>
+  </div>
+</div>
 
-<div class="page">
-
-  <!-- ===== CV SIDEBAR ===== -->
-  <aside class="side">
-    <div class="photo"><img src="images/nick-powell.webp?v=3" alt="Nick Powell" width="96" height="96"></div>
-    <h1>Nick Powell</h1>
-    <p class="role">AI Tools &amp; Automation Builder</p>
-    <span class="status"><i></i>Open to work · freelance &amp; full-time</span>
-
-    <ul class="facts">
-      <li><span>Based in</span>United Kingdom</li>
-      <li><span>Works</span>Remote only</li>
-      <li><span>Focus</span>AI agents · video · admin</li>
-      <li><span>Contact</span>Email only</li>
-      <li><span>Replies</span>Within 2 working days</li>
-    </ul>
-
-    <div class="btns">
-      <a class="btn btn-accent" href="index.html#contact">Hire me ↗</a>
+<main>
+  <div class="in">
+    <!-- page-head -->
+    <div class="page-head">
+      <h1>Everything I've built</h1>
+      <p class="lede">Five AI tools and a set of design agents. Each one shows the problem, what I built, the result and what I learned, with the real screenshots and demo videos.</p>
+      <ul class="jump">
+        <li><a href="#inbox-triage"><b>AI Inbox Triage</b><span>Live demo</span></a></li>
+        <li><a href="#etsy-system"><b>Etsy Research &amp; Design</b><span>Running 24/7</span></a></li>
+        <li><a href="#newsroom"><b>AI Newsroom</b><span>Running</span></a></li>
+        <li><a href="#stream-clipper"><b>Stream Clipper</b><span>Demo video</span></a></li>
+        <li><a href="#minecraft"><b>Minecraft Video Studio</b><span>Demo video</span></a></li>
+        <li><a href="#design"><b>Design agents</b><span>Channel kits and stream packs</span></a></li>
+      </ul>
     </div>
-    <div class="socials"><a href="mailto:nickapowell@pm.me">Email</a><a href="https://www.linkedin.com/in/nicholas-powell-3364541a/" target="_blank" rel="noopener me">LinkedIn</a></div>
+    <!-- /page-head -->
 
-    <nav>
-      <a href="index.html">← Home</a>
-      <a href="#projects">AI tools <span class="mono">01</span></a>
-      <a href="#design">Design work <span class="mono">02</span></a>
-      <a href="index.html#contact">Contact <span class="mono">→</span></a>
-    </nav>
-  </aside>
+    <section id="projects" aria-label="AI tools">
 
-  <main>
-    <a class="btn btn-ghost case-back" href="index.html#work">← Back to home page</a>
-    <!-- PROJECTS -->
-    <section id="projects">
-      <div class="label"><span class="mono">01 — AI tools I've built</span></div>
-      <h2>Proof it <span class="serif">works.</span></h2>
-      <div class="projects">
-
-        <article class="proj deck" id="inbox-triage">
-          <a class="shot-link" href="demos/inbox-triage.html"><img class="proj-shot" src="images/inbox-triage-shot.webp" alt="The AI Inbox Triage demo: a morning summary and emails labelled urgent, complaint and lead" width="1280" height="720"></a>
-          <div class="body">
-            <div class="top"><span class="mono">Business automation</span><span class="tag ok">Try the demo</span></div>
-            <h3>AI Inbox Triage</h3>
-            <p><b>Problem:</b> small businesses lose hours a week finding the urgent emails, invoices and leads. I've handled customer emails and orders by hand for years, in IT support and in my own online shops.</p>
-            <p><b>Built:</b> AI reads every email, labels it (urgent, lead, booking, invoice, complaint, spam), explains why, catches scams, drafts replies for a person to approve and writes a morning summary.</p>
-            <p><b>Result:</b> in the demo, 12 emails are sorted in one click: 3 jobs flagged for today (including a gas leak that gets safety steps first), 2 sales leads, an overdue supplier bill and a phishing scam caught.</p>
-            <p><b>Learned:</b> the AI should sort the inbox and write draft replies, but a person sends them. Safety issues, like a gas leak, always come first.</p>
-            <div class="flow" aria-label="How it works"><span class="mono">How it works</span><div class="flow-row"><span class="flow-step">New email</span><span class="flow-arrow">→</span><span class="flow-step">AI labels &amp; explains why</span><span class="flow-arrow">→</span><span class="flow-step">Drafts reply + morning summary</span><span class="flow-arrow">→</span><span class="flow-step flow-you">You approve &amp; send</span></div></div>
-            <div class="tags"><span class="tag">LLM classification</span><span class="tag">Email</span><span class="tag">Prompt design</span></div>
-            <a class="btn btn-accent demo-btn" href="demos/inbox-triage.html">Try the live demo ↗</a>
+      <article class="case-study" id="inbox-triage">
+        <div class="case-top">
+          <div>
+            <h2>AI Inbox Triage</h2>
+            <p class="case-meta"><span>Business automation</span><span class="live">Live demo</span></p>
+            <div class="actions"><a class="btn primary" href="demos/inbox-triage.html">Try the live demo</a></div>
           </div>
-        </article>
-        <article class="proj deck" id="etsy-system">
-          <button class="dg-shot deck-hero" data-full="images/deck/today.webp"><img src="images/deck/today.webp" alt="The dashboard's 'Today' view: products waiting for my approval, products in flight and the live Etsy and Printify connections" width="2000" height="989"></button>
-          <div class="body">
-            <div class="top"><span class="mono">Etsy automation</span><span class="tag ok">Live 24/7</span></div>
-            <h3>Etsy Research &amp; Design System: niche to live listing</h3>
-            <p><b>Problem:</b> a print-on-demand shop means finding niches that sell, checking trademarks, designing, listing and pricing every product by hand.</p>
-            <p><b>Built:</b> a team of agents on a remote server that works 24/7. Dennis researches niches against real Etsy data, Matt checks profit and IP risk, and Buncs designs the product and writes the listing. Everything lands on a dashboard I built, where each product waits for me to approve, change or reject it, with live Etsy and Printify connections.</p>
-            <p><b>Result:</b> 168 niche reports written, 396 weak or risky ideas dropped before any design work, and about 100 listings live. Matt, the manager agent, has handled 381 tasks.</p>
-            <p><b>Learned:</b> dropping weak ideas early costs far less than designing them. 396 ideas were dropped before any design work began.</p>
-            <div class="flow" aria-label="How it works"><span class="mono">How it works</span><div class="flow-row"><span class="flow-step">Dennis researches a niche</span><span class="flow-arrow">→</span><span class="flow-step">Matt checks profit &amp; IP risk</span><span class="flow-arrow">→</span><span class="flow-step">Buncs designs &amp; writes the listing</span><span class="flow-arrow">→</span><span class="flow-step flow-you">You approve</span><span class="flow-arrow">→</span><span class="flow-step">Live on Etsy</span></div></div>
-            <div class="tags"><span class="tag">Python</span><span class="tag">Etsy API</span><span class="tag">Printify API</span><span class="tag">Claude</span><span class="tag">Dashboard</span><span class="tag">Human approval</span></div>
+          <dl class="pbrl">
+            <div><dt>Problem</dt><dd>Small businesses lose hours a week finding the urgent emails, invoices and leads. I've handled customer emails and orders by hand for years, in IT support and in my own online shops.</dd></div>
+            <div><dt>Built</dt><dd>AI reads every email, labels it (urgent, lead, booking, invoice, complaint, spam), explains why, catches scams, drafts replies for a person to approve and writes a morning summary.</dd></div>
+            <div><dt>Result</dt><dd>In the demo, 12 emails are sorted in one click: 3 jobs flagged for today (including a gas leak that gets safety steps first), 2 sales leads, an overdue supplier bill and a phishing scam caught.</dd></div>
+            <div><dt>Learned</dt><dd>The AI should sort the inbox and write draft replies, but a person sends them. Safety issues, like a gas leak, always come first.</dd></div>
+          </dl>
+        </div>
+        <figure class="media marked"><a href="demos/inbox-triage.html"><img src="images/inbox-triage-shot.webp?v=2" alt="The AI Inbox Triage demo: a morning summary and emails labelled urgent, complaint and lead" width="1280" height="720"></a></figure>
+        <div class="flow">
+          <h3>How it works</h3>
+          <ol><li>A new email arrives</li><li>AI labels it and explains why</li><li>It drafts a reply and a morning summary</li><li class="you">You approve and send</li></ol>
+          <p class="flow-note">The orange line marks the steps a person does.</p>
+        </div>
+        <p class="built-with"><b>Built with</b> LLM classification, email and prompt design.</p>
+      </article>
+
+      <article class="case-study" id="etsy-system">
+        <div class="case-top">
+          <div>
+            <h2>Etsy Research &amp; Design System</h2>
+            <p class="case-meta"><span>Etsy automation</span><span class="live">Running 24/7</span></p>
           </div>
-          <figure class="designs">
-            <figcaption class="mono">Designs the agents researched, drew and listed</figcaption>
-            <div class="design-grid">
-              <img src="images/etsy/wild-swimmer.jpg" alt="Wild Swimmer t-shirt design on a pink tee" loading="lazy" width="480" height="480">
-              <img src="images/etsy/krampus.jpg" alt="Krampus folk-horror Christmas t-shirt design" loading="lazy" width="480" height="480">
-              <img src="images/etsy/allotment.jpg" alt="Local Allotment Crew badge t-shirt design" loading="lazy" width="480" height="480">
-              <img src="images/etsy/moon-fox.jpg" alt="Fox howling at the moon sweatshirt design" loading="lazy" width="480" height="480">
-              <img src="images/etsy/garden-birds.jpg" alt="British garden birds field-guide t-shirt design" loading="lazy" width="480" height="480">
-              <img src="images/etsy/fly-agaric.jpg" alt="Fly agaric 'Admire, don't eat' mushroom sweatshirt design" loading="lazy" width="480" height="480">
-              <img src="images/etsy/folk-hare.jpg" alt="Folk-art hare linocut t-shirt design" loading="lazy" width="480" height="480">
-              <img src="images/etsy/trail-crew.jpg" alt="Local Trail Crew volunteer badge t-shirt design" loading="lazy" width="480" height="480">
-            </div>
-          </figure>
-          <figure class="designs">
-            <figcaption class="mono">Inside the dashboard · click to enlarge</figcaption>
-            <div class="deck-grid deck-grid-3">
-              <figure><button class="dg-shot" data-full="images/deck/dennis.webp"><img src="images/deck/dennis.webp" alt="Dennis, the niche researcher: task history of niches swept and killed" loading="lazy" width="2000" height="989"></button><figcaption class="mono">Dennis · research</figcaption></figure>
-              <figure><button class="dg-shot" data-full="images/deck/matt.webp"><img src="images/deck/matt.webp" alt="Matt, the manager agent: daily briefings and approved build tasks" loading="lazy" width="2000" height="989"></button><figcaption class="mono">Matt · manager</figcaption></figure>
-              <figure><button class="dg-shot" data-full="images/deck/buncs.webp"><img src="images/deck/buncs.webp" alt="Buncs, the product builder: a t-shirt design waiting for approve, changes or reject" loading="lazy" width="2000" height="989"></button><figcaption class="mono">Buncs · products</figcaption></figure>
-            </div>
-          </figure>
-        </article>
-
-        <article class="proj deck" id="newsroom">
-          <button class="dg-shot deck-hero" data-full="images/newsroom.webp"><img src="images/newsroom.webp" alt="The Newsroom dashboard: Walter, Remy and Kyle with their status, 112 news items in 24 hours, one pitch waiting for approval and 127 videos live" loading="lazy" width="1600" height="871"></button>
-          <div class="body">
-            <div class="top"><span class="mono">Multi-agent AI</span><span class="tag ok">Live</span></div>
-            <h3>AI Newsroom: a YouTube channel run by three agents</h3>
-            <p><b>Problem:</b> a daily news channel means reading dozens of sites, scripting, editing and uploading, every day.</p>
-            <p><b>Built:</b> one agent finds stories, one pitches the best, one writes and produces the video. A dashboard shows what's waiting for approval and what each run cost.</p>
-            <p><b>Result:</b> 24 news feeds checked every hour at no AI cost; I approve the pitch, the script and the upload, and the agents do the rest.</p>
-            <p><b>Learned:</b> the newsroom also posts to TikTok, and posting every hour got that account held back. Now the agents follow posting limits, and anything that fails waits for me instead of retrying on its own.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">YouTube API</span><span class="tag">Voice cloning</span><span class="tag">Prompt design</span></div>
+          <dl class="pbrl">
+            <div><dt>Problem</dt><dd>A print-on-demand shop means finding niches that sell, checking trademarks, designing, listing and pricing every product by hand.</dd></div>
+            <div><dt>Built</dt><dd>A team of agents on a remote server that works 24/7. Dennis researches niches against real Etsy data, Matt checks profit and IP risk, and Buncs designs the product and writes the listing. Everything lands on a dashboard I built, where each product waits for me to approve, change or reject it, with live Etsy and Printify connections.</dd></div>
+            <div><dt>Result</dt><dd>168 niche reports written, 396 weak or risky ideas dropped before any design work, and about 100 listings live. Matt, the manager agent, has handled 381 tasks.</dd></div>
+            <div><dt>Learned</dt><dd>Dropping weak ideas early costs far less than designing them. 396 ideas were dropped before any design work began.</dd></div>
+          </dl>
+        </div>
+        <figure class="media marked"><button class="shot" type="button" data-full="images/deck/today.webp"><img src="images/deck/today.webp" alt="The dashboard's Today view: products waiting for my approval, products in flight and the live Etsy and Printify connections" width="2000" height="989"></button></figure>
+        <div class="flow">
+          <h3>How it works</h3>
+          <ol><li>Dennis researches a niche</li><li>Matt checks profit and IP risk</li><li>Buncs designs it and writes the listing</li><li class="you">You approve</li><li>It goes live on Etsy</li></ol>
+        </div>
+        <p class="built-with"><b>Built with</b> Python, the Etsy and Printify APIs, Claude, a custom dashboard and human approval.</p>
+        <figure class="gallery">
+          <figcaption class="gallery-title">Designs the agents researched, drew and listed</figcaption>
+          <div class="grid-4">
+            <img src="images/etsy/wild-swimmer.jpg" alt="Wild Swimmer t-shirt design on a pink tee" loading="lazy" width="480" height="480">
+            <img src="images/etsy/krampus.jpg" alt="Krampus folk-horror Christmas t-shirt design" loading="lazy" width="480" height="480">
+            <img src="images/etsy/allotment.jpg" alt="Local Allotment Crew badge t-shirt design" loading="lazy" width="480" height="480">
+            <img src="images/etsy/moon-fox.jpg" alt="Fox howling at the moon sweatshirt design" loading="lazy" width="480" height="480">
+            <img src="images/etsy/garden-birds.jpg" alt="British garden birds field-guide t-shirt design" loading="lazy" width="480" height="480">
+            <img src="images/etsy/fly-agaric.jpg" alt="Fly agaric 'Admire, don't eat' mushroom sweatshirt design" loading="lazy" width="480" height="480">
+            <img src="images/etsy/folk-hare.jpg" alt="Folk-art hare linocut t-shirt design" loading="lazy" width="480" height="480">
+            <img src="images/etsy/trail-crew.jpg" alt="Local Trail Crew volunteer badge t-shirt design" loading="lazy" width="480" height="480">
           </div>
-        </article>
-
-        <article class="proj deck" id="stream-clipper">
-          <video class="proj-video" src="videos/stream-clipper-demo.mp4?v=2" poster="images/stream-clipper-poster.webp" width="1280" height="720" controls muted playsinline preload="none" aria-label="Demo: the Stream Clipper reviewing a 7-hour stream and turning it into vertical clips"></video>
-          <div class="body">
-            <div class="top"><span class="mono">Video automation</span><span class="tag ok">Live</span></div>
-            <h3>Stream Clipper: VODs to vertical clips</h3>
-            <p><b>Problem:</b> clipping a long stream for TikTok, Reels and Shorts means hours of scrubbing and reframing.</p>
-            <p><b>Built:</b> transcribes the stream and chat, finds the best moments, cuts 9:16 clips with the face-cam placed, and drafts titles. One key to keep or drop each clip.</p>
-            <p><b>Result:</b> a 7-hour TheBurntPeanut stream was cut down to 31 kept moments, each with an AI title and caption. 25 finished vertical clips are in the library so far.</p>
-            <p><b>Learned:</b> the AI is good at finding good moments, but a person should still choose which clips get posted. That's why there's one key to keep or drop each clip.</p>
-            <div class="flow" aria-label="How it works"><span class="mono">How it works</span><div class="flow-row"><span class="flow-step">Paste a VOD link</span><span class="flow-arrow">→</span><span class="flow-step">Transcribe &amp; score every moment</span><span class="flow-arrow">→</span><span class="flow-step flow-you">You keep or drop</span><span class="flow-arrow">→</span><span class="flow-step">Cut 9:16 clips + AI titles</span><span class="flow-arrow">→</span><span class="flow-step flow-you">You post</span></div></div>
-            <div class="tags"><span class="tag">Node.js</span><span class="tag">FFmpeg</span><span class="tag">Speech-to-text</span><span class="tag">Claude API</span></div>
-            <p class="credit-note">Demo recorded on my own PC. Short excerpts of streams by HutchMF, lordkebun and TheBurntPeanut, shown to demonstrate the tool.</p>
+        </figure>
+        <div class="gallery">
+          <p class="gallery-title">Inside the dashboard. Click a picture to enlarge it.</p>
+          <div class="grid-3">
+            <figure><button class="shot" type="button" data-full="images/deck/dennis.webp"><img src="images/deck/dennis.webp" alt="Dennis, the niche researcher: task history of niches swept and killed" loading="lazy" width="2000" height="989"></button><figcaption>Dennis, research</figcaption></figure>
+            <figure><button class="shot" type="button" data-full="images/deck/matt.webp"><img src="images/deck/matt.webp" alt="Matt, the manager agent: daily briefings and approved build tasks" loading="lazy" width="2000" height="989"></button><figcaption>Matt, manager</figcaption></figure>
+            <figure><button class="shot" type="button" data-full="images/deck/buncs.webp"><img src="images/deck/buncs.webp" alt="Buncs, the product builder: a t-shirt design waiting for approve, changes or reject" loading="lazy" width="2000" height="989"></button><figcaption>Buncs, products</figcaption></figure>
           </div>
-        </article>
+        </div>
+      </article>
 
-
-        <article class="proj deck" id="minecraft">
-          <video class="proj-video" src="videos/minecraft-demo.mp4?v=1" poster="images/minecraft-demo-poster.webp" width="1280" height="720" controls muted playsinline preload="none" aria-label="Demo: how Minecraft Video Studio turns a blueprint into a finished build-guide video"></video>
-          <div class="body">
-            <div class="top"><span class="mono">Content automation</span><span class="tag ok">Built</span></div>
-            <h3>Minecraft Video Studio</h3>
-            <p><b>Problem:</b> regular gameplay videos take hours of playing, recording, re-takes and editing.</p>
-            <p><b>Built:</b> an app for my Pixelboy Vs Craft channel. I give it a blueprint; a bot joins a Minecraft server and builds it block by block like a player, the game records it, the app plans the camera shots, renders them and edits a finished video.</p>
-            <p><b>Result:</b> 6 finished build guides so far, each with a long video, a vertical short, thumbnails, a title and a description. Recording and editing run with no input from me.</p>
-            <p><b>Learned:</b> changing too many things at once kept breaking the recording. Now I make one change at a time and test it on a small build first.</p>
-            <div class="flow" aria-label="How it works"><span class="mono">How it works</span><div class="flow-row"><span class="flow-step">Blueprint</span><span class="flow-arrow">→</span><span class="flow-step">Bot builds it in-game</span><span class="flow-arrow">→</span><span class="flow-step">Replay recorded</span><span class="flow-arrow">→</span><span class="flow-step">Camera shots planned</span><span class="flow-arrow">→</span><span class="flow-step">Edited video + short</span></div></div>
-            <div class="tags"><span class="tag">Game bot</span><span class="tag">Screen recording</span><span class="tag">Video editing</span><span class="tag">Automation</span></div>
+      <article class="case-study" id="newsroom">
+        <div class="case-top">
+          <div>
+            <h2>AI Newsroom</h2>
+            <p class="case-meta"><span>Multi-agent AI</span><span class="live">Running</span></p>
           </div>
-          <figure class="designs">
-            <figcaption class="mono">More finished build guides · click to enlarge</figcaption>
-            <div class="deck-grid deck-grid-3">
-              <figure><button class="dg-shot" data-full="images/minecraft/horse-stable.webp"><img src="images/minecraft/horse-stable.webp" alt="Horse Stable build guide thumbnail" loading="lazy" width="1280" height="720"></button><figcaption class="mono">Horse stable</figcaption></figure>
-              <figure><button class="dg-shot" data-full="images/minecraft/modern-house.webp"><img src="images/minecraft/modern-house.webp" alt="Modern House 2 build guide thumbnail" loading="lazy" width="1280" height="720"></button><figcaption class="mono">Modern house</figcaption></figure>
-              <figure><button class="dg-shot" data-full="images/minecraft/mine-entrance.webp"><img src="images/minecraft/mine-entrance.webp" alt="Mine Entrance build guide thumbnail" loading="lazy" width="1280" height="720"></button><figcaption class="mono">Mine entrance</figcaption></figure>
-              <figure><button class="dg-shot" data-full="images/minecraft/survival-house.webp"><img src="images/minecraft/survival-house.webp" alt="Starter Survival House build guide thumbnail" loading="lazy" width="1280" height="720"></button><figcaption class="mono">Survival house</figcaption></figure>
-              <figure><button class="dg-shot" data-full="images/minecraft/copper-robot.webp"><img src="images/minecraft/copper-robot.webp" alt="Copper Robot test build thumbnail" loading="lazy" width="1280" height="720"></button><figcaption class="mono">Copper robot · test</figcaption></figure>
-            </div>
-          </figure>
-        </article>
+          <dl class="pbrl">
+            <div><dt>Problem</dt><dd>A daily news channel means reading dozens of sites, scripting, editing and uploading, every day.</dd></div>
+            <div><dt>Built</dt><dd>One agent finds stories, one pitches the best, one writes and produces the video. A dashboard shows what's waiting for approval and what each run cost.</dd></div>
+            <div><dt>Result</dt><dd>24 news feeds checked every hour at no AI cost. I approve the pitch, the script and the upload, and the agents do the rest.</dd></div>
+            <div><dt>Learned</dt><dd>The newsroom also posts to TikTok, and posting every hour got that account held back. Now the agents follow posting limits, and anything that fails waits for me instead of retrying on its own.</dd></div>
+          </dl>
+        </div>
+        <figure class="media marked"><button class="shot" type="button" data-full="images/newsroom.webp"><img src="images/newsroom.webp" alt="The Newsroom dashboard: Walter, Remy and Kyle with their status, 112 news items in 24 hours, one pitch waiting for approval and 127 videos live" loading="lazy" width="1600" height="871"></button></figure>
+        <p class="built-with"><b>Built with</b> Python, the YouTube API, voice cloning and prompt design.</p>
+      </article>
 
-      </div>
+      <article class="case-study" id="stream-clipper">
+        <div class="case-top">
+          <div>
+            <h2>Stream Clipper</h2>
+            <p class="case-meta"><span>Video automation</span><span class="live">Running</span></p>
+          </div>
+          <dl class="pbrl">
+            <div><dt>Problem</dt><dd>Clipping a long stream for TikTok, Reels and Shorts means hours of scrubbing and reframing.</dd></div>
+            <div><dt>Built</dt><dd>It transcribes the stream and chat, finds the best moments, cuts 9:16 clips with the face-cam placed, and drafts titles. One key keeps or drops each clip.</dd></div>
+            <div><dt>Result</dt><dd>A 7-hour TheBurntPeanut stream was cut down to 31 kept moments, each with an AI title and caption. 25 finished vertical clips are in the library so far.</dd></div>
+            <div><dt>Learned</dt><dd>The AI is good at finding good moments, but a person should still choose which clips get posted. That's why there's one key to keep or drop each clip.</dd></div>
+          </dl>
+        </div>
+        <figure class="media marked"><video src="videos/stream-clipper-demo.mp4?v=2" poster="images/stream-clipper-poster.webp" width="1280" height="720" controls muted playsinline preload="none" aria-label="Demo: the Stream Clipper reviewing a 7-hour stream and turning it into vertical clips"></video></figure>
+        <div class="flow">
+          <h3>How it works</h3>
+          <ol><li>Paste a VOD link</li><li>It transcribes and scores every moment</li><li class="you">You keep or drop</li><li>It cuts 9:16 clips with AI titles</li><li class="you">You post</li></ol>
+        </div>
+        <p class="built-with"><b>Built with</b> Node.js, FFmpeg, speech-to-text and the Claude API.</p>
+        <p class="credit-note">Demo recorded on my own PC. Short excerpts of streams by HutchMF, lordkebun and TheBurntPeanut, shown to demonstrate the tool.</p>
+      </article>
+
+      <article class="case-study" id="minecraft">
+        <div class="case-top">
+          <div>
+            <h2>Minecraft Video Studio</h2>
+            <p class="case-meta"><span>Content automation</span><span class="live">Built</span></p>
+          </div>
+          <dl class="pbrl">
+            <div><dt>Problem</dt><dd>Regular gameplay videos take hours of playing, recording, re-takes and editing.</dd></div>
+            <div><dt>Built</dt><dd>An app for my Pixelboy Vs Craft channel. I give it a blueprint; a bot joins a Minecraft server and builds it block by block like a player, the game records it, and the app plans the camera shots, renders them and edits a finished video.</dd></div>
+            <div><dt>Result</dt><dd>6 finished build guides so far, each with a long video, a vertical short, thumbnails, a title and a description. Recording and editing run with no input from me.</dd></div>
+            <div><dt>Learned</dt><dd>Changing too many things at once kept breaking the recording. Now I make one change at a time and test it on a small build first.</dd></div>
+          </dl>
+        </div>
+        <figure class="media marked"><video src="videos/minecraft-demo.mp4?v=1" poster="images/minecraft-demo-poster.webp" width="1280" height="720" controls muted playsinline preload="none" aria-label="Demo: how Minecraft Video Studio turns a blueprint into a finished build-guide video"></video></figure>
+        <div class="flow">
+          <h3>How it works</h3>
+          <ol><li>A blueprint goes in</li><li>A bot builds it in-game</li><li>The replay is recorded</li><li>Camera shots are planned</li><li>An edited video and short come out</li></ol>
+        </div>
+        <p class="built-with"><b>Built with</b> a game bot, screen recording, video editing and automation.</p>
+        <div class="gallery">
+          <p class="gallery-title">More finished build guides. Click a picture to enlarge it.</p>
+          <div class="grid-3">
+            <figure><button class="shot" type="button" data-full="images/minecraft/horse-stable.webp"><img src="images/minecraft/horse-stable.webp" alt="Horse Stable build guide thumbnail" loading="lazy" width="1280" height="720"></button><figcaption>Horse stable</figcaption></figure>
+            <figure><button class="shot" type="button" data-full="images/minecraft/modern-house.webp"><img src="images/minecraft/modern-house.webp" alt="Modern House 2 build guide thumbnail" loading="lazy" width="1280" height="720"></button><figcaption>Modern house</figcaption></figure>
+            <figure><button class="shot" type="button" data-full="images/minecraft/mine-entrance.webp"><img src="images/minecraft/mine-entrance.webp" alt="Mine Entrance build guide thumbnail" loading="lazy" width="1280" height="720"></button><figcaption>Mine entrance</figcaption></figure>
+            <figure><button class="shot" type="button" data-full="images/minecraft/survival-house.webp"><img src="images/minecraft/survival-house.webp" alt="Starter Survival House build guide thumbnail" loading="lazy" width="1280" height="720"></button><figcaption>Survival house</figcaption></figure>
+            <figure><button class="shot" type="button" data-full="images/minecraft/copper-robot.webp"><img src="images/minecraft/copper-robot.webp" alt="Copper Robot test build thumbnail" loading="lazy" width="1280" height="720"></button><figcaption>Copper robot, a test build</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
     </section>
 
-    <!-- DESIGN WORK -->
-    <section id="design">
-      <div class="label"><span class="mono">02 — Design work</span></div>
-      <h2>Made by my design <span class="serif">agents.</span></h2>
-      <p class="dg-lede">I built AI agents that take a brief, design the artwork in code, check it against the platform's sizes and rules, then wait for my yes. Everything here was made by them, for my own channels and a demo Twitch brand.</p>
+    <section id="design" class="case-study">
+      <!-- design-head -->
+      <div class="sec-head">
+        <h2>Made by my design agents</h2>
+        <p class="lede">I built AI agents that take a brief, design the artwork in code, check it against the platform's sizes and rules, then wait for my yes. Everything here was made by them, for my own channels and a demo Twitch brand.</p>
+      </div>
+      <!-- /design-head -->
 
-      <div class="dg-agents">
-        <div class="dg-agent"><span class="mono">Agent</span><h3>Finn</h3><p>YouTube thumbnails at 1280×720, readable at phone size, with a QA check before every draft.</p></div>
-        <div class="dg-agent"><span class="mono">Agent</span><h3>Bemo</h3><p>Full YouTube channel kits: banner, profile picture, thumbnail, intro, end screen, lower third and watermark.</p></div>
-        <div class="dg-agent"><span class="mono">Agent</span><h3>Jake</h3><p>Twitch stream packs: starting, BRB and offline screens, webcam frame, alerts, panels, emotes and sub badges.</p></div>
+      <div class="agents">
+        <div class="agent marked"><span class="role">Thumbnail agent</span><h3>Finn</h3><p>YouTube thumbnails at 1280×720, readable at phone size, with a check before every draft.</p></div>
+        <div class="agent marked"><span class="role">Channel kit agent</span><h3>Bemo</h3><p>Full YouTube channel kits: banner, profile picture, thumbnail, intro, end screen, lower third and watermark.</p></div>
+        <div class="agent marked"><span class="role">Stream pack agent</span><h3>Jake</h3><p>Twitch stream packs: starting, BRB and offline screens, webcam frame, alerts, panels, emotes and sub badges.</p></div>
       </div>
 
-      <article class="dg-kit">
-        <div class="top"><h3>Collect the Alphabet</h3><span class="tag ok">Thumbnail · Finn</span></div>
-        <p>A big title, one clear focal point and names that stay readable. Finn checks every draft at the sizes people actually see it: the search results and the sidebar on a phone.</p>
-        <div class="dg-ba">
-          <figure><button class="dg-shot" data-full="images/design/finn-alphabet-after.webp"><img src="images/design/finn-alphabet-after.webp" alt="Thumbnail: Collect the Alphabet, Pixelboy x KingKaydenPlays" loading="lazy" width="1280" height="720"></button><figcaption class="mono">Full size · 1280×720</figcaption></figure>
-          <figure class="dg-qa">
-            <div class="dg-qa-row">
+      <article class="kit">
+        <div class="kit-top"><h3>Collect the Alphabet<span class="by">Thumbnail by Finn</span></h3><p>A big title, one clear focal point and names that stay readable. Finn checks every draft at the sizes people actually see it: the search results and the sidebar on a phone.</p></div>
+        <div class="qa">
+          <figure><button class="shot" type="button" data-full="images/design/finn-alphabet-after.webp"><img src="images/design/finn-alphabet-after.webp" alt="Thumbnail: Collect the Alphabet, Pixelboy x KingKaydenPlays" loading="lazy" width="1280" height="720"></button><figcaption>Full size, 1280×720</figcaption></figure>
+          <figure>
+            <div class="qa-sizes">
               <img src="images/design/finn-alphabet-360.webp" alt="The same thumbnail at 360 pixels wide" loading="lazy" width="360" height="202">
               <img src="images/design/finn-alphabet-168.webp" alt="The same thumbnail at 168 pixels wide" loading="lazy" width="168" height="94">
             </div>
-            <figcaption class="mono">QA check · 360px and 168px, still readable</figcaption>
+            <figcaption>Checked at 360px and 168px wide, and still readable</figcaption>
           </figure>
         </div>
       </article>
 
-      <article class="dg-kit">
-        <div class="top"><h3>XP Bites</h3><span class="tag ok">Channel kit · Bemo</span></div>
-        <p>Fast gaming-news channel: a lime "bitten" XP orb, hot pink and cyan on ink, tape-strip banner.</p>
-        <div class="dg-grid">
-          <button class="dg-shot dg-wide" data-full="images/design/xp-bites-banner.webp"><img src="images/design/xp-bites-banner.webp" alt="XP Bites channel banner" loading="lazy" width="1600" height="900"></button>
-          <button class="dg-shot" data-full="images/design/xp-bites-thumbnail.webp"><img src="images/design/xp-bites-thumbnail.webp" alt="XP Bites thumbnail: This patch changes everything" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot" data-full="images/design/xp-bites-end-screen.webp"><img src="images/design/xp-bites-end-screen.webp" alt="XP Bites end screen" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot" data-full="images/design/xp-bites-intro.webp"><img src="images/design/xp-bites-intro.webp" alt="XP Bites intro card" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot dg-square" data-full="images/design/xp-bites-profile.webp"><img src="images/design/xp-bites-profile.webp" alt="XP Bites profile picture" loading="lazy" width="480" height="480"></button>
+      <article class="kit">
+        <div class="kit-top"><h3>XP Bites<span class="by">Channel kit by Bemo</span></h3><p>A fast gaming-news channel: a lime "bitten" XP orb, hot pink and cyan on ink, and a tape-strip banner.</p></div>
+        <div class="kit-grid">
+          <button class="shot wide" type="button" data-full="images/design/xp-bites-banner.webp"><img src="images/design/xp-bites-banner.webp" alt="XP Bites channel banner" loading="lazy" width="1600" height="900"></button>
+          <button class="shot" type="button" data-full="images/design/xp-bites-thumbnail.webp"><img src="images/design/xp-bites-thumbnail.webp" alt="XP Bites thumbnail: This patch changes everything" loading="lazy" width="1280" height="720"></button>
+          <button class="shot" type="button" data-full="images/design/xp-bites-end-screen.webp"><img src="images/design/xp-bites-end-screen.webp" alt="XP Bites end screen" loading="lazy" width="1280" height="720"></button>
+          <button class="shot" type="button" data-full="images/design/xp-bites-intro.webp"><img src="images/design/xp-bites-intro.webp" alt="XP Bites intro card" loading="lazy" width="1280" height="720"></button>
+          <button class="shot square" type="button" data-full="images/design/xp-bites-profile.webp"><img src="images/design/xp-bites-profile.webp" alt="XP Bites profile picture" loading="lazy" width="480" height="480"></button>
         </div>
-        <figure class="dg-live">
-          <button class="dg-shot" data-full="images/design/xp-bites-youtube.webp"><img src="images/design/xp-bites-youtube.webp" alt="The XP Bites YouTube channel page using the new banner and profile picture" loading="lazy" width="1600" height="639"></button>
-          <figcaption><span class="tag ok">Live</span><span class="mono">In use on YouTube</span><a class="dg-link" href="https://www.youtube.com/@XPbitesNews" target="_blank" rel="noopener">@XPbitesNews ↗</a></figcaption>
+        <figure class="in-use">
+          <button class="shot" type="button" data-full="images/design/xp-bites-youtube.webp"><img src="images/design/xp-bites-youtube.webp" alt="The XP Bites YouTube channel page using the new banner and profile picture" loading="lazy" width="1600" height="639"></button>
+          <figcaption><b>Live on YouTube</b><a class="link" href="https://www.youtube.com/@XPbitesNews" target="_blank" rel="noopener">@XPbitesNews</a></figcaption>
         </figure>
       </article>
 
-      <article class="dg-kit">
-        <div class="top"><h3>NoInstructionsIncluded</h3><span class="tag ok">Twitch pack · Jake</span></div>
-        <p>A full stream pack (made as a demo channel) built around flat-pack chaos: every screen is a page from an instruction manual, with a cardboard-box mascot and one leftover pink screw. Tagline: "Some assembly required."</p>
-        <div class="dg-grid">
-          <button class="dg-shot dg-wide" data-full="images/design/jake-starting-soon.webp"><img src="images/design/jake-starting-soon.webp" alt="Starting soon screen styled as step 1 of an instruction manual" loading="lazy" width="1600" height="900"></button>
-          <button class="dg-shot" data-full="images/design/jake-brb.webp"><img src="images/design/jake-brb.webp" alt="Be right back screen" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot" data-full="images/design/jake-stream-ending.webp"><img src="images/design/jake-stream-ending.webp" alt="Stream ending screen: Thanks for watching" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot" data-full="images/design/jake-offline.webp"><img src="images/design/jake-offline.webp" alt="Offline screen" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot dg-square" data-full="images/design/jake-profile-picture.webp"><img src="images/design/jake-profile-picture.webp" alt="Profile picture of the cardboard-box mascot" loading="lazy" width="480" height="480"></button>
+      <article class="kit">
+        <div class="kit-top"><h3>NoInstructionsIncluded<span class="by">Twitch pack by Jake</span></h3><p>A full stream pack, made for a demo channel, built around flat-pack chaos: every screen is a page from an instruction manual, with a cardboard-box mascot and one leftover pink screw. Tagline: "Some assembly required."</p></div>
+        <div class="kit-grid">
+          <button class="shot wide" type="button" data-full="images/design/jake-starting-soon.webp"><img src="images/design/jake-starting-soon.webp" alt="Starting soon screen styled as step 1 of an instruction manual" loading="lazy" width="1600" height="900"></button>
+          <button class="shot" type="button" data-full="images/design/jake-brb.webp"><img src="images/design/jake-brb.webp" alt="Be right back screen" loading="lazy" width="1280" height="720"></button>
+          <button class="shot" type="button" data-full="images/design/jake-stream-ending.webp"><img src="images/design/jake-stream-ending.webp" alt="Stream ending screen: Thanks for watching" loading="lazy" width="1280" height="720"></button>
+          <button class="shot" type="button" data-full="images/design/jake-offline.webp"><img src="images/design/jake-offline.webp" alt="Offline screen" loading="lazy" width="1280" height="720"></button>
+          <button class="shot square" type="button" data-full="images/design/jake-profile-picture.webp"><img src="images/design/jake-profile-picture.webp" alt="Profile picture of the cardboard-box mascot" loading="lazy" width="480" height="480"></button>
         </div>
-        <div class="dg-parts">
-          <figure><button class="dg-shot" data-full="images/design/jake-emotes-badges.webp"><img src="images/design/jake-emotes-badges.webp" alt="Seven mascot emotes and six subscriber badges shaped like nuts and screws" loading="lazy" width="1280" height="720"></button><figcaption class="mono">7 emotes · 6 sub badges</figcaption></figure>
-          <figure><button class="dg-shot" data-full="images/design/jake-alerts.webp"><img src="images/design/jake-alerts.webp" alt="Follow, sub, gift sub, raid and donation alerts drawn as cardboard boxes" loading="lazy" width="1280" height="720"></button><figcaption class="mono">5 stream alerts</figcaption></figure>
-          <figure><button class="dg-shot" data-full="images/design/jake-panels.webp"><img src="images/design/jake-panels.webp" alt="About, schedule, rules, Discord and support channel panels" loading="lazy" width="1280" height="720"></button><figcaption class="mono">5 channel panels</figcaption></figure>
-        </div>
-      </article>
-
-      <details class="dg-more">
-        <summary>See 3 more channel kits by Bemo: Pixelboy Vs Craft, Lost Sock Studio, TwitchPicks</summary>
-      <article class="dg-kit">
-        <div class="top"><h3>Pixelboy Vs Craft</h3><span class="tag ok">Channel kit · Bemo</span></div>
-        <p>Minecraft builds channel: the existing mascot kept untouched, pixel type and a night-sky block world.</p>
-        <div class="dg-grid">
-          <button class="dg-shot dg-wide" data-full="images/design/pixelboy-banner.webp"><img src="images/design/pixelboy-banner.webp" alt="Pixelboy Vs Craft channel banner" loading="lazy" width="1600" height="900"></button>
-          <button class="dg-shot" data-full="images/design/pixelboy-thumbnail.webp"><img src="images/design/pixelboy-thumbnail.webp" alt="Pixelboy Vs Craft thumbnail: Giant castle build" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot" data-full="images/design/pixelboy-end-screen.webp"><img src="images/design/pixelboy-end-screen.webp" alt="Pixelboy Vs Craft end screen" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot" data-full="images/design/pixelboy-intro.webp"><img src="images/design/pixelboy-intro.webp" alt="Pixelboy Vs Craft intro card" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot dg-square" data-full="images/design/pixelboy-profile.webp"><img src="images/design/pixelboy-profile.webp" alt="Pixelboy Vs Craft profile picture" loading="lazy" width="480" height="480"></button>
-        </div>
-        <figure class="dg-live">
-          <button class="dg-shot" data-full="images/design/pixelboy-youtube.webp"><img src="images/design/pixelboy-youtube.webp" alt="The Pixelboy Vs Craft YouTube channel page using the new banner and profile picture" loading="lazy" width="1600" height="592"></button>
-          <figcaption><span class="tag ok">Live</span><span class="mono">In use on YouTube</span><a class="dg-link" href="https://www.youtube.com/@PixelboyVsCraft" target="_blank" rel="noopener">@PixelboyVsCraft ↗</a></figcaption>
-        </figure>
-      </article>
-
-      <article class="dg-kit">
-        <div class="top"><h3>Lost Sock Studio</h3><span class="tag ok">Channel kit · Bemo</span></div>
-        <p>Indie games channel: built around the existing sock emblem, navy stripes with warm yellow and red.</p>
-        <div class="dg-grid">
-          <button class="dg-shot dg-wide" data-full="images/design/lost-sock-banner.webp"><img src="images/design/lost-sock-banner.webp" alt="Lost Sock Studio channel banner" loading="lazy" width="1600" height="900"></button>
-          <button class="dg-shot" data-full="images/design/lost-sock-thumbnail.webp"><img src="images/design/lost-sock-thumbnail.webp" alt="Lost Sock Studio thumbnail" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot" data-full="images/design/lost-sock-end-screen.webp"><img src="images/design/lost-sock-end-screen.webp" alt="Lost Sock Studio end screen" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot" data-full="images/design/lost-sock-intro.webp"><img src="images/design/lost-sock-intro.webp" alt="Lost Sock Studio intro card" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot dg-square" data-full="images/design/lost-sock-profile.webp"><img src="images/design/lost-sock-profile.webp" alt="Lost Sock Studio profile picture" loading="lazy" width="480" height="480"></button>
+        <div class="kit-parts">
+          <figure><button class="shot" type="button" data-full="images/design/jake-emotes-badges.webp"><img src="images/design/jake-emotes-badges.webp" alt="Seven mascot emotes and six subscriber badges shaped like nuts and screws" loading="lazy" width="1280" height="720"></button><figcaption>7 emotes and 6 sub badges</figcaption></figure>
+          <figure><button class="shot" type="button" data-full="images/design/jake-alerts.webp"><img src="images/design/jake-alerts.webp" alt="Follow, sub, gift sub, raid and donation alerts drawn as cardboard boxes" loading="lazy" width="1280" height="720"></button><figcaption>5 stream alerts</figcaption></figure>
+          <figure><button class="shot" type="button" data-full="images/design/jake-panels.webp"><img src="images/design/jake-panels.webp" alt="About, schedule, rules, Discord and support channel panels" loading="lazy" width="1280" height="720"></button><figcaption>5 channel panels</figcaption></figure>
         </div>
       </article>
 
-      <article class="dg-kit">
-        <div class="top"><h3>TwitchPicks</h3><span class="tag ok">Channel kit · Bemo</span></div>
-        <p>Stream highlights channel: bold italic type, black and white with a gold-to-orange accent.</p>
-        <div class="dg-grid">
-          <button class="dg-shot dg-wide" data-full="images/design/twitchpicks-banner.webp"><img src="images/design/twitchpicks-banner.webp" alt="TwitchPicks channel banner" loading="lazy" width="1600" height="900"></button>
-          <button class="dg-shot" data-full="images/design/twitchpicks-thumbnail.webp"><img src="images/design/twitchpicks-thumbnail.webp" alt="TwitchPicks thumbnail" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot" data-full="images/design/twitchpicks-end-screen.webp"><img src="images/design/twitchpicks-end-screen.webp" alt="TwitchPicks end screen: Thanks for watching" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot" data-full="images/design/twitchpicks-intro.webp"><img src="images/design/twitchpicks-intro.webp" alt="TwitchPicks intro card" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot dg-square" data-full="images/design/twitchpicks-profile.webp"><img src="images/design/twitchpicks-profile.webp" alt="TwitchPicks profile picture" loading="lazy" width="480" height="480"></button>
-        </div>
-      </article>
+      <details class="more-kits">
+        <summary>3 more channel kits by Bemo: Pixelboy Vs Craft, Lost Sock Studio and TwitchPicks</summary>
+        <article class="kit">
+          <div class="kit-top"><h3>Pixelboy Vs Craft<span class="by">Channel kit by Bemo</span></h3><p>A Minecraft builds channel: the existing mascot kept untouched, pixel type and a night-sky block world.</p></div>
+          <div class="kit-grid">
+            <button class="shot wide" type="button" data-full="images/design/pixelboy-banner.webp"><img src="images/design/pixelboy-banner.webp" alt="Pixelboy Vs Craft channel banner" loading="lazy" width="1600" height="900"></button>
+            <button class="shot" type="button" data-full="images/design/pixelboy-thumbnail.webp"><img src="images/design/pixelboy-thumbnail.webp" alt="Pixelboy Vs Craft thumbnail: Giant castle build" loading="lazy" width="1280" height="720"></button>
+            <button class="shot" type="button" data-full="images/design/pixelboy-end-screen.webp"><img src="images/design/pixelboy-end-screen.webp" alt="Pixelboy Vs Craft end screen" loading="lazy" width="1280" height="720"></button>
+            <button class="shot" type="button" data-full="images/design/pixelboy-intro.webp"><img src="images/design/pixelboy-intro.webp" alt="Pixelboy Vs Craft intro card" loading="lazy" width="1280" height="720"></button>
+            <button class="shot square" type="button" data-full="images/design/pixelboy-profile.webp"><img src="images/design/pixelboy-profile.webp" alt="Pixelboy Vs Craft profile picture" loading="lazy" width="480" height="480"></button>
+          </div>
+          <figure class="in-use">
+            <button class="shot" type="button" data-full="images/design/pixelboy-youtube.webp"><img src="images/design/pixelboy-youtube.webp" alt="The Pixelboy Vs Craft YouTube channel page using the new banner and profile picture" loading="lazy" width="1600" height="592"></button>
+            <figcaption><b>Live on YouTube</b><a class="link" href="https://www.youtube.com/@PixelboyVsCraft" target="_blank" rel="noopener">@PixelboyVsCraft</a></figcaption>
+          </figure>
+        </article>
+        <article class="kit">
+          <div class="kit-top"><h3>Lost Sock Studio<span class="by">Channel kit by Bemo</span></h3><p>An indie games channel built around the existing sock emblem: navy stripes with warm yellow and red.</p></div>
+          <div class="kit-grid">
+            <button class="shot wide" type="button" data-full="images/design/lost-sock-banner.webp"><img src="images/design/lost-sock-banner.webp" alt="Lost Sock Studio channel banner" loading="lazy" width="1600" height="900"></button>
+            <button class="shot" type="button" data-full="images/design/lost-sock-thumbnail.webp"><img src="images/design/lost-sock-thumbnail.webp" alt="Lost Sock Studio thumbnail" loading="lazy" width="1280" height="720"></button>
+            <button class="shot" type="button" data-full="images/design/lost-sock-end-screen.webp"><img src="images/design/lost-sock-end-screen.webp" alt="Lost Sock Studio end screen" loading="lazy" width="1280" height="720"></button>
+            <button class="shot" type="button" data-full="images/design/lost-sock-intro.webp"><img src="images/design/lost-sock-intro.webp" alt="Lost Sock Studio intro card" loading="lazy" width="1280" height="720"></button>
+            <button class="shot square" type="button" data-full="images/design/lost-sock-profile.webp"><img src="images/design/lost-sock-profile.webp" alt="Lost Sock Studio profile picture" loading="lazy" width="480" height="480"></button>
+          </div>
+        </article>
+        <article class="kit">
+          <div class="kit-top"><h3>TwitchPicks<span class="by">Channel kit by Bemo</span></h3><p>A stream highlights channel: bold italic type, black and white with a gold-to-orange accent.</p></div>
+          <div class="kit-grid">
+            <button class="shot wide" type="button" data-full="images/design/twitchpicks-banner.webp"><img src="images/design/twitchpicks-banner.webp" alt="TwitchPicks channel banner" loading="lazy" width="1600" height="900"></button>
+            <button class="shot" type="button" data-full="images/design/twitchpicks-thumbnail.webp"><img src="images/design/twitchpicks-thumbnail.webp" alt="TwitchPicks thumbnail" loading="lazy" width="1280" height="720"></button>
+            <button class="shot" type="button" data-full="images/design/twitchpicks-end-screen.webp"><img src="images/design/twitchpicks-end-screen.webp" alt="TwitchPicks end screen: Thanks for watching" loading="lazy" width="1280" height="720"></button>
+            <button class="shot" type="button" data-full="images/design/twitchpicks-intro.webp"><img src="images/design/twitchpicks-intro.webp" alt="TwitchPicks intro card" loading="lazy" width="1280" height="720"></button>
+            <button class="shot square" type="button" data-full="images/design/twitchpicks-profile.webp"><img src="images/design/twitchpicks-profile.webp" alt="TwitchPicks profile picture" loading="lazy" width="480" height="480"></button>
+          </div>
+        </article>
       </details>
-
-      <dialog id="dg-lightbox" class="dg-lightbox" aria-label="Full-size image">
-        <form method="dialog"><button class="dg-close" aria-label="Close">×</button></form>
-        <img alt="">
-      </dialog>
     </section>
+  </div>
 
-    <section>
-      <div class="contact">
-        <h2>Got a job that eats your <span class="serif accent">week?</span></h2>
-        <p>Email me the task that eats your time. I'll reply in writing, within 2 working days, with an honest answer on whether AI can help and what it would take.</p>
-        <div class="row"><a class="btn btn-accent" href="mailto:nickapowell@pm.me">Email me ↗</a><a class="btn btn-ghost" href="index.html">← Back to home</a></div>
+  <!-- contact -->
+  <section class="contact proof" id="contact">
+    <div class="in">
+      <h2>Got a job that eats your week?</h2>
+      <p class="lede">Email me the task. I'll reply in writing within 2 working days with an honest answer on whether AI can help and what it would take.</p>
+      <div class="row">
+        <a class="btn primary" href="mailto:nickapowell@pm.me">Email me</a>
+        <span class="address">nickapowell@pm.me</span>
       </div>
-      <footer><span class="mono">© 2026 Nick Powell · <a href="https://www.linkedin.com/in/nicholas-powell-3364541a/" target="_blank" rel="noopener me">LinkedIn ↗</a></span><span class="mono">Built by hand, with a little help from AI</span></footer>
-    </section>
-  </main>
-</div>
-<script>
-  (function () {
-    const lb = document.getElementById('dg-lightbox');
-    if (!lb) return;
-    const img = lb.querySelector('img');
-    document.querySelectorAll('.dg-shot').forEach(btn => btn.addEventListener('click', () => {
-      img.src = btn.dataset.full;
-      img.alt = btn.querySelector('img').alt;
-      lb.showModal();
-    }));
-    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
-  })();
-</script>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>© 2026 Nick Powell. <a class="link" href="https://www.linkedin.com/in/nicholas-powell-3364541a/" target="_blank" rel="noopener me">LinkedIn</a></span>
+    <span>Built by hand, with a little help from AI</span>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Full-size image">
+  <form method="dialog"><button type="submit" aria-label="Close">Close</button></form>
+  <img alt="">
+</dialog>
 </body>
 </html>

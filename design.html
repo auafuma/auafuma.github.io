@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="description" content="Channel kits, thumbnails and Twitch stream packs made by Nick Powell&#x27;s design agents.">
 <title>Design work · Nick Powell</title>
-<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css?v=1">
+<script src="paper.js?v=1"></script>
+<link rel="preload" href="fonts/hedvig-letters-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css?v=2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Design work · Nick Powell">
 <meta property="og:description" content="Channel kits, thumbnails and Twitch stream packs made by Nick Powell&#x27;s design agents.">
@@ -21,172 +23,150 @@
 <meta name="twitter:image" content="https://nickpowell.dev/images/og-card.jpg">
 <link rel="canonical" href="https://nickpowell.dev/design.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261130m">
+<link rel="stylesheet" href="site.css?v=20261202">
 </head>
 <body>
+<div class="proof site-head">
+  <div class="in">
+    <header class="nav">
+      <a class="wordmark" href="index.html">Nick Powell</a>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="work.html">Work</a>
+        <a href="design.html">Design</a>
+        <button class="mode" type="button" data-paper-toggle aria-pressed="false">Dark paper</button>
+        <a class="btn" href="index.html#contact">Email me</a>
+      </nav>
+    </header>
+  </div>
+</div>
 
-<div class="page">
+<main>
+  <!-- Built from work.html by tools/build_project_pages.py: edit work.html, not this file -->
+  <div class="in">
+    <p class="crumb"><a class="link" href="work.html">All work</a></p>
+    <section id="design" class="case-study">
+      <!-- design-head -->
+      <div class="sec-head">
+        <h1>Made by my design agents</h1>
+        <p class="lede">I built AI agents that take a brief, design the artwork in code, check it against the platform's sizes and rules, then wait for my yes. Everything here was made by them, for my own channels and a demo Twitch brand.</p>
+      </div>
+      <!-- /design-head -->
 
-  <!-- ===== CV SIDEBAR ===== -->
-  <aside class="side">
-    <div class="photo"><img src="images/nick-powell.webp?v=3" alt="Nick Powell" width="96" height="96"></div>
-    <h1>Nick Powell</h1>
-    <p class="role">AI Tools &amp; Automation Builder</p>
-    <span class="status"><i></i>Open to work · freelance &amp; full-time</span>
-
-    <ul class="facts">
-      <li><span>Based in</span>United Kingdom</li>
-      <li><span>Works</span>Remote only</li>
-      <li><span>Focus</span>AI agents · video · admin</li>
-      <li><span>Contact</span>Email only</li>
-      <li><span>Replies</span>Within 2 working days</li>
-    </ul>
-
-    <div class="btns">
-      <a class="btn btn-accent" href="index.html#contact">Hire me ↗</a>
-    </div>
-    <div class="socials"><a href="mailto:nickapowell@pm.me">Email</a><a href="https://www.linkedin.com/in/nicholas-powell-3364541a/" target="_blank" rel="noopener me">LinkedIn</a></div>
-
-    <nav>
-      <a href="index.html">← Home</a>
-      <a href="work.html">All projects <span class="mono">→</span></a>
-      <a href="index.html#contact">Contact <span class="mono">→</span></a>
-    </nav>
-  </aside>
-
-  <main>
-    <!-- Built from work.html by tools/build_project_pages.py: edit work.html, not this file -->
-    <section class="case">
-      <a class="btn btn-ghost case-back" href="index.html#work">← Back to home page</a>
-      <div class="label"><span class="mono">Design work</span></div>
-      <h2>Made by my design <span class="serif">agents.</span></h2>
-      <p class="dg-lede">I built AI agents that take a brief, design the artwork in code, check it against the platform's sizes and rules, then wait for my yes. Everything here was made by them, for my own channels and a demo Twitch brand.</p>
-
-      <div class="dg-agents">
-        <div class="dg-agent"><span class="mono">Agent</span><h3>Finn</h3><p>YouTube thumbnails at 1280×720, readable at phone size, with a QA check before every draft.</p></div>
-        <div class="dg-agent"><span class="mono">Agent</span><h3>Bemo</h3><p>Full YouTube channel kits: banner, profile picture, thumbnail, intro, end screen, lower third and watermark.</p></div>
-        <div class="dg-agent"><span class="mono">Agent</span><h3>Jake</h3><p>Twitch stream packs: starting, BRB and offline screens, webcam frame, alerts, panels, emotes and sub badges.</p></div>
+      <div class="agents">
+        <div class="agent marked"><span class="role">Thumbnail agent</span><h3>Finn</h3><p>YouTube thumbnails at 1280×720, readable at phone size, with a check before every draft.</p></div>
+        <div class="agent marked"><span class="role">Channel kit agent</span><h3>Bemo</h3><p>Full YouTube channel kits: banner, profile picture, thumbnail, intro, end screen, lower third and watermark.</p></div>
+        <div class="agent marked"><span class="role">Stream pack agent</span><h3>Jake</h3><p>Twitch stream packs: starting, BRB and offline screens, webcam frame, alerts, panels, emotes and sub badges.</p></div>
       </div>
 
-      <article class="dg-kit">
-        <div class="top"><h3>Collect the Alphabet</h3><span class="tag ok">Thumbnail · Finn</span></div>
-        <p>A big title, one clear focal point and names that stay readable. Finn checks every draft at the sizes people actually see it: the search results and the sidebar on a phone.</p>
-        <div class="dg-ba">
-          <figure><button class="dg-shot" data-full="images/design/finn-alphabet-after.webp"><img src="images/design/finn-alphabet-after.webp" alt="Thumbnail: Collect the Alphabet, Pixelboy x KingKaydenPlays" loading="lazy" width="1280" height="720"></button><figcaption class="mono">Full size · 1280×720</figcaption></figure>
-          <figure class="dg-qa">
-            <div class="dg-qa-row">
+      <article class="kit">
+        <div class="kit-top"><h3>Collect the Alphabet<span class="by">Thumbnail by Finn</span></h3><p>A big title, one clear focal point and names that stay readable. Finn checks every draft at the sizes people actually see it: the search results and the sidebar on a phone.</p></div>
+        <div class="qa">
+          <figure><button class="shot" type="button" data-full="images/design/finn-alphabet-after.webp"><img src="images/design/finn-alphabet-after.webp" alt="Thumbnail: Collect the Alphabet, Pixelboy x KingKaydenPlays" loading="lazy" width="1280" height="720"></button><figcaption>Full size, 1280×720</figcaption></figure>
+          <figure>
+            <div class="qa-sizes">
               <img src="images/design/finn-alphabet-360.webp" alt="The same thumbnail at 360 pixels wide" loading="lazy" width="360" height="202">
               <img src="images/design/finn-alphabet-168.webp" alt="The same thumbnail at 168 pixels wide" loading="lazy" width="168" height="94">
             </div>
-            <figcaption class="mono">QA check · 360px and 168px, still readable</figcaption>
+            <figcaption>Checked at 360px and 168px wide, and still readable</figcaption>
           </figure>
         </div>
       </article>
 
-      <article class="dg-kit">
-        <div class="top"><h3>XP Bites</h3><span class="tag ok">Channel kit · Bemo</span></div>
-        <p>Fast gaming-news channel: a lime "bitten" XP orb, hot pink and cyan on ink, tape-strip banner.</p>
-        <div class="dg-grid">
-          <button class="dg-shot dg-wide" data-full="images/design/xp-bites-banner.webp"><img src="images/design/xp-bites-banner.webp" alt="XP Bites channel banner" loading="lazy" width="1600" height="900"></button>
-          <button class="dg-shot" data-full="images/design/xp-bites-thumbnail.webp"><img src="images/design/xp-bites-thumbnail.webp" alt="XP Bites thumbnail: This patch changes everything" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot" data-full="images/design/xp-bites-end-screen.webp"><img src="images/design/xp-bites-end-screen.webp" alt="XP Bites end screen" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot" data-full="images/design/xp-bites-intro.webp"><img src="images/design/xp-bites-intro.webp" alt="XP Bites intro card" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot dg-square" data-full="images/design/xp-bites-profile.webp"><img src="images/design/xp-bites-profile.webp" alt="XP Bites profile picture" loading="lazy" width="480" height="480"></button>
+      <article class="kit">
+        <div class="kit-top"><h3>XP Bites<span class="by">Channel kit by Bemo</span></h3><p>A fast gaming-news channel: a lime "bitten" XP orb, hot pink and cyan on ink, and a tape-strip banner.</p></div>
+        <div class="kit-grid">
+          <button class="shot wide" type="button" data-full="images/design/xp-bites-banner.webp"><img src="images/design/xp-bites-banner.webp" alt="XP Bites channel banner" loading="lazy" width="1600" height="900"></button>
+          <button class="shot" type="button" data-full="images/design/xp-bites-thumbnail.webp"><img src="images/design/xp-bites-thumbnail.webp" alt="XP Bites thumbnail: This patch changes everything" loading="lazy" width="1280" height="720"></button>
+          <button class="shot" type="button" data-full="images/design/xp-bites-end-screen.webp"><img src="images/design/xp-bites-end-screen.webp" alt="XP Bites end screen" loading="lazy" width="1280" height="720"></button>
+          <button class="shot" type="button" data-full="images/design/xp-bites-intro.webp"><img src="images/design/xp-bites-intro.webp" alt="XP Bites intro card" loading="lazy" width="1280" height="720"></button>
+          <button class="shot square" type="button" data-full="images/design/xp-bites-profile.webp"><img src="images/design/xp-bites-profile.webp" alt="XP Bites profile picture" loading="lazy" width="480" height="480"></button>
         </div>
-        <figure class="dg-live">
-          <button class="dg-shot" data-full="images/design/xp-bites-youtube.webp"><img src="images/design/xp-bites-youtube.webp" alt="The XP Bites YouTube channel page using the new banner and profile picture" loading="lazy" width="1600" height="639"></button>
-          <figcaption><span class="tag ok">Live</span><span class="mono">In use on YouTube</span><a class="dg-link" href="https://www.youtube.com/@XPbitesNews" target="_blank" rel="noopener">@XPbitesNews ↗</a></figcaption>
+        <figure class="in-use">
+          <button class="shot" type="button" data-full="images/design/xp-bites-youtube.webp"><img src="images/design/xp-bites-youtube.webp" alt="The XP Bites YouTube channel page using the new banner and profile picture" loading="lazy" width="1600" height="639"></button>
+          <figcaption><b>Live on YouTube</b><a class="link" href="https://www.youtube.com/@XPbitesNews" target="_blank" rel="noopener">@XPbitesNews</a></figcaption>
         </figure>
       </article>
 
-      <article class="dg-kit">
-        <div class="top"><h3>NoInstructionsIncluded</h3><span class="tag ok">Twitch pack · Jake</span></div>
-        <p>A full stream pack (made as a demo channel) built around flat-pack chaos: every screen is a page from an instruction manual, with a cardboard-box mascot and one leftover pink screw. Tagline: "Some assembly required."</p>
-        <div class="dg-grid">
-          <button class="dg-shot dg-wide" data-full="images/design/jake-starting-soon.webp"><img src="images/design/jake-starting-soon.webp" alt="Starting soon screen styled as step 1 of an instruction manual" loading="lazy" width="1600" height="900"></button>
-          <button class="dg-shot" data-full="images/design/jake-brb.webp"><img src="images/design/jake-brb.webp" alt="Be right back screen" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot" data-full="images/design/jake-stream-ending.webp"><img src="images/design/jake-stream-ending.webp" alt="Stream ending screen: Thanks for watching" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot" data-full="images/design/jake-offline.webp"><img src="images/design/jake-offline.webp" alt="Offline screen" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot dg-square" data-full="images/design/jake-profile-picture.webp"><img src="images/design/jake-profile-picture.webp" alt="Profile picture of the cardboard-box mascot" loading="lazy" width="480" height="480"></button>
+      <article class="kit">
+        <div class="kit-top"><h3>NoInstructionsIncluded<span class="by">Twitch pack by Jake</span></h3><p>A full stream pack, made for a demo channel, built around flat-pack chaos: every screen is a page from an instruction manual, with a cardboard-box mascot and one leftover pink screw. Tagline: "Some assembly required."</p></div>
+        <div class="kit-grid">
+          <button class="shot wide" type="button" data-full="images/design/jake-starting-soon.webp"><img src="images/design/jake-starting-soon.webp" alt="Starting soon screen styled as step 1 of an instruction manual" loading="lazy" width="1600" height="900"></button>
+          <button class="shot" type="button" data-full="images/design/jake-brb.webp"><img src="images/design/jake-brb.webp" alt="Be right back screen" loading="lazy" width="1280" height="720"></button>
+          <button class="shot" type="button" data-full="images/design/jake-stream-ending.webp"><img src="images/design/jake-stream-ending.webp" alt="Stream ending screen: Thanks for watching" loading="lazy" width="1280" height="720"></button>
+          <button class="shot" type="button" data-full="images/design/jake-offline.webp"><img src="images/design/jake-offline.webp" alt="Offline screen" loading="lazy" width="1280" height="720"></button>
+          <button class="shot square" type="button" data-full="images/design/jake-profile-picture.webp"><img src="images/design/jake-profile-picture.webp" alt="Profile picture of the cardboard-box mascot" loading="lazy" width="480" height="480"></button>
         </div>
-        <div class="dg-parts">
-          <figure><button class="dg-shot" data-full="images/design/jake-emotes-badges.webp"><img src="images/design/jake-emotes-badges.webp" alt="Seven mascot emotes and six subscriber badges shaped like nuts and screws" loading="lazy" width="1280" height="720"></button><figcaption class="mono">7 emotes · 6 sub badges</figcaption></figure>
-          <figure><button class="dg-shot" data-full="images/design/jake-alerts.webp"><img src="images/design/jake-alerts.webp" alt="Follow, sub, gift sub, raid and donation alerts drawn as cardboard boxes" loading="lazy" width="1280" height="720"></button><figcaption class="mono">5 stream alerts</figcaption></figure>
-          <figure><button class="dg-shot" data-full="images/design/jake-panels.webp"><img src="images/design/jake-panels.webp" alt="About, schedule, rules, Discord and support channel panels" loading="lazy" width="1280" height="720"></button><figcaption class="mono">5 channel panels</figcaption></figure>
-        </div>
-      </article>
-
-      <details class="dg-more">
-        <summary>See 3 more channel kits by Bemo: Pixelboy Vs Craft, Lost Sock Studio, TwitchPicks</summary>
-      <article class="dg-kit">
-        <div class="top"><h3>Pixelboy Vs Craft</h3><span class="tag ok">Channel kit · Bemo</span></div>
-        <p>Minecraft builds channel: the existing mascot kept untouched, pixel type and a night-sky block world.</p>
-        <div class="dg-grid">
-          <button class="dg-shot dg-wide" data-full="images/design/pixelboy-banner.webp"><img src="images/design/pixelboy-banner.webp" alt="Pixelboy Vs Craft channel banner" loading="lazy" width="1600" height="900"></button>
-          <button class="dg-shot" data-full="images/design/pixelboy-thumbnail.webp"><img src="images/design/pixelboy-thumbnail.webp" alt="Pixelboy Vs Craft thumbnail: Giant castle build" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot" data-full="images/design/pixelboy-end-screen.webp"><img src="images/design/pixelboy-end-screen.webp" alt="Pixelboy Vs Craft end screen" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot" data-full="images/design/pixelboy-intro.webp"><img src="images/design/pixelboy-intro.webp" alt="Pixelboy Vs Craft intro card" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot dg-square" data-full="images/design/pixelboy-profile.webp"><img src="images/design/pixelboy-profile.webp" alt="Pixelboy Vs Craft profile picture" loading="lazy" width="480" height="480"></button>
-        </div>
-        <figure class="dg-live">
-          <button class="dg-shot" data-full="images/design/pixelboy-youtube.webp"><img src="images/design/pixelboy-youtube.webp" alt="The Pixelboy Vs Craft YouTube channel page using the new banner and profile picture" loading="lazy" width="1600" height="592"></button>
-          <figcaption><span class="tag ok">Live</span><span class="mono">In use on YouTube</span><a class="dg-link" href="https://www.youtube.com/@PixelboyVsCraft" target="_blank" rel="noopener">@PixelboyVsCraft ↗</a></figcaption>
-        </figure>
-      </article>
-
-      <article class="dg-kit">
-        <div class="top"><h3>Lost Sock Studio</h3><span class="tag ok">Channel kit · Bemo</span></div>
-        <p>Indie games channel: built around the existing sock emblem, navy stripes with warm yellow and red.</p>
-        <div class="dg-grid">
-          <button class="dg-shot dg-wide" data-full="images/design/lost-sock-banner.webp"><img src="images/design/lost-sock-banner.webp" alt="Lost Sock Studio channel banner" loading="lazy" width="1600" height="900"></button>
-          <button class="dg-shot" data-full="images/design/lost-sock-thumbnail.webp"><img src="images/design/lost-sock-thumbnail.webp" alt="Lost Sock Studio thumbnail" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot" data-full="images/design/lost-sock-end-screen.webp"><img src="images/design/lost-sock-end-screen.webp" alt="Lost Sock Studio end screen" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot" data-full="images/design/lost-sock-intro.webp"><img src="images/design/lost-sock-intro.webp" alt="Lost Sock Studio intro card" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot dg-square" data-full="images/design/lost-sock-profile.webp"><img src="images/design/lost-sock-profile.webp" alt="Lost Sock Studio profile picture" loading="lazy" width="480" height="480"></button>
+        <div class="kit-parts">
+          <figure><button class="shot" type="button" data-full="images/design/jake-emotes-badges.webp"><img src="images/design/jake-emotes-badges.webp" alt="Seven mascot emotes and six subscriber badges shaped like nuts and screws" loading="lazy" width="1280" height="720"></button><figcaption>7 emotes and 6 sub badges</figcaption></figure>
+          <figure><button class="shot" type="button" data-full="images/design/jake-alerts.webp"><img src="images/design/jake-alerts.webp" alt="Follow, sub, gift sub, raid and donation alerts drawn as cardboard boxes" loading="lazy" width="1280" height="720"></button><figcaption>5 stream alerts</figcaption></figure>
+          <figure><button class="shot" type="button" data-full="images/design/jake-panels.webp"><img src="images/design/jake-panels.webp" alt="About, schedule, rules, Discord and support channel panels" loading="lazy" width="1280" height="720"></button><figcaption>5 channel panels</figcaption></figure>
         </div>
       </article>
 
-      <article class="dg-kit">
-        <div class="top"><h3>TwitchPicks</h3><span class="tag ok">Channel kit · Bemo</span></div>
-        <p>Stream highlights channel: bold italic type, black and white with a gold-to-orange accent.</p>
-        <div class="dg-grid">
-          <button class="dg-shot dg-wide" data-full="images/design/twitchpicks-banner.webp"><img src="images/design/twitchpicks-banner.webp" alt="TwitchPicks channel banner" loading="lazy" width="1600" height="900"></button>
-          <button class="dg-shot" data-full="images/design/twitchpicks-thumbnail.webp"><img src="images/design/twitchpicks-thumbnail.webp" alt="TwitchPicks thumbnail" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot" data-full="images/design/twitchpicks-end-screen.webp"><img src="images/design/twitchpicks-end-screen.webp" alt="TwitchPicks end screen: Thanks for watching" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot" data-full="images/design/twitchpicks-intro.webp"><img src="images/design/twitchpicks-intro.webp" alt="TwitchPicks intro card" loading="lazy" width="1280" height="720"></button>
-          <button class="dg-shot dg-square" data-full="images/design/twitchpicks-profile.webp"><img src="images/design/twitchpicks-profile.webp" alt="TwitchPicks profile picture" loading="lazy" width="480" height="480"></button>
-        </div>
-      </article>
+      <details class="more-kits">
+        <summary>3 more channel kits by Bemo: Pixelboy Vs Craft, Lost Sock Studio and TwitchPicks</summary>
+        <article class="kit">
+          <div class="kit-top"><h3>Pixelboy Vs Craft<span class="by">Channel kit by Bemo</span></h3><p>A Minecraft builds channel: the existing mascot kept untouched, pixel type and a night-sky block world.</p></div>
+          <div class="kit-grid">
+            <button class="shot wide" type="button" data-full="images/design/pixelboy-banner.webp"><img src="images/design/pixelboy-banner.webp" alt="Pixelboy Vs Craft channel banner" loading="lazy" width="1600" height="900"></button>
+            <button class="shot" type="button" data-full="images/design/pixelboy-thumbnail.webp"><img src="images/design/pixelboy-thumbnail.webp" alt="Pixelboy Vs Craft thumbnail: Giant castle build" loading="lazy" width="1280" height="720"></button>
+            <button class="shot" type="button" data-full="images/design/pixelboy-end-screen.webp"><img src="images/design/pixelboy-end-screen.webp" alt="Pixelboy Vs Craft end screen" loading="lazy" width="1280" height="720"></button>
+            <button class="shot" type="button" data-full="images/design/pixelboy-intro.webp"><img src="images/design/pixelboy-intro.webp" alt="Pixelboy Vs Craft intro card" loading="lazy" width="1280" height="720"></button>
+            <button class="shot square" type="button" data-full="images/design/pixelboy-profile.webp"><img src="images/design/pixelboy-profile.webp" alt="Pixelboy Vs Craft profile picture" loading="lazy" width="480" height="480"></button>
+          </div>
+          <figure class="in-use">
+            <button class="shot" type="button" data-full="images/design/pixelboy-youtube.webp"><img src="images/design/pixelboy-youtube.webp" alt="The Pixelboy Vs Craft YouTube channel page using the new banner and profile picture" loading="lazy" width="1600" height="592"></button>
+            <figcaption><b>Live on YouTube</b><a class="link" href="https://www.youtube.com/@PixelboyVsCraft" target="_blank" rel="noopener">@PixelboyVsCraft</a></figcaption>
+          </figure>
+        </article>
+        <article class="kit">
+          <div class="kit-top"><h3>Lost Sock Studio<span class="by">Channel kit by Bemo</span></h3><p>An indie games channel built around the existing sock emblem: navy stripes with warm yellow and red.</p></div>
+          <div class="kit-grid">
+            <button class="shot wide" type="button" data-full="images/design/lost-sock-banner.webp"><img src="images/design/lost-sock-banner.webp" alt="Lost Sock Studio channel banner" loading="lazy" width="1600" height="900"></button>
+            <button class="shot" type="button" data-full="images/design/lost-sock-thumbnail.webp"><img src="images/design/lost-sock-thumbnail.webp" alt="Lost Sock Studio thumbnail" loading="lazy" width="1280" height="720"></button>
+            <button class="shot" type="button" data-full="images/design/lost-sock-end-screen.webp"><img src="images/design/lost-sock-end-screen.webp" alt="Lost Sock Studio end screen" loading="lazy" width="1280" height="720"></button>
+            <button class="shot" type="button" data-full="images/design/lost-sock-intro.webp"><img src="images/design/lost-sock-intro.webp" alt="Lost Sock Studio intro card" loading="lazy" width="1280" height="720"></button>
+            <button class="shot square" type="button" data-full="images/design/lost-sock-profile.webp"><img src="images/design/lost-sock-profile.webp" alt="Lost Sock Studio profile picture" loading="lazy" width="480" height="480"></button>
+          </div>
+        </article>
+        <article class="kit">
+          <div class="kit-top"><h3>TwitchPicks<span class="by">Channel kit by Bemo</span></h3><p>A stream highlights channel: bold italic type, black and white with a gold-to-orange accent.</p></div>
+          <div class="kit-grid">
+            <button class="shot wide" type="button" data-full="images/design/twitchpicks-banner.webp"><img src="images/design/twitchpicks-banner.webp" alt="TwitchPicks channel banner" loading="lazy" width="1600" height="900"></button>
+            <button class="shot" type="button" data-full="images/design/twitchpicks-thumbnail.webp"><img src="images/design/twitchpicks-thumbnail.webp" alt="TwitchPicks thumbnail" loading="lazy" width="1280" height="720"></button>
+            <button class="shot" type="button" data-full="images/design/twitchpicks-end-screen.webp"><img src="images/design/twitchpicks-end-screen.webp" alt="TwitchPicks end screen: Thanks for watching" loading="lazy" width="1280" height="720"></button>
+            <button class="shot" type="button" data-full="images/design/twitchpicks-intro.webp"><img src="images/design/twitchpicks-intro.webp" alt="TwitchPicks intro card" loading="lazy" width="1280" height="720"></button>
+            <button class="shot square" type="button" data-full="images/design/twitchpicks-profile.webp"><img src="images/design/twitchpicks-profile.webp" alt="TwitchPicks profile picture" loading="lazy" width="480" height="480"></button>
+          </div>
+        </article>
       </details>
-
-      <dialog id="dg-lightbox" class="dg-lightbox" aria-label="Full-size image">
-        <form method="dialog"><button class="dg-close" aria-label="Close">×</button></form>
-        <img alt="">
-      </dialog>
     </section>
+  </div>
 
-    <section>
-      <div class="contact">
-        <h2>Got a job that eats your <span class="serif accent">week?</span></h2>
-        <p>Email me the task that eats your time. I'll reply in writing, within 2 working days, with an honest answer on whether AI can help and what it would take.</p>
-        <div class="row"><a class="btn btn-accent" href="mailto:nickapowell@pm.me">Email me ↗</a><a class="btn btn-ghost" href="index.html">← Back to home</a></div>
+  <!-- contact -->
+  <section class="contact proof" id="contact">
+    <div class="in">
+      <h2>Got a job that eats your week?</h2>
+      <p class="lede">Email me the task. I'll reply in writing within 2 working days with an honest answer on whether AI can help and what it would take.</p>
+      <div class="row">
+        <a class="btn primary" href="mailto:nickapowell@pm.me">Email me</a>
+        <span class="address">nickapowell@pm.me</span>
       </div>
-      <footer><span class="mono">© 2026 Nick Powell · <a href="https://www.linkedin.com/in/nicholas-powell-3364541a/" target="_blank" rel="noopener me">LinkedIn ↗</a></span><span class="mono">Built by hand, with a little help from AI</span></footer>
-    </section>
-  </main>
-</div>
-<script>
-  (function () {
-    const lb = document.getElementById('dg-lightbox');
-    if (!lb) return;
-    const img = lb.querySelector('img');
-    document.querySelectorAll('.dg-shot').forEach(btn => btn.addEventListener('click', () => {
-      img.src = btn.dataset.full;
-      img.alt = btn.querySelector('img').alt;
-      lb.showModal();
-    }));
-    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
-  })();
-</script>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>© 2026 Nick Powell. <a class="link" href="https://www.linkedin.com/in/nicholas-powell-3364541a/" target="_blank" rel="noopener me">LinkedIn</a></span>
+    <span>Built by hand, with a little help from AI</span>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="Full-size image">
+  <form method="dialog"><button type="submit" aria-label="Close">Close</button></form>
+  <img alt="">
+</dialog>
 </body>
 </html>

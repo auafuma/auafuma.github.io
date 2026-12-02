@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="description" content="I build custom AI tools and agents that automate real work: video pipelines, clipping tools, Etsy shop agents and inbox automation.">
-<title>Nick Powell · AI Tools Builder</title>
-<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css?v=1">
+<title>Nick Powell, AI Tools Builder</title>
+<script src="paper.js?v=1"></script>
+<link rel="preload" href="fonts/hedvig-letters-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css?v=2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nick Powell · AI Tools &amp; Automation Builder">
 <meta property="og:description" content="AI tools and agents that take repetitive work off small businesses, creators and online sellers. Live demos, real results, a human approving what matters.">
@@ -22,157 +24,213 @@
 <link rel="canonical" href="https://nickpowell.dev/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Nick Powell", "jobTitle": "AI Tools & Automation Builder", "url": "https://nickpowell.dev/", "image": "https://nickpowell.dev/images/nick-powell.webp", "email": "mailto:nickapowell@pm.me", "sameAs": ["https://www.linkedin.com/in/nicholas-powell-3364541a/"], "address": {"@type": "PostalAddress", "addressCountry": "GB"}, "knowsAbout": ["AI agents", "Automation", "Prompt engineering", "Etsy", "Video automation", "Python"]}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261130m">
+<link rel="stylesheet" href="site.css?v=20261202">
 </head>
 <body>
+<main>
+  <div class="proof top" id="top">
+    <div class="in">
+      <header class="nav">
+        <a class="wordmark" href="#top">Nick Powell</a>
+        <nav aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#how">How it works</a>
+          <a href="#experience">Experience</a>
+          <button class="mode" type="button" data-paper-toggle aria-pressed="false">Dark paper</button>
+          <a class="btn" href="#contact">Email me</a>
+        </nav>
+      </header>
 
-<div class="page">
+      <div class="word" aria-hidden="true">
+        <div class="guide cap"><span>Cap height</span></div>
+        <div class="guide x"><span>x-height</span></div>
+        <div class="guide base"><span>Baseline</span></div>
+        <p class="name">Nick Powell</p>
+      </div>
+      <div class="readout" aria-hidden="true"><span>Hedvig Letters Serif, set for nickpowell.dev</span><span>AI tools and automation, remote from the UK</span></div>
 
-  <!-- ===== CV SIDEBAR ===== -->
-  <aside class="side">
-    <div class="photo"><img src="images/nick-powell.webp?v=3" alt="Nick Powell" width="96" height="96"></div>
-    <h1>Nick Powell</h1>
-    <p class="role">AI Tools &amp; Automation Builder</p>
-    <span class="status"><i></i>Open to work · freelance &amp; full-time</span>
-
-    <ul class="facts">
-      <li><span>Based in</span>United Kingdom</li>
-      <li><span>Works</span>Remote only</li>
-      <li><span>Focus</span>AI agents · video · admin</li>
-      <li><span>Contact</span>Email only</li>
-      <li><span>Replies</span>Within 2 working days</li>
-    </ul>
-
-    <div class="btns">
-      <a class="btn btn-accent" href="#contact">Hire me ↗</a>
+      <div class="hero">
+        <h1>AI tools for the jobs nobody wants.</h1>
+        <div>
+          <p>I build AI agents and automation for small businesses, creators and online sellers. You approve every decision that matters.</p>
+          <div class="actions">
+            <a class="btn primary" href="mailto:nickapowell@pm.me?subject=Free%20workflow%20check">Email me your task</a>
+            <a class="btn" href="#work">See the work</a>
+          </div>
+          <p class="small">Open to freelance and full-time work, remote only. I reply within 2 working days.</p>
+        </div>
+      </div>
     </div>
-    <div class="socials"><a href="mailto:nickapowell@pm.me">Email</a><a href="https://www.linkedin.com/in/nicholas-powell-3364541a/" target="_blank" rel="noopener me">LinkedIn</a></div>
+  </div>
 
-    <nav>
-      <a href="#about">About <span class="mono">01</span></a>
-      <a href="#work">Selected work <span class="mono">02</span></a>
-      <a href="#can-build">Work with me <span class="mono">03</span></a>
-      <a href="#skills">Skills &amp; tools <span class="mono">04</span></a>
-      <a href="#experience">Experience <span class="mono">05</span></a>
-      <a href="#contact">Contact <span class="mono">06</span></a>
-      <a class="nav-work" href="work.html">All projects &amp; demos <span class="mono">→</span></a>
-    </nav>
-  </aside>
-
-  <main>
-    <!-- ABOUT -->
-    <section class="intro" id="about">
-      <video class="intro-video" src="videos/what-i-build.mp4" poster="images/what-i-build-poster.webp" width="1280" height="720" autoplay muted playsinline controls preload="metadata" aria-label="45-second overview: the slow jobs AI can take off your business, how you stay in charge, real examples (inbox triage, stream clipping, Etsy agents) and how to email me your task"></video>
-      <div class="label"><span class="mono">01 — About me</span></div>
-      <h2>I turn slow, manual jobs into AI tools that <span class="serif accent">do them for you.</span></h2>
-      <p>I'm an AI-native builder. I design the system, direct AI coding agents like Claude, Codex and Grok to write the code, and test every piece until it works on real data. I've built multi-agent operations that run 24/7, a stream clipper, a YouTube newsroom and inbox automation. Every tool keeps a person approving the decisions that matter.</p>
-      <p>Before this I worked in IT support and customer service, and I've run my own online shops on Etsy, eBay and Amazon since 2014, doing by hand the exact jobs these tools now automate. So I build for how a business really runs, not how a demo does.</p>
-      <p>I work with <b>small businesses</b>, <b>content creators</b> and <b>online sellers</b>, remotely, on freelance projects or as part of a team.</p>
-      <div class="stats">
-        <div class="stat"><strong>12</strong><span>AI agents running 24/7</span></div>
-        <div class="stat"><strong>381</strong><span>tasks handled by my manager agent</span></div>
-        <div class="stat"><strong>~100</strong><span>Etsy listings live, researched by agents</span></div>
-        <div class="stat"><strong>168</strong><span>Etsy niche reports written by agents</span></div>
+  <section id="about" style="padding-top:48px">
+    <div class="in film">
+      <figure class="marked">
+        <video src="videos/what-i-build.mp4" poster="images/what-i-build-poster.webp" width="1280" height="720" controls muted playsinline preload="metadata" aria-label="45-second overview of the tools I build and how you stay in charge"></video>
+        <figcaption>What I build, 45 seconds, 16:9</figcaption>
+      </figure>
+      <div>
+        <h2>Designed, directed, tested</h2>
+        <p class="lede">I design the system, direct AI coding agents like Claude and Codex to write the code, and test every piece on real data. I've sold online since 2014, so I build for how a business really runs.</p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- SELECTED WORK -->
-    <section id="work">
-      <div class="label"><span class="mono">02 — Selected work</span></div>
-      <h2>Proof it <span class="serif">works.</span></h2>
-      <div class="hl-grid">
-        <a class="hl" href="demos/inbox-triage.html">
-          <img src="images/inbox-triage-shot.webp" alt="The AI Inbox Triage demo: a morning summary and emails labelled urgent, complaint and lead" loading="lazy" width="1280" height="720">
-          <div class="hl-body"><span class="mono">Business automation</span><h3>AI Inbox Triage</h3><p>AI labels every email, flags what's urgent, catches scams and drafts replies for you to approve.</p><p class="hl-result"><b>Result:</b> 12 emails sorted, 3 jobs flagged for today and a phishing scam caught, in one click.</p><span class="hl-go">Try the live demo ↗</span></div>
-        </a>
-        <a class="hl" href="stream-clipper.html">
-          <img src="images/stream-clipper-poster.webp" alt="Stream Clipper demo video title card" loading="lazy" width="1280" height="720">
-          <div class="hl-body"><span class="mono">Video automation</span><h3>Stream Clipper</h3><p>A 7-hour stream in, vertical clips out, with AI titles and one key to keep or drop.</p><p class="hl-result"><b>Result:</b> a 7-hour stream cut down to 31 kept moments, no scrubbing by hand.</p><span class="hl-go">Watch the demo →</span></div>
-        </a>
-        <a class="hl" href="etsy-system.html">
-          <img src="images/deck/today.webp" alt="The Etsy system dashboard with products waiting for approval" loading="lazy" width="2000" height="989">
-          <div class="hl-body"><span class="mono">Etsy automation</span><h3>Etsy Research &amp; Design System</h3><p>Agents research niches, check profit and IP risk, design the product and write the listing, with my approval on every one.</p><p class="hl-result"><b>Result:</b> 168 niche reports, 396 weak ideas dropped and about 100 listings live.</p><span class="hl-go">See inside →</span></div>
-        </a>
-        <a class="hl" href="design.html">
-          <img src="images/design/xp-bites-banner.webp" alt="XP Bites channel banner made by a design agent" loading="lazy" width="1600" height="900">
-          <div class="hl-body"><span class="mono">Design agents</span><h3>Channel &amp; stream branding</h3><p>Agents that design YouTube kits, thumbnails and Twitch stream packs, checked before I approve.</p><p class="hl-result"><b>Result:</b> channel kits live on YouTube for XP Bites and Pixelboy Vs Craft.</p><span class="hl-go">See the designs →</span></div>
-        </a>
+  <section id="work" style="padding-top:24px">
+    <div class="in">
+      <div class="sec-head">
+        <h2>Six projects, all working</h2>
+        <p class="lede">Open any row for the details. Each one keeps a person approving the decisions that matter.</p>
       </div>
-      <ul class="also">
-        <li><a href="newsroom.html"><b>AI Newsroom</b><span>Three agents take gaming news from 24 feeds to a scheduled YouTube upload.</span></a></li>
-        <li><a href="minecraft.html"><b>Minecraft Video Studio</b><span>A bot builds a blueprint in-game; the app records and edits a finished build guide.</span></a></li>
-      </ul>
-      <a class="btn btn-ghost hl-all" href="work.html">See all projects, demos and designs →</a>
-    </section>
+      <div class="index">
+        <details open>
+          <summary><h3>AI Inbox Triage</h3><p>Labels every email, flags what's urgent and drafts replies.</p><span class="kind">Business admin</span><span class="sign" aria-hidden="true"></span></summary>
+          <div class="case">
+            <figure class="marked"><img src="images/inbox-triage-shot.webp?v=2" alt="The AI Inbox Triage demo with emails labelled urgent, complaint and lead" loading="lazy" width="1280" height="720"></figure>
+            <div class="text">
+              <p>AI labels every email, flags what's urgent, catches scams and drafts replies for you to approve. Nothing is sent until you press send.</p>
+              <p class="result"><b>Result:</b> 12 emails sorted, 3 jobs flagged for today and a phishing scam caught, in one click.</p>
+              <p><a class="link" href="demos/inbox-triage.html">Try the live demo</a></p>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary><h3>Stream Clipper</h3><p>A 7-hour stream in, vertical clips out.</p><span class="kind">Video</span><span class="sign" aria-hidden="true"></span></summary>
+          <div class="case">
+            <figure class="marked"><img src="images/stream-clipper-poster.webp" alt="Stream Clipper demo title card" loading="lazy" width="1280" height="720"></figure>
+            <div class="text">
+              <p>Finds the best moments in a long stream, cuts them to vertical clips with AI titles, and gives you one key to keep or drop each one.</p>
+              <p class="result"><b>Result:</b> a 7-hour stream cut to 31 kept moments, with no scrubbing by hand.</p>
+              <p><a class="link" href="stream-clipper.html">Watch the demo</a></p>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary><h3>Etsy Research &amp; Design</h3><p>Agents research, design and list products for approval.</p><span class="kind">Online selling</span><span class="sign" aria-hidden="true"></span></summary>
+          <div class="case">
+            <figure class="marked"><img src="images/deck/today.webp" alt="The Etsy system dashboard with products waiting for approval" loading="lazy" width="2000" height="989"></figure>
+            <div class="text">
+              <p>Agents research niches, check profit and IP risk, design the product and write the listing. I approve every one before it goes live.</p>
+              <p class="result"><b>Result:</b> 168 niche reports, 396 weak ideas dropped and about 100 listings live.</p>
+              <p><a class="link" href="etsy-system.html">See inside</a></p>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary><h3>Channel branding</h3><p>Design agents make YouTube kits and Twitch packs.</p><span class="kind">Design</span><span class="sign" aria-hidden="true"></span></summary>
+          <div class="case">
+            <figure class="marked"><img src="images/design/xp-bites-banner.webp" alt="XP Bites channel banner made by a design agent" loading="lazy" width="1600" height="900"></figure>
+            <div class="text">
+              <p>Agents design channel kits, thumbnails and stream packs, and check them before I approve.</p>
+              <p class="result"><b>Result:</b> channel kits live on YouTube for XP Bites and Pixelboy Vs Craft.</p>
+              <p><a class="link" href="design.html">See the designs</a></p>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary><h3>AI Newsroom</h3><p>Gaming news from 24 feeds to a scheduled upload.</p><span class="kind">Video</span><span class="sign" aria-hidden="true"></span></summary>
+          <div class="case">
+            <figure class="marked"><img src="images/newsroom.webp" alt="The AI Newsroom pipeline" loading="lazy" width="1280" height="720"></figure>
+            <div class="text">
+              <p>Three agents pick the stories, write and voice the script, and build a video that's scheduled on YouTube.</p>
+              <p><a class="link" href="newsroom.html">See how it works</a></p>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary><h3>Minecraft Video Studio</h3><p>A bot builds in-game, the app edits the guide.</p><span class="kind">Video</span><span class="sign" aria-hidden="true"></span></summary>
+          <div class="case">
+            <figure class="marked"><img src="images/minecraft-demo-poster.webp" alt="Minecraft Video Studio demo" loading="lazy" width="1280" height="720"></figure>
+            <div class="text">
+              <p>A bot builds a blueprint in-game while the app records it, then edits a finished build guide.</p>
+              <p><a class="link" href="minecraft.html">Watch the demo</a></p>
+            </div>
+          </div>
+        </details>
+      </div>
+      <p class="all"><a class="link" href="work.html">See every project, demo and design</a></p>
+    </div>
+  </section>
 
-    <!-- CAN BUILD -->
-    <section id="can-build">
-      <div class="label"><span class="mono">03 — Work with me</span></div>
-      <h2>Start small, <span class="serif">see it work.</span></h2>
-      <div class="offers">
-        <div class="offer">
-          <span class="mono accent">Step 1 · Free</span>
-          <h3>Workflow check, by email</h3>
-          <p>Email me the job that eats your week: how it's done today and roughly how long it takes. I'll reply in writing with whether AI can help, what I'd build and how long it would take.</p>
-          <a class="btn btn-accent" href="mailto:nickapowell@pm.me?subject=Free%20workflow%20check">Email me your task ↗</a>
-        </div>
-        <div class="offer">
-          <span class="mono accent">Step 2</span>
-          <h3>Pilot build</h3>
-          <p>A small working version built on your real examples, so you can see it working before you commit to anything bigger. If the pilot works, we build the full version together.</p>
-          <span class="offer-note">Priced per project, agreed up front</span>
-        </div>
-        <div class="offer">
-          <span class="mono accent">Step 3</span>
-          <h3>Full build &amp; hand over</h3>
-          <p>I build it properly, with approvals and checks built in: AI suggests, you decide. Then you get the tool, simple instructions and support.</p>
-          <span class="offer-note">No calls needed, everything by email</span>
-        </div>
+  <section class="band" aria-labelledby="numbers-h">
+    <div class="in">
+      <h2 id="numbers-h">Running right now</h2>
+      <p class="lede">From my own Etsy operation, where these tools were built and tested first.</p>
+      <div class="figures">
+        <div><strong>12</strong><span>AI agents running 24/7</span></div>
+        <div><strong>381</strong><span>tasks handled by my manager agent</span></div>
+        <div><strong>~100</strong><span>Etsy listings live, researched by agents</span></div>
+        <div><strong>168</strong><span>niche reports written by agents</span></div>
       </div>
-      <h3 class="ideas-label">Examples of what I can build</h3>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="in">
+      <div class="sec-head">
+        <h2>Start small and see it work</h2>
+        <p class="lede">No calls needed. Everything is done by email, and you approve every step.</p>
+      </div>
+      <div class="steps">
+        <div class="step marked"><span class="n">1</span><h3>Workflow check</h3><p>Email me the job: how it's done today and roughly how long it takes. I'll reply with what I'd build and how long it would take. Free.</p><a class="btn primary" href="mailto:nickapowell@pm.me?subject=Free%20workflow%20check">Email me your task</a></div>
+        <div class="step marked"><span class="n">2</span><h3>Pilot build</h3><p>A small working version built on your real examples, so you see it work before you commit to more.</p><span class="note">Priced per project, agreed up front</span></div>
+        <div class="step marked"><span class="n">3</span><h3>Full build and handover</h3><p>Built properly, with approvals and checks: AI suggests, you decide. You get the tool, instructions and support.</p><span class="note">Support by email</span></div>
+      </div>
       <div class="ideas">
-        <div class="idea"><div class="ico">📥</div><h4>Inbox &amp; admin assistant</h4><p>Sorts email, drafts replies and pulls invoice details into a spreadsheet.</p><span class="who">For: small businesses, trades, agencies</span></div>
-        <div class="idea"><div class="ico">💬</div><h4>Customer support bot</h4><p>Answers common questions from your own documents and hands tricky ones to a person.</p><span class="who">For: shops, services, SaaS</span></div>
-        <div class="idea"><div class="ico">🎬</div><h4>Content repurposing</h4><p>Turns one long video or podcast into clips, captions and social posts.</p><span class="who">For: creators, coaches, marketers</span></div>
-        <div class="idea"><div class="ico">🔎</div><h4>Research &amp; lead finder</h4><p>Agents that research companies or topics and hand you a short, sourced brief.</p><span class="who">For: sales, recruiters, founders</span></div>
-        <div class="idea"><div class="ico">📊</div><h4>Automatic reports</h4><p>Pulls numbers from your tools each week and writes a plain-English summary.</p><span class="who">For: managers, owners</span></div>
-        <div class="idea"><div class="ico">🧩</div><h4>Custom internal tool</h4><p>A small web app shaped around how your team already works.</p><span class="who">For: any team with a repeat task</span></div>
+        <h3>Things I could build for you</h3>
+        <ul>
+          <li><b>Inbox and admin assistant</b><span>Sorts email, drafts replies and pulls invoice details into a spreadsheet.</span><em>Small businesses, trades, agencies</em></li>
+          <li><b>Customer support bot</b><span>Answers common questions from your own documents and hands tricky ones to a person.</span><em>Shops, services, software</em></li>
+          <li><b>Content repurposing</b><span>Turns one long video or podcast into clips, captions and social posts.</span><em>Creators, coaches, marketers</em></li>
+          <li><b>Research and lead finder</b><span>Agents research companies or topics and hand you a short, sourced brief.</span><em>Sales, recruiters, founders</em></li>
+          <li><b>Automatic reports</b><span>Pulls numbers from your tools each week and writes a plain-English summary.</span><em>Managers, owners</em></li>
+          <li><b>Custom internal tool</b><span>A small web app shaped around how your team already works.</span><em>Any team with a repeat task</em></li>
+        </ul>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- SKILLS -->
-    <section id="skills">
-      <div class="label"><span class="mono">04 — Skills &amp; tools</span></div>
-      <div class="skills">
-        <div class="skill-box"><h3>AI &amp; prompting</h3><div class="chips"><span>Prompt engineering</span><span>Multi-agent design</span><span>AI coding agents</span><span>Claude · Codex · Grok</span><span>LLM classification</span><span>Speech-to-text</span><span>Voice cloning</span></div></div>
-        <div class="skill-box"><h3>Business &amp; IT</h3><div class="chips"><span>Etsy, eBay &amp; Amazon</span><span>Pricing &amp; margins</span><span>Order fulfilment</span><span>Customer service</span><span>IT support</span><span>Excel &amp; Access reporting</span><span>3D modelling &amp; printing</span></div></div>
-        <div class="skill-box"><h3>Building</h3><div class="chips"><span>Python</span><span>Node.js</span><span>FFmpeg</span><span>YouTube API</span><span>Web dashboards</span><span>HTML / CSS</span></div></div>
+  <section id="experience" style="padding-top:24px">
+    <div class="in two">
+      <div>
+        <h2>Skills and tools</h2>
+        <div class="skills">
+          <div><h3>AI and prompting</h3><p>Prompt engineering, multi-agent design, AI coding agents (Claude, Codex, Grok), LLM classification, speech-to-text and voice cloning.</p></div>
+          <div><h3>Business and IT</h3><p>Etsy, eBay and Amazon selling, pricing and margins, order fulfilment, customer service, IT support, Excel and Access reporting, 3D modelling and printing.</p></div>
+          <div><h3>Building</h3><p>Python, Node.js, FFmpeg, the YouTube API, web dashboards, HTML and CSS.</p></div>
+        </div>
       </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section id="experience">
-      <div class="label"><span class="mono">05 — Experience</span></div>
-      <ul class="exp">
-        <li class="now"><span class="mono">2025 — Now</span><h3>Independent AI tools builder</h3><p>Designing and building AI agents and automation tools: AI Newsroom, Stream Clipper, the Etsy Research &amp; Design System, Minecraft Video Studio and AI Inbox Triage.</p></li>
-        <li><span class="mono">2014 — Now</span><h3>Owner · Layers In Motion (Etsy shop)</h3><p>Design, 3D model and print home decor and personalised items, and run the listings, customer service, fulfilment and shipping myself.</p></li>
-        <li><span class="mono">2018 — 2024</span><h3>Self-employed · eBay &amp; Amazon stores</h3><p>Ran several online stores: sourced products from China and UK wholesalers, built the shopfronts, set prices from sales trends, kept the books, and used automation and listing tools to protect margins.</p></li>
-        <li><span class="mono">2016</span><h3>Service Desk Analyst · SCC Plc (at MBDA)</h3><p>On-site IT support: hardware and software fixes, Office 365, call logging, escalation to 2nd and 3rd line.</p></li>
-        <li><span class="mono">2014 — 2015</span><h3>Customer Service Technician · Fujitsu Services</h3><p>Remote 1st-line support. Built Excel, Access and PowerPoint report templates and weekly SLA reports for customers.</p></li>
-      </ul>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact">
-      <div class="contact">
-        <span class="mono">06 — Contact</span>
-        <h2 style="margin-top:14px">Got a job that eats your <span class="serif accent">week?</span></h2>
-        <p>Email me the task that eats your time. I'll reply in writing, within 2 working days, with an honest answer on whether AI can help and what it would take.</p>
-        <div class="row"><a class="btn btn-accent" href="mailto:nickapowell@pm.me">Email me ↗</a></div>
+      <div>
+        <h2>Experience</h2>
+        <ol class="exp" reversed>
+          <li><time>2025 to now</time><div><h3>Independent AI tools builder</h3><p>AI Newsroom, Stream Clipper, the Etsy Research &amp; Design System, Minecraft Video Studio and AI Inbox Triage.</p></div></li>
+          <li><time>2014 to now</time><div><h3>Owner, Layers In Motion on Etsy</h3><p>Design, 3D model and print home decor and personalised items, and run listings, service and shipping myself.</p></div></li>
+          <li><time>2018 to 2024</time><div><h3>Self-employed, eBay and Amazon</h3><p>Sourced products, built shopfronts, set prices from sales trends and used automation to protect margins.</p></div></li>
+          <li><time>2016</time><div><h3>Service Desk Analyst, SCC Plc at MBDA</h3><p>On-site IT support, Office 365, call logging and escalation.</p></div></li>
+          <li><time>2014 to 2015</time><div><h3>Customer Service Technician, Fujitsu</h3><p>Remote first-line support, plus report templates and weekly SLA reports.</p></div></li>
+        </ol>
       </div>
-      <footer><span class="mono">© 2026 Nick Powell · <a href="https://www.linkedin.com/in/nicholas-powell-3364541a/" target="_blank" rel="noopener me">LinkedIn ↗</a></span><span class="mono">Built by hand, with a little help from AI</span></footer>
-    </section>
-  </main>
-</div>
+    </div>
+  </section>
+
+  <section class="contact proof" id="contact">
+    <div class="in">
+      <h2>Got a job that eats your week?</h2>
+      <p class="lede">Email me the task. I'll reply in writing within 2 working days with an honest answer on whether AI can help and what it would take.</p>
+      <div class="row">
+        <a class="btn primary" href="mailto:nickapowell@pm.me">Email me</a>
+        <span class="address">nickapowell@pm.me</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>© 2026 Nick Powell. <a class="link" href="https://www.linkedin.com/in/nicholas-powell-3364541a/" target="_blank" rel="noopener me">LinkedIn</a></span>
+    <span>Built by hand, with a little help from AI</span>
+  </div>
+</footer>
+
 </body>
 </html>
