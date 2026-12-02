@@ -75,7 +75,7 @@ section{padding-block:88px}
 .mode:hover{color:var(--color-ink);border-bottom-color:var(--color-accent)}
 
 .word{--size:clamp(68px,14vw,184px);position:relative;padding-block:40px 26px;border-top:1px solid var(--color-ink)}
-.word .name{font-family:var(--font-display);font-size:var(--size);line-height:1;letter-spacing:-.025em;position:relative;z-index:1;margin:0;overflow-wrap:break-word;min-width:0}
+.word .name{font-family:var(--font-display);font-size:var(--size);line-height:1;letter-spacing:-.025em;position:relative;z-index:1;margin:0;white-space:nowrap;min-width:0}
 .guide{position:absolute;left:0;right:0;border-top:1px solid var(--color-accent);transform-origin:left;pointer-events:none}
 .guide span{position:absolute;right:0;top:-20px;font-size:13px;color:var(--color-muted);font-variant-numeric:tabular-nums}
 /* measured from Hedvig Letters Serif at line-height 1: cap 0.148, x-height 0.327, baseline 0.852 of the size */
@@ -178,6 +178,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .ideas li{grid-template-columns:minmax(0,1fr)}
   .nav nav a:not(.btn){display:none}
   .guide span{display:none}
+  .word{--size:calc((100vw - 48px) / 5.4)}
 }
 @media (max-width:480px){.exp li{grid-template-columns:minmax(0,1fr);gap:4px}.readout span:last-child{display:none}}
 
