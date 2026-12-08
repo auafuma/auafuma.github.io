@@ -4,12 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-<meta name="description" content="A bot builds a blueprint in Minecraft, the game records it, and the app edits a finished build guide.">
 <title>Minecraft Video Studio · Nick Powell</title>
-<script src="paper.js?v=1"></script>
-<link rel="preload" href="fonts/hedvig-letters-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css?v=2">
+<meta name="description" content="A bot builds a blueprint in Minecraft, the game records it, and the app edits a finished build guide.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Minecraft Video Studio · Nick Powell">
 <meta property="og:description" content="A bot builds a blueprint in Minecraft, the game records it, and the app edits a finished build guide.">
@@ -22,84 +18,55 @@
 <meta name="twitter:description" content="A bot builds a blueprint in Minecraft, the game records it, and the app edits a finished build guide.">
 <meta name="twitter:image" content="https://nickpowell.dev/images/og-card.jpg">
 <link rel="canonical" href="https://nickpowell.dev/minecraft.html">
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css?v=2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261202d">
+<link rel="stylesheet" href="site.css?v=20261208">
 </head>
 <body>
-<div class="proof site-head">
-  <div class="in">
-    <header class="nav">
-      <a class="wordmark" href="index.html">Nick Powell</a>
-      <nav aria-label="Main">
-        <a href="index.html">Home</a>
-        <a href="work.html">Work</a>
-        <a href="design.html">Design</a>
-        <button class="mode" type="button" data-paper-toggle aria-pressed="false">Dark paper</button>
-        <a class="btn" href="index.html#contact">Email me</a>
-      </nav>
-    </header>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Nick Powell</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
+    <nav aria-label="Main" id="mainnav"><a href="index.html">Home</a><a href="work.html" aria-current="page">Work</a><a href="design.html">Design</a><a href="index.html#how">How it works</a></nav>
+    <a class="pill g" href="#contact">Email me</a>
   </div>
+</header>
+<main class="wrap">
+
+<a class="crumb" href="work.html">← All work</a>
+<section class="phead">
+  <h1 class="mega">Minecraft Video Studio</h1>
+  <div class="meta"><span>Content automation</span><span class="live">Built</span></div>
+  <p class="lede">A bot builds a blueprint in-game while the app records it, then edits a finished build guide.</p>
+  
+</section>
+<div class="stage g-teal"><div class="win"><video src="videos/minecraft-demo.mp4" poster="images/minecraft-demo-poster.webp" controls muted playsinline preload="metadata"></video></div></div>
+<dl class="pbrl"><div class=""><dt>Problem</dt><dd>Regular gameplay videos take hours of playing, recording, re-takes and editing.</dd></div><div class=""><dt>Built</dt><dd>An app for my Pixelboy Vs Craft channel. I give it a blueprint; a bot joins a Minecraft server and builds it block by block like a player, the game records it, and the app plans the camera shots, renders them and edits a finished video.</dd></div><div class="res g-teal"><dt>Result</dt><dd>6 finished build guides so far, each with a long video, a vertical short, thumbnails, a title and a description. Recording and editing run with no input from me.</dd></div><div class=""><dt>Learned</dt><dd>Changing too many things at once kept breaking the recording. Now I make one change at a time and test it on a small build first.</dd></div></dl>
+<h2 class="sub">How it works</h2>
+<ol class="track"><li>A blueprint goes in</li><li>A bot builds it in-game</li><li>The replay is recorded</li><li>Camera shots are planned</li><li>An edited video and short come out</li></ol>
+
+<div class="built"><b>Built with</b><div class="tags"><span>Game bot</span><span>Screen recording</span><span>Video editing</span><span>Automation</span></div></div>
+
+<h2 class="sub">More finished build guides</h2><div class="gal c3"><figure><button class="shot" type="button" data-full="images/minecraft/horse-stable.webp"><img src="images/minecraft/horse-stable.webp" alt="Horse stable" loading="lazy"></button><figcaption>Horse stable</figcaption></figure><figure><button class="shot" type="button" data-full="images/minecraft/modern-house.webp"><img src="images/minecraft/modern-house.webp" alt="Modern house" loading="lazy"></button><figcaption>Modern house</figcaption></figure><figure><button class="shot" type="button" data-full="images/minecraft/mine-entrance.webp"><img src="images/minecraft/mine-entrance.webp" alt="Mine entrance" loading="lazy"></button><figcaption>Mine entrance</figcaption></figure><figure><button class="shot" type="button" data-full="images/minecraft/survival-house.webp"><img src="images/minecraft/survival-house.webp" alt="Survival house" loading="lazy"></button><figcaption>Survival house</figcaption></figure><figure><button class="shot" type="button" data-full="images/minecraft/copper-robot.webp"><img src="images/minecraft/copper-robot.webp" alt="Copper robot, a test build" loading="lazy"></button><figcaption>Copper robot, a test build</figcaption></figure></div>
+<div class="next">
+  <a href="work.html"><span>Back to</span><strong>All work</strong></a>
+  <a class="n g-dusk" href="design.html"><span>Next project →</span><strong>Design agents</strong></a>
 </div>
-
-<main>
-  <!-- Built from work.html by tools/build_project_pages.py: edit work.html, not this file -->
-  <div class="in">
-    <p class="crumb"><a class="link" href="work.html">All work</a></p>
-    <article class="case-study" id="minecraft">
-        <div class="case-top">
-          <div>
-            <h1>Minecraft Video Studio</h1>
-            <p class="case-meta"><span>Content automation</span><span class="live">Built</span></p>
-          </div>
-          <dl class="pbrl">
-            <div><dt>Problem</dt><dd>Regular gameplay videos take hours of playing, recording, re-takes and editing.</dd></div>
-            <div><dt>Built</dt><dd>An app for my Pixelboy Vs Craft channel. I give it a blueprint; a bot joins a Minecraft server and builds it block by block like a player, the game records it, and the app plans the camera shots, renders them and edits a finished video.</dd></div>
-            <div><dt>Result</dt><dd>6 finished build guides so far, each with a long video, a vertical short, thumbnails, a title and a description. Recording and editing run with no input from me.</dd></div>
-            <div><dt>Learned</dt><dd>Changing too many things at once kept breaking the recording. Now I make one change at a time and test it on a small build first.</dd></div>
-          </dl>
-        </div>
-        <figure class="media marked"><video src="videos/minecraft-demo.mp4?v=2" poster="images/minecraft-demo-poster.webp?v=2" width="1280" height="720" controls muted playsinline preload="none" aria-label="27-second demo: a real blueprint is built block by block by a bot, recorded, and edited into a long video, a short, thumbnails and a title"></video></figure>
-        <div class="flow">
-          <h3>How it works</h3>
-          <ol><li>A blueprint goes in</li><li>A bot builds it in-game</li><li>The replay is recorded</li><li>Camera shots are planned</li><li>An edited video and short come out</li></ol>
-        </div>
-        <p class="built-with"><b>Built with</b> a game bot, screen recording, video editing and automation.</p>
-        <div class="gallery">
-          <p class="gallery-title">More finished build guides. Click a picture to enlarge it.</p>
-          <div class="grid-3">
-            <figure><button class="shot" type="button" data-full="images/minecraft/horse-stable.webp"><img src="images/minecraft/horse-stable.webp" alt="Horse Stable build guide thumbnail" loading="lazy" width="1280" height="720"></button><figcaption>Horse stable</figcaption></figure>
-            <figure><button class="shot" type="button" data-full="images/minecraft/modern-house.webp"><img src="images/minecraft/modern-house.webp" alt="Modern House 2 build guide thumbnail" loading="lazy" width="1280" height="720"></button><figcaption>Modern house</figcaption></figure>
-            <figure><button class="shot" type="button" data-full="images/minecraft/mine-entrance.webp"><img src="images/minecraft/mine-entrance.webp" alt="Mine Entrance build guide thumbnail" loading="lazy" width="1280" height="720"></button><figcaption>Mine entrance</figcaption></figure>
-            <figure><button class="shot" type="button" data-full="images/minecraft/survival-house.webp"><img src="images/minecraft/survival-house.webp" alt="Starter Survival House build guide thumbnail" loading="lazy" width="1280" height="720"></button><figcaption>Survival house</figcaption></figure>
-            <figure><button class="shot" type="button" data-full="images/minecraft/copper-robot.webp"><img src="images/minecraft/copper-robot.webp" alt="Copper Robot test build thumbnail" loading="lazy" width="1280" height="720"></button><figcaption>Copper robot, a test build</figcaption></figure>
-          </div>
-        </div>
-      </article>
-  </div>
-
-  <!-- contact -->
-  <section class="contact proof" id="contact">
-    <div class="in">
-      <h2>Got a job that eats your week?</h2>
-      <p class="lede">Email me the task. I'll reply in writing within 2 working days with an honest answer on whether AI can help and what it would take.</p>
-      <div class="row">
-        <a class="btn primary" href="mailto:nickapowell@pm.me">Email me</a>
-        <span class="address">nickapowell@pm.me</span>
-      </div>
-    </div>
-  </section>
+<section class="cta" id="contact">
+  <h2>Got a job that eats your week?</h2>
+  <p>Email me the task. I'll reply in writing within 2 working days with an honest answer on whether AI can help and what it would take.</p>
+  <div class="acts"><a class="pill g" href="mailto:nickapowell@pm.me">Email me your task</a><span class="pill d">nickapowell@pm.me</span></div>
+</section>
 </main>
-
-<footer>
-  <div class="in">
-    <span>© 2026 Nick Powell. <a class="link" href="https://www.linkedin.com/in/nicholas-powell-3364541a/" target="_blank" rel="noopener me">LinkedIn</a></span>
-    <span>Built by hand, with a little help from AI</span>
-  </div>
-</footer>
-
-<dialog id="lightbox" class="lightbox" aria-label="Full-size image">
-  <form method="dialog"><button type="submit" aria-label="Close">Close</button></form>
-  <img alt="">
-</dialog>
+<footer><div class="wrap"><span>© 2026 Nick Powell · remote from the UK · <a href="https://www.linkedin.com/in/nicholas-powell-3364541a/" target="_blank" rel="noopener">LinkedIn</a></span><span>Built by hand, with a little help from AI</span></div></footer>
+<dialog class="lb" id="lb"><form method="dialog"><button>Close</button></form><img alt=""></dialog>
+<script>
+document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById('lb');d.querySelector('img').src=b.dataset.full||b.querySelector('img').src;d.showModal()}));
+document.getElementById('lb').addEventListener('click',e=>{if(e.target.id==='lb')e.target.close()});
+const mb=document.querySelector('.menu');mb.addEventListener('click',()=>{const o=document.querySelector('.nav').classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'});
+document.querySelectorAll('#mainnav a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('.nav').classList.remove('open');mb.setAttribute('aria-expanded',false);mb.textContent='Menu'}));
+const c=document.getElementById('copy');if(c)c.addEventListener('click',()=>{navigator.clipboard?.writeText('nickapowell@pm.me');c.lastElementChild.textContent='Copied';setTimeout(()=>c.lastElementChild.textContent='Copy email',1600)});
+</script>
 </body>
 </html>

@@ -2,224 +2,157 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-<title>AI Inbox Triage · Demo</title>
+<title>AI Inbox Triage · Live demo</title>
 <meta name="description" content="Try it: watch AI sort a small business inbox, label every email, flag what's urgent and draft replies for a human to approve.">
-<link rel="canonical" href="https://nickpowell.dev/demos/inbox-triage.html">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="AI Inbox Triage · Live demo by Nick Powell">
-<meta property="og:description" content="Watch AI sort a small business inbox, label every email, flag what's urgent and draft replies for a human to approve.">
+<meta property="og:title" content="AI Inbox Triage · Live demo">
+<meta property="og:description" content="Try it: watch AI sort a small business inbox, label every email, flag what's urgent and draft replies for a human to approve.">
 <meta property="og:url" content="https://nickpowell.dev/demos/inbox-triage.html">
-<meta property="og:image" content="https://nickpowell.dev/images/inbox-triage-shot.webp?v=2">
+<meta property="og:image" content="https://nickpowell.dev/images/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script src="../paper.js?v=1"></script>
+<meta name="twitter:title" content="AI Inbox Triage · Live demo">
+<meta name="twitter:description" content="Try it: watch AI sort a small business inbox, label every email, flag what's urgent and draft replies for a human to approve.">
+<meta name="twitter:image" content="https://nickpowell.dev/images/og-card.jpg">
+<link rel="canonical" href="https://nickpowell.dev/demos/inbox-triage.html">
 <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css?v=2">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css?v=20261208">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Nick Powell</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
+    <nav aria-label="Main" id="mainnav"><a href="../index.html">Home</a><a href="../work.html" aria-current="page">Work</a><a href="../design.html">Design</a><a href="../index.html#how">How it works</a></nav>
+    <a class="pill g" href="#contact">Email me</a>
+  </div>
+</header>
+<main class="wrap">
+
 <style>
-  /* Studio paper, matching site.css. Label colours are status colours, separate from the orange action. */
-  :root{
-    --bg:oklch(97.2% 0.006 215); --bg2:oklch(94% 0.009 215); --card:oklch(99% 0.004 215); --card2:oklch(95.5% 0.008 215);
-    --line:oklch(86% 0.010 225); --line2:oklch(78% 0.012 230);
-    --text:oklch(16% 0.032 250); --muted:oklch(42% 0.02 240); --dim:oklch(52% 0.018 240);
-    --accent:oklch(68% 0.172 50); --accent-hover:oklch(72% 0.17 50); --accent-ink:oklch(16% 0.032 250); --focus:oklch(52% 0.15 48);
-    --sel:oklch(93% 0.03 60);
-    --red:oklch(52% 0.19 27); --amber:oklch(55% 0.13 75); --green:oklch(50% 0.12 155); --blue:oklch(50% 0.14 250);
-    --violet:oklch(50% 0.15 300); --pink:oklch(52% 0.17 350); --grey:oklch(52% 0.015 240);
-    --shadow:1px 2px 0 color-mix(in oklab,var(--text) 7%,transparent),10px 18px 36px -14px color-mix(in oklab,var(--text) 30%,transparent);
-    --dot:color-mix(in oklab,var(--text) 18%,transparent);
-    --font-display:"Hedvig Letters Serif",ui-serif,Georgia,serif; --font-body:"Geist",ui-sans-serif,system-ui,sans-serif;
-    color-scheme:light;
-  }
-  :root[data-mode="dark"]{
-    --bg:oklch(18.5% 0.03 252); --bg2:oklch(22% 0.032 252); --card:oklch(21% 0.032 252); --card2:oklch(25% 0.034 252);
-    --line:oklch(32% 0.03 250); --line2:oklch(40% 0.03 250);
-    --text:oklch(95% 0.014 85); --muted:oklch(78% 0.02 240); --dim:oklch(68% 0.02 240);
-    --accent:oklch(72% 0.17 52); --accent-hover:oklch(77% 0.16 54); --focus:oklch(76% 0.16 52);
-    --sel:oklch(27% 0.05 60);
-    --red:oklch(72% 0.16 27); --amber:oklch(80% 0.13 80); --green:oklch(76% 0.13 155); --blue:oklch(75% 0.11 250);
-    --violet:oklch(76% 0.11 300); --pink:oklch(76% 0.14 350); --grey:oklch(70% 0.015 240);
-    --shadow:1px 2px 0 oklch(8% 0.02 252 / .5),10px 18px 36px -14px oklch(6% 0.02 252 / .85);
-    --dot:color-mix(in oklab,var(--text) 14%,transparent);
-    color-scheme:dark;
-  }
-  *{box-sizing:border-box}
-  html,body{overflow-x:clip}
-  body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 var(--font-body);-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-  .small-label{font-size:14px;font-weight:500;color:var(--muted)}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right,0px)) 64px max(20px,env(safe-area-inset-left,0px))}
-
-  .site-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;height:72px;border-bottom:1px solid var(--text)}
-  .site-nav .wordmark{font-family:var(--font-display);font-size:21px;text-decoration:none}
-  .site-nav nav{display:flex;align-items:center;gap:24px;font-size:15px}
-  .site-nav nav a:not(.btn){text-decoration:none;color:var(--muted)}
-  .site-nav nav a:not(.btn):hover{color:var(--text);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
-  .mode{font:500 14px var(--font-body);color:var(--muted);background:none;border:0;border-bottom:1px solid var(--line);padding:2px 0;cursor:pointer}
-  .mode:hover{color:var(--text);border-bottom-color:var(--accent)}
-  .proof{background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:24px 24px}
-
-  header.hero{margin:36px 0 32px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 56px;align-items:end}
-  h1{font-family:var(--font-display);font-weight:400;font-size:clamp(38px,5vw,64px);line-height:1;letter-spacing:-.025em;margin:8px 0 16px;text-wrap:balance}
-  .hero p{color:var(--muted);font-size:17px;margin:0;max-width:580px}
-  .how{border-top:1px solid var(--text);padding-top:12px;font-size:15px;color:var(--muted)}
-  .how ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
-  .how b{color:var(--text);font-weight:500}
-
-  .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .demo-head{padding:28px 0 40px;display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:end}
+  .demo-head .mega{font-size:clamp(46px,6.6vw,96px)}
+  .howto{background:var(--card);border-radius:18px;padding:28px}
+  .howto ol{margin:12px 0 0;padding-left:20px;display:grid;gap:6px;color:var(--mute)}
+  .howto b{color:var(--text);font-weight:500}
+  .small-label{font-size:13px;color:var(--dim)}
+  .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px;position:relative}
   .biz{display:flex;align-items:center;gap:12px}
-  .biz .logo{width:40px;height:40px;border-radius:2px;display:grid;place-items:center;background:var(--card);border:1px solid var(--text);font-family:var(--font-display);font-size:16px}
-  .biz b{display:block;font-size:15px;font-weight:500}
-  .biz span{font-size:14px;color:var(--muted)}
+  .biz .logo{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(14,16,15,.85);font-weight:600}
+  .biz b{display:block;font-weight:500}
+  .biz span{font-size:14px;color:rgba(255,255,255,.8)}
   .actions{display:flex;gap:10px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:2px;font:500 14px var(--font-body);text-decoration:none;cursor:pointer;
-    border:1px solid var(--text);background:transparent;color:var(--text);box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 3px var(--text);transition:background-color .15s ease-out}
-  .btn:hover{background:var(--card)}
-  .btn-accent{background:var(--accent);border-color:var(--accent-ink);color:var(--accent-ink);box-shadow:inset 0 0 0 2px var(--accent),inset 0 0 0 3px var(--accent-ink)}
-  .btn-accent:hover{background:var(--accent-hover)}
+  .btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;border:0;font:500 14px var(--sans);cursor:pointer;background:rgba(14,16,15,.6);color:var(--text);transition:background .2s}
+  .btn:hover{background:rgba(14,16,15,.8)}
+  .btn-accent{background:var(--green);color:#fff}
+  .btn-accent:hover{background:var(--green2)}
   .btn:disabled{opacity:.5;cursor:default}
-
-  /* summary */
-  .summary{display:none;background:var(--card);box-shadow:var(--shadow);padding:20px 22px;margin-bottom:18px;border-top:2px solid var(--accent)}
+  .demo-stage{border-radius:24px;background:var(--g-purple);padding:28px;position:relative}
+  .summary{display:none;background:rgba(14,16,15,.92);border-radius:16px;padding:24px 26px;margin-bottom:14px}
   .summary.show{display:block;animation:fade .4s ease}
-  .summary h3{font-family:var(--font-display);font-weight:400;margin:4px 0 10px;font-size:26px;letter-spacing:-.015em;line-height:1.15}
-  .summary ul{margin:0;padding-left:18px;color:var(--muted);display:grid;gap:4px;font-size:15px}
+  .summary h3{font-size:30px;font-weight:500;letter-spacing:-.025em;margin:6px 0 12px;line-height:1.1}
+  .summary ul{padding-left:18px;color:var(--mute);display:grid;gap:5px;font-size:15px}
   .summary ul b{color:var(--text);font-weight:500}
-  .counts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-  .filter{font:500 13px var(--font-body);padding:5px 12px;border-radius:2px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer}
-  .filter:hover{color:var(--text);border-color:var(--text)}
-  .filter.on{color:var(--bg);background:var(--text);border-color:var(--text)}
-
-  /* inbox */
-  .app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border:1px solid var(--text);overflow:hidden;background:var(--card);min-height:560px}
+  .counts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .filter{font:500 13px var(--sans);padding:7px 14px;border-radius:999px;border:0;background:var(--card2);color:var(--mute);cursor:pointer}
+  .filter:hover{color:var(--text)}
+  .filter.on{background:var(--text);color:var(--bg)}
+  .app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border-radius:16px;overflow:hidden;background:#0b0d0c;border:1px solid rgba(255,255,255,.12);min-height:560px;box-shadow:0 30px 80px rgba(20,0,40,.45)}
   .list{border-right:1px solid var(--line);overflow:auto;max-height:720px}
-  .mail{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;width:100%;text-align:left;padding:14px 16px;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer;position:relative;transition:background-color .2s}
-  .mail:hover{background:var(--card2)}
-  .mail.sel{background:var(--sel)}
-  .mail.sel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent)}
-  .av{grid-row:span 3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:500;background:var(--bg2);border:1px solid var(--line2);color:var(--muted)}
+  .mail{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;width:100%;text-align:left;padding:14px 16px;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer;position:relative;transition:background .2s}
+  .mail:hover{background:#141816}
+  .mail.sel{background:#1a201d}
+  .mail.sel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--lime)}
+  .av{grid-row:span 3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:500;background:var(--card2);color:var(--mute)}
   .row1{display:flex;justify-content:space-between;gap:8px;font-size:14px}
   .row1 b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .row1 time{color:var(--dim);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .row1 time{color:var(--dim);font-size:13px;white-space:nowrap}
   .subj{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .snip{font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .lbl{display:inline-flex;align-items:center;font:500 12px var(--font-body);padding:2px 8px;border-radius:2px;border:1px solid currentColor;margin-right:6px;vertical-align:1px;white-space:nowrap}
-  .lbl i{display:none}
-  .tagline{min-height:0;margin-top:4px}
+  .lbl{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--sans);padding:3px 10px;border-radius:999px;background:color-mix(in oklab,currentColor 16%,transparent);margin-right:6px;white-space:nowrap}
+  .lbl i{width:6px;height:6px;border-radius:50%;background:currentColor}
+  .tagline{margin-top:4px}
   .tagline .lbl{animation:pop .3s ease-out}
-  .mail.scan::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--accent) 22%,transparent),transparent);animation:scan .5s linear}
-  .mail.dim{opacity:.35}
-  .L-urgent{color:var(--red)} .L-lead{color:var(--green)} .L-booking{color:var(--blue)} .L-invoice{color:var(--amber)}
-  .L-complaint{color:var(--pink)} .L-feedback{color:var(--violet)} .L-newsletter{color:var(--grey)} .L-spam{color:var(--grey)}
-
-  /* reader */
-  .reader{padding:24px;overflow:auto;max-height:720px}
+  .mail.scan::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(143,227,184,.18),transparent);animation:scan .5s linear}
+  .mail.dim{opacity:.3}
+  .L-urgent{color:#ff8a80} .L-lead{color:var(--lime)} .L-booking{color:#8cc4ff} .L-invoice{color:var(--amber)}
+  .L-complaint{color:#ff9ccf} .L-feedback{color:#c7a8ff} .L-newsletter{color:#a4aca8} .L-spam{color:#a4aca8}
+  .reader{padding:26px;overflow:auto;max-height:720px}
   .empty{height:100%;display:grid;place-items:center;text-align:center;color:var(--dim);font-size:15px;padding:40px}
-  .reader h2{font-family:var(--font-display);font-weight:400;font-size:28px;letter-spacing:-.015em;margin:6px 0 6px;line-height:1.15}
-  .from{font-size:14px;color:var(--muted);margin-bottom:16px}
-  .body{white-space:pre-wrap;font-size:15px;color:var(--text);border-left:1px solid var(--line2);padding-left:14px;margin:0 0 20px}
-  .ai{border-top:1px solid var(--text);padding:14px 0 6px;margin-bottom:16px;animation:fade .35s ease}
-  .ai .head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-  .ai dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:15px}
-  .ai dt{font-family:var(--font-display);font-size:17px}
-  .ai dd{margin:0;color:var(--muted)}
-  .draft{background:var(--bg);box-shadow:var(--shadow);padding:16px 18px;animation:fade .35s ease}
-  .draft textarea{width:100%;min-height:170px;resize:vertical;background:var(--card);border:1px solid var(--line2);border-radius:2px;color:var(--text);font:15px/1.55 var(--font-body);padding:12px;margin:10px 0 12px}
-  .draft .actions .btn{height:40px;padding:0 14px;font-size:13px}
-  .note{font-size:14px;color:var(--muted);margin-top:10px}
-  .waiting{font-size:15px;color:var(--muted);border:1px dashed var(--line2);padding:14px 16px}
-
-  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--text);color:var(--bg);padding:12px 18px;border-radius:2px;font-size:14px;transition:opacity .3s,transform .3s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+  .reader h2{font-size:28px;font-weight:500;letter-spacing:-.025em;margin:6px 0;line-height:1.15}
+  .from{font-size:14px;color:var(--mute);margin-bottom:16px}
+  .body{white-space:pre-wrap;font-size:15px;background:var(--card);border-radius:12px;padding:16px 18px;margin:0 0 16px}
+  .ai{background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:14px;animation:fade .35s ease}
+  .ai .head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .ai dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:15px}
+  .ai dt{color:var(--dim)}
+  .ai dd{margin:0}
+  .draft{background:var(--g-purple);border-radius:14px;padding:16px;animation:fade .35s ease}
+  .draft .small-label{color:rgba(255,255,255,.85)}
+  .draft textarea{width:100%;min-height:170px;resize:vertical;background:rgba(14,16,15,.9);border:0;border-radius:10px;color:var(--text);font:15px/1.55 var(--sans);padding:14px;margin:10px 0 12px}
+  .draft .btn{height:38px;font-size:13px}
+  .note{font-size:14px;color:var(--mute);margin-top:10px}
+  .waiting{font-size:15px;color:var(--mute);border:1px dashed var(--line2);border-radius:12px;padding:14px 16px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--text);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:14px;transition:opacity .3s,transform .3s;pointer-events:none;max-width:calc(100% - 32px);text-align:center;z-index:30}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-  .honest{margin-top:28px;font-size:15px;color:var(--muted);border-top:1px solid var(--text);padding-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
-  .honest b{color:var(--text);font-weight:500}
-  .cta{margin-top:40px;padding:40px 0 8px;border-top:1px solid var(--text);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-  .cta h3{font-family:var(--font-display);font-weight:400;margin:0;font-size:clamp(30px,4vw,44px);letter-spacing:-.02em;line-height:1.05}
-
+  .honest{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .honest p{background:var(--card);border-radius:18px;padding:28px;color:var(--mute)}
+  .honest b{color:var(--text);font-weight:500;display:block;font-size:19px;margin-bottom:8px}
   @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
   @keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
   @keyframes scan{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-
-  @media (max-width:860px){
-    header.hero{grid-template-columns:1fr}
+  @media (max-width:900px){
+    .demo-head,.honest{grid-template-columns:1fr;gap:24px}
+    .demo-stage{padding:14px;border-radius:18px}
     .app{grid-template-columns:1fr}
     .list{border-right:0;max-height:none}
-    .reader{border-top:1px solid var(--line);max-height:none}
-    .honest{grid-template-columns:1fr}
-    .site-nav nav a:not(.btn){display:none}
-  }
-  @media (max-width:520px){
-    .reader{padding:18px 16px}
-    .actions{width:100%}
-    .bar .actions .btn{flex:1;justify-content:center}
+    .reader{border-top:1px solid var(--line);max-height:none;padding:18px 16px}
+    .bar .actions{width:100%}.bar .actions .btn{flex:1;justify-content:center}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-</head>
-<body>
-<div class="proof">
-<div class="wrap">
-  <header class="site-nav">
-    <a class="wordmark" href="../index.html">Nick Powell</a>
-    <nav aria-label="Main">
-      <a href="../index.html">Home</a>
-      <a href="../work.html">Work</a>
-      <a href="../design.html">Design</a>
-      <button class="mode" type="button" data-paper-toggle aria-pressed="false">Dark paper</button>
-      <a class="btn" href="../index.html#contact">Email me</a>
-    </nav>
-  </header>
-</div>
-</div>
-<div class="wrap">
+<a class="crumb" href="../inbox-triage.html">← AI Inbox Triage</a>
+<header class="demo-head">
+  <div>
+    <div class="meta" style="margin:0 0 24px"><span class="live">Live demo</span><span>AI Inbox Triage</span></div>
+    <h1 class="mega">Your inbox, sorted before you've had a brew</h1>
+  </div>
+  <div class="howto">
+    <span class="small-label">How to try it</span>
+    <ol>
+      <li>Press <b>Sort my inbox</b>.</li>
+      <li>Read the morning summary at the top.</li>
+      <li>Tap any email to see why it got its label, and the drafted reply.</li>
+    </ol>
+  </div>
+</header>
+<p class="lede" style="margin:-8px 0 40px;max-width:760px">A sample inbox for a made-up heating and plumbing firm. Watch AI read every email, label it, flag what can't wait and draft replies, ready for a person to check before anything is sent.</p>
 
-  <header class="hero">
-    <div>
-      <span class="small-label">Live demo of AI Inbox Triage</span>
-      <h1>Your inbox, sorted before you've had a brew.</h1>
-      <p>This is a sample inbox for a made-up heating and plumbing firm. Press <b>Sort my inbox</b> to see AI read every email, label it, flag what can't wait and draft replies, ready for a person to check before anything is sent.</p>
-    </div>
-    <div class="how">
-      <span class="small-label">How to try it</span>
-      <ol>
-        <li>Press <b>Sort my inbox</b>.</li>
-        <li>Read the morning summary at the top.</li>
-        <li>Tap any email to see why it got its label, and the drafted reply.</li>
-      </ol>
-    </div>
-  </header>
-
+<div class="demo-stage">
   <div class="bar">
-    <div class="biz"><div class="logo">HH</div><div><b>Hartley Heating &amp; Plumbing</b><span>office@hartley-heating.example, 12 unread</span></div></div>
+    <div class="biz"><div class="logo">HH</div><div><b>Hartley Heating &amp; Plumbing</b><span>office@hartley-heating.example · 12 unread</span></div></div>
     <div class="actions">
       <button class="btn" id="reset" disabled>Reset</button>
       <button class="btn btn-accent" id="sort">Sort my inbox</button>
     </div>
   </div>
-
   <section class="summary" id="summary" aria-live="polite"></section>
-
   <div class="app">
     <div class="list" id="list" role="list"></div>
     <div class="reader" id="reader"><div class="empty">Pick an email to read it.<br>Sort the inbox first to see what the AI makes of it.</div></div>
   </div>
-
-  <div class="honest">
-    <p><b>What's real here?</b> The emails are made up, so no one's private data is used. Claude read and labelled each one, and wrote the drafts, ahead of time. This page plays those results back, because a public web page can't safely hold an AI key.</p>
-    <p><b>In the real tool</b>, it connects to your Gmail or Outlook, runs on new mail as it arrives, applies the labels inside your inbox and saves replies as drafts. Nothing is sent until you press send.</p>
-  </div>
-
-  <div class="cta">
-    <h3>Want this on your inbox?</h3>
-    <a class="btn btn-accent" href="mailto:nickapowell@pm.me">Email me</a>
-  </div>
 </div>
 
+<div class="honest">
+  <p><b>What's real here?</b>The emails are made up, so no one's private data is used. Claude read and labelled each one, and wrote the drafts, ahead of time. This page plays those results back, because a public web page can't safely hold an AI key.</p>
+  <p><b>In the real tool</b>it connects to your Gmail or Outlook, runs on new mail as it arrives, applies the labels inside your inbox and saves replies as drafts. Nothing is sent until you press send.</p>
+</div>
 <div class="toast" id="toast" role="status"></div>
-
 <script>
 const LABELS = {
   urgent:     {name:"Urgent",     rank:0},
@@ -425,6 +358,22 @@ resetBtn.onclick = () => {
 };
 
 renderList();
+</script>
+
+<section class="cta" id="contact">
+  <h2>Got a job that eats your week?</h2>
+  <p>Email me the task. I'll reply in writing within 2 working days with an honest answer on whether AI can help and what it would take.</p>
+  <div class="acts"><a class="pill g" href="mailto:nickapowell@pm.me">Email me your task</a><span class="pill d">nickapowell@pm.me</span></div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Nick Powell · remote from the UK · <a href="https://www.linkedin.com/in/nicholas-powell-3364541a/" target="_blank" rel="noopener">LinkedIn</a></span><span>Built by hand, with a little help from AI</span></div></footer>
+<dialog class="lb" id="lb"><form method="dialog"><button>Close</button></form><img alt=""></dialog>
+<script>
+document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById('lb');d.querySelector('img').src=b.dataset.full||b.querySelector('img').src;d.showModal()}));
+document.getElementById('lb').addEventListener('click',e=>{if(e.target.id==='lb')e.target.close()});
+const mb=document.querySelector('.menu');mb.addEventListener('click',()=>{const o=document.querySelector('.nav').classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'});
+document.querySelectorAll('#mainnav a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('.nav').classList.remove('open');mb.setAttribute('aria-expanded',false);mb.textContent='Menu'}));
+const c=document.getElementById('copy');if(c)c.addEventListener('click',()=>{navigator.clipboard?.writeText('nickapowell@pm.me');c.lastElementChild.textContent='Copied';setTimeout(()=>c.lastElementChild.textContent='Copy email',1600)});
 </script>
 </body>
 </html>

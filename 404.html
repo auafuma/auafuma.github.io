@@ -6,36 +6,41 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Page not found · Nick Powell</title>
 <meta name="robots" content="noindex">
-<script src="/paper.js?v=1"></script>
-<link rel="preload" href="/fonts/hedvig-letters-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css?v=2">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/site.css?v=20261202d">
+<link rel="stylesheet" href="/site.css?v=20261208">
 </head>
 <body>
-<div class="proof site-head">
-  <div class="in">
-    <header class="nav">
-      <a class="wordmark" href="/">Nick Powell</a>
-      <nav aria-label="Main">
-        <a href="/">Home</a>
-        <a href="/work.html">Work</a>
-        <a href="/design.html">Design</a>
-        <button class="mode" type="button" data-paper-toggle aria-pressed="false">Dark paper</button>
-        <a class="btn" href="/#contact">Email me</a>
-      </nav>
-    </header>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/index.html">Nick Powell</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
+    <nav aria-label="Main" id="mainnav"><a href="/index.html">Home</a><a href="/work.html">Work</a><a href="/design.html">Design</a><a href="/index.html#how">How it works</a></nav>
+    <a class="pill g" href="#contact">Email me</a>
   </div>
-</div>
-<main class="in">
-  <div class="notice">
-    <h1>That page isn't here</h1>
-    <p>It may have moved. Everything I've built is on the home page and the work page.</p>
-    <div class="actions">
-      <a class="btn primary" href="/">Go to the home page</a>
-      <a class="btn" href="/work.html">See all projects</a>
-    </div>
-  </div>
+</header>
+<main class="wrap">
+
+<section class="lost">
+  <h1 class="mega">That page <span>isn't here</span></h1>
+  <p class="lede" style="margin-top:28px">It may have moved. Everything I've built is on the home page and the work page.</p>
+  <div class="acts" style="margin-top:32px"><a class="pill g" href="/index.html">Go to the home page</a><a class="pill d" href="/work.html">See all projects</a></div>
+</section>
+<section class="cta" id="contact">
+  <h2>Got a job that eats your week?</h2>
+  <p>Email me the task. I'll reply in writing within 2 working days with an honest answer on whether AI can help and what it would take.</p>
+  <div class="acts"><a class="pill g" href="mailto:nickapowell@pm.me">Email me your task</a><span class="pill d">nickapowell@pm.me</span></div>
+</section>
 </main>
+<footer><div class="wrap"><span>© 2026 Nick Powell · remote from the UK · <a href="https://www.linkedin.com/in/nicholas-powell-3364541a/" target="_blank" rel="noopener">LinkedIn</a></span><span>Built by hand, with a little help from AI</span></div></footer>
+<dialog class="lb" id="lb"><form method="dialog"><button>Close</button></form><img alt=""></dialog>
+<script>
+document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById('lb');d.querySelector('img').src=b.dataset.full||b.querySelector('img').src;d.showModal()}));
+document.getElementById('lb').addEventListener('click',e=>{if(e.target.id==='lb')e.target.close()});
+const mb=document.querySelector('.menu');mb.addEventListener('click',()=>{const o=document.querySelector('.nav').classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'});
+document.querySelectorAll('#mainnav a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('.nav').classList.remove('open');mb.setAttribute('aria-expanded',false);mb.textContent='Menu'}));
+const c=document.getElementById('copy');if(c)c.addEventListener('click',()=>{navigator.clipboard?.writeText('nickapowell@pm.me');c.lastElementChild.textContent='Copied';setTimeout(()=>c.lastElementChild.textContent='Copy email',1600)});
+</script>
 </body>
 </html>
